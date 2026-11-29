@@ -65,6 +65,7 @@ x86_64-w64-mingw32-g++ -std=c++17 \
 # Add any custom cp's or other actions here
 mkdir -p "./build-windows/data/themes"
 cp -r ./themes/* "./build-windows/data/themes/" 2>/dev/null || true
+cp ./config/keys.conf "./build-windows/data/keys.conf" 2>/dev/null || true
 
 
 

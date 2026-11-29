@@ -1,9 +1,94 @@
 #include "ui.h"
+#include "ui/ui_framework.h"
 #include "help.h"
 #include <sstream>
 
 #ifdef __linux__
 
+/*!
+    UI Draw Dialog
+
+    !_method
+
+    ----
+
+    Draws a platform-agnostic dialog model on X11 using the shared layout,
+    view data, and style from the UI framework.
+*/
+void uiDrawDialog(Display* display, Window window, GC gc, XFontStruct* font,
+                  const DialogLayout& layout, const DialogViewData& view, const DialogViewStyle& style)
+{
+    const DialogDimensions& dims { layout.dims };
+
+    XSetForeground(display, gc, style.bgColor);
+    XFillRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
+    XSetForeground(display, gc, style.borderColor);
+    XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
+
+    int titleWidth { XTextWidth(font, view.title.c_str(), view.title.length()) };
+    XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25,
+                view.title.c_str(), view.title.length());
+
+    XSetForeground(display, gc, style.textColor);
+    int headerY { dims.y + 42 };
+    for (size_t i = 0; i < view.headerLines.size(); ++i)
+    {
+        int y { headerY + static_cast<int>(i) * layout.lineHeight };
+        if (i == view.highlightedHeaderLine)
+        {
+            XSetForeground(display, gc, style.selColor);
+            XFillRectangle(display, window, gc, dims.x + 20, y - 12, dims.width - 40, layout.lineHeight - 3);
+            XSetForeground(display, gc, style.textColor);
+        }
+        XDrawString(display, window, gc, dims.x + 25, y,
+                    view.headerLines[i].c_str(), view.headerLines[i].length());
+    }
+
+    int y { dims.y + layout.listTop };
+    if (view.items.empty() && !view.emptyMessage.empty())
+    {
+        XDrawString(display, window, gc, dims.x + 20, y,
+                    view.emptyMessage.c_str(), view.emptyMessage.length());
+    }
+    else
+    {
+        ScrollRange range { uiVisibleRange(view.items.size(), view.scrollOffset, layout.visibleItems()) };
+        for (size_t i = range.start; i < range.end; ++i)
+        {
+            std::string text { view.items[i] };
+            if (i == view.selectedItem)
+            {
+                text = "> " + text;
+                XSetForeground(display, gc, style.selColor);
+                XFillRectangle(display, window, gc, dims.x + 15, y - 12, dims.width - 30, layout.lineHeight - 3);
+                XSetForeground(display, gc, style.textColor);
+            }
+            else
+            {
+                text = "  " + text;
+            }
+            XDrawString(display, window, gc, dims.x + 20, y, text.c_str(), text.length());
+            y += layout.lineHeight;
+        }
+    }
+
+    if (!view.footer.empty())
+    {
+        XDrawString(display, window, gc, dims.x + 20, dims.y + dims.height - 20,
+                    view.footer.c_str(), view.footer.length());
+    }
+}
+//!
+
+/*!
+    Draw Pinned Dialog
+
+    !_method
+
+    ----
+
+    Handles draw pinned dialog behavior.
+*/
 void drawPinnedDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const std::vector<std::pair<long long, std::string>>& displayItems,
@@ -55,155 +140,17 @@ void drawPinnedDialog(
         XDrawString(display, window, gc, dims.x + 20, itemY, "No pinned clips", 16);
     }
 }
+//!
 
-void drawBookmarkDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& inputText,
-    const std::vector<std::string>& filteredGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor)
-{
-    XSetForeground(display, gc, bgColor);
-    XFillRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-    XSetForeground(display, gc, borderColor);
-    XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
+/*!
+    Draw Edit Dialog
 
-    std::string title = "Bookmark Groups";
-    int titleWidth = XTextWidth(font, title.c_str(), title.length());
-    XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
+    !_method
 
-    XSetForeground(display, gc, textColor);
-    XDrawString(display, window, gc, dims.x + 20, dims.y + 60, "New group name:", 16);
+    ----
 
-    XSetForeground(display, gc, selColor);
-    XFillRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
-    XSetForeground(display, gc, textColor);
-    XDrawRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
-
-    std::string displayInput = inputText + "_";
-    XDrawString(display, window, gc, dims.x + 25, dims.y + 87, displayInput.c_str(), displayInput.length());
-
-    XSetForeground(display, gc, textColor);
-    XDrawString(display, window, gc, dims.x + 20, dims.y + 120, "Existing groups:", 15);
-
-    int y = dims.y + 140;
-    const int VISIBLE_ITEMS = 8;
-
-    size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, filteredGroups.size());
-
-    for (size_t i = startIdx; i < endIdx; ++i) {
-        std::string displayText = "  " + filteredGroups[i];
-        if (i == selectedGroup) {
-            displayText = "  " + filteredGroups[i];
-            XSetForeground(display, gc, selColor);
-            XFillRectangle(display, window, gc, dims.x + 15, y - 12, dims.width - 30, 15);
-            XSetForeground(display, gc, textColor);
-        }
-        XDrawString(display, window, gc, dims.x + 20, y, displayText.c_str(), displayText.length());
-        y += 18;
-    }
-}
-
-void drawAddToBookmarkDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::vector<std::string>& displayedGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    bool filterMode, const std::string& filterText,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor)
-{
-    XSetForeground(display, gc, bgColor);
-    XFillRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-    XSetForeground(display, gc, borderColor);
-    XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-
-    std::string title = "Add to Bookmark Group";
-    int titleWidth = XTextWidth(font, title.c_str(), title.length());
-    XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
-
-    XSetForeground(display, gc, textColor);
-
-    int y = dims.y + 50;
-    const int VISIBLE_ITEMS = 10;
-
-    size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, displayedGroups.size());
-
-    for (size_t i = startIdx; i < endIdx; ++i) {
-        std::string displayText = "  " + displayedGroups[i];
-        if (i == selectedGroup) {
-            displayText = "> " + displayedGroups[i];
-            XSetForeground(display, gc, selColor);
-            XFillRectangle(display, window, gc, dims.x + 15, y - 12, dims.width - 30, 15);
-            XSetForeground(display, gc, textColor);
-        }
-        XDrawString(display, window, gc, dims.x + 20, y, displayText.c_str(), displayText.length());
-        y += 18;
-    }
-
-    if (filterMode) {
-        std::string filterDisplay = "Filter: /" + filterText + "_";
-        XDrawString(display, window, gc, dims.x + 20, dims.y + dims.height - 20, filterDisplay.c_str(), filterDisplay.length());
-    }
-}
-
-void drawViewBookmarksDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& title,
-    const std::vector<std::string>& items,
-    size_t selectedItem, size_t scrollOffset,
-    bool filterActive, const std::string& filterText,
-    int itemLineHeight,
-    const std::string& emptyMessage,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor)
-{
-    XSetForeground(display, gc, bgColor);
-    XFillRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-    XSetForeground(display, gc, borderColor);
-    XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-
-    int titleWidth = XTextWidth(font, title.c_str(), title.length());
-    XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
-
-    XSetForeground(display, gc, textColor);
-    int y = dims.y + 60;
-
-    if (items.empty() && !emptyMessage.empty()) {
-        XDrawString(display, window, gc, dims.x + 20, y, emptyMessage.c_str(), emptyMessage.length());
-    } else {
-        const int VISIBLE_ITEMS = 15;
-        size_t startIdx = scrollOffset;
-        size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, items.size());
-
-        for (size_t i = startIdx; i < endIdx; ++i) {
-            std::string displayText = items[i];
-
-            if (i == selectedItem) {
-                displayText = "> " + displayText;
-                XSetForeground(display, gc, selColor);
-                XFillRectangle(display, window, gc, dims.x + 15, y - 12, dims.width - 30, 15);
-                XSetForeground(display, gc, textColor);
-            } else {
-                displayText = "  " + displayText;
-            }
-
-            XDrawString(display, window, gc, dims.x + 20, y, displayText.c_str(), displayText.length());
-            y += itemLineHeight;
-        }
-    }
-
-    if (filterActive) {
-        std::string filterDisplay = "Filter: /" + filterText + "_";
-        XDrawString(display, window, gc, dims.x + 20, dims.y + dims.height - 20, filterDisplay.c_str(), filterDisplay.length());
-    }
-}
-
+    Handles draw edit dialog behavior.
+*/
 void drawEditDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const DialogDimensions& dims,
@@ -289,7 +236,17 @@ void drawEditDialog(
         }
     }
 }
+//!
 
+/*!
+    Draw Help Dialog
+
+    !_method
+
+    ----
+
+    Handles draw help dialog behavior.
+*/
 void drawHelpDialog(
     Display* display, Window window, GC gc,
     const DialogDimensions& dims,
@@ -326,7 +283,17 @@ void drawHelpDialog(
 
     drawAllHelpTopics(nullptr, titleLeft, topicLeft, lineHeight, gap, y, contentTop, contentBottom);
 }
+//!
 
+/*!
+    Draw Console
+
+    !_method
+
+    ----
+
+    Handles draw console behavior.
+*/
 void drawConsole(
     Display* display, Window window, GC gc,
     const ConsoleDrawData& data)
@@ -486,5 +453,6 @@ void drawConsole(
         XDrawString(display, window, gc, 10, y, empty.c_str(), empty.length());
     }
 }
+//!
 
 #endif

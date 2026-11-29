@@ -53,6 +53,15 @@ unsigned long ConfigManager::hexToRgb(const std::string& hex)
     }
 }
 
+/*!
+    Load Theme
+
+    !_method
+
+    ----
+
+    Handles load theme behavior.
+*/
 void ConfigManager::loadTheme()
 {
 #ifdef _WIN32
@@ -156,7 +165,17 @@ void ConfigManager::loadTheme()
     }
     file.close();
 }
+//!
 
+/*!
+    Create Default Theme File
+
+    !_method
+
+    ----
+
+    Handles create default theme file behavior.
+*/
 void ConfigManager::createDefaultThemeFile()
 {
     std::string themesDir { configDir + "/themes" };
@@ -189,14 +208,34 @@ void ConfigManager::createDefaultThemeFile()
         std::cout << "Created default theme file: " << themeFile << "\n";
     }
 }
+//!
 
+/*!
+    Switch Theme
+
+    !_method
+
+    ----
+
+    Handles switch theme behavior.
+*/
 void ConfigManager::switchTheme(const std::string& themeName)
 {
     theme = themeName;
     loadTheme();
     std::cout << "Switched to theme: " << themeName << "\n";
 }
+//!
 
+/*!
+    Discover Themes
+
+    !_method
+
+    ----
+
+    Handles discover themes behavior.
+*/
 std::vector<std::string> ConfigManager::discoverThemes()
 {
     std::vector<std::string> result;
@@ -231,7 +270,17 @@ std::vector<std::string> ConfigManager::discoverThemes()
     
     return result;
 }
+//!
 
+/*!
+    Discover Configs
+
+    !_method
+
+    ----
+
+    Handles discover configs behavior.
+*/
 std::vector<std::string> ConfigManager::discoverConfigs()
 {
     std::vector<std::string> result;
@@ -262,7 +311,17 @@ std::vector<std::string> ConfigManager::discoverConfigs()
     
     return result;
 }
+//!
 
+/*!
+    Setup Config Dir
+
+    !_method
+
+    ----
+
+    Handles setup config dir behavior.
+*/
 void ConfigManager::setupConfigDir()
 {
     std::string exePath;
@@ -372,7 +431,17 @@ void ConfigManager::setupConfigDir()
     
     ensureRequiredFiles();
 }
+//!
 
+/*!
+    Ensure Required Files
+
+    !_method
+
+    ----
+
+    Handles ensure required files behavior.
+*/
 void ConfigManager::ensureRequiredFiles()
 {
     std::string configFile { configDir + "/config.json" };
@@ -419,9 +488,19 @@ void ConfigManager::ensureRequiredFiles()
         }
     }
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Load Config
+
+    !_method
+
+    ----
+
+    Handles load config behavior.
+*/
 void ConfigManager::loadConfig()
 {
 #ifdef _WIN32
@@ -513,9 +592,19 @@ void ConfigManager::loadConfig()
         createDefaultConfig();
     }
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Save Config
+
+    !_method
+
+    ----
+
+    Handles save config behavior.
+*/
 void ConfigManager::saveConfig()
 {
     if (maxClips > 1000)
@@ -582,9 +671,19 @@ void ConfigManager::saveConfig()
     
     std::cout << "DEBUG: Save completed, wrote " << writeCount << " entries\n";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Create Default Config
+
+    !_method
+
+    ----
+
+    Handles create default config behavior.
+*/
 void ConfigManager::createDefaultConfig()
 {
     std::string configFile { configDir + "/config.json" };
@@ -604,9 +703,19 @@ void ConfigManager::createDefaultConfig()
     
     std::cout << "Created default config at: " << configFile << "\n";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Get Config Value
+
+    !_method
+
+    ----
+
+    Handles get config value behavior.
+*/
 std::string ConfigManager::getConfigValue(const std::string& configKey)
 {
     if (configKey == "verbose") return verboseMode ? "true" : "false";
@@ -620,7 +729,17 @@ std::string ConfigManager::getConfigValue(const std::string& configKey)
     if (configKey == "window_y") return std::to_string(windowY);
     return "";
 }
+//!
 
+/*!
+    Get Config Type
+
+    !_method
+
+    ----
+
+    Handles get config type behavior.
+*/
 std::string ConfigManager::getConfigType(const std::string& configKey)
 {
     if (std::find(booleanKeys.begin(), booleanKeys.end(), configKey) != booleanKeys.end())
@@ -632,9 +751,19 @@ std::string ConfigManager::getConfigType(const std::string& configKey)
 
     return "unknown";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Update Config Value
+
+    !_method
+
+    ----
+
+    Handles update config value behavior.
+*/
 bool ConfigManager::updateConfigValue(const std::string& configKey, const std::string& newValue)
 {
     try
@@ -702,3 +831,4 @@ bool ConfigManager::updateConfigValue(const std::string& configKey, const std::s
         return false;
     }
 }
+//!

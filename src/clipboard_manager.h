@@ -3,6 +3,7 @@
 
 #include "main.h"
 #include "key_translation.h"
+#include "keys_config.h"
 #include "help.h"
 #include "ui.h"
 #include "config.h"
@@ -52,6 +53,15 @@ private:
     ConfigManager config;
 
     // Helper method for logging
+/*!
+    Write Log
+
+    !_method
+
+    ----
+
+    Handles write log behavior.
+*/
     void writeLog(const std::string& message) const
     {
         if (config.m_debugging)
@@ -61,6 +71,7 @@ private:
             logfile << std::put_time(std::localtime(&in_time_t), "%Y-%m-%d %X") << " | " << message << std::endl;
         }
     }
+//!
 
     void moveCursorWordLeft();
     void moveCursorWordRight();
@@ -93,25 +104,28 @@ public:
         bool key_help_scroll_up();
         bool key_help_scroll_top();
 
-        // Add Groups
-        bool key_addgroup_add();
-        bool key_addgroup_back();
+        // Add Bookmark Group Dialog
+        bool key_addmarks_name_start();
+        bool key_addmarks_name_add_char(char c);
+        bool key_addmarks_name_back();
+        bool key_addmarks_name_hide();
+        bool key_addmarks_create_group();
+        bool key_addmarks_delete();
+        bool key_addmarks_filter_activate();
+        bool key_addmarks_enter_group();
+        bool key_addmarks_parent_group();
 
-        // Bookmarks
+        // View Bookmarks Dialog
         bool key_marks_show();
-        bool key_marks_groups_down();
-        bool key_marks_groups_up();
-        bool key_marks_groups_top();
-        bool key_marks_groups_bottom();
-        bool key_marks_groups_delete();
-        bool key_marks_groups_clips();
-        bool key_marks_clips_down();
-        bool key_marks_clips_up();
-        bool key_marks_clips_top();
-        bool key_marks_clips_bottom();
-        bool key_marks_clips_delete();
-        bool key_marks_clips_copy();
-        bool key_marks_clips_groups();
+        bool key_marks_down();
+        bool key_marks_up();
+        bool key_marks_top();
+        bool key_marks_bottom();
+        bool key_marks_delete();
+        bool key_marks_copy();
+        bool key_marks_activate();
+        bool key_marks_enter_group();
+        bool key_marks_parent_group();
 
         // Pinned Clips
         bool key_pin_down();
@@ -121,7 +135,7 @@ public:
         bool key_pin_delete();
         bool key_pin_copy();
 
-        // Add Bookmarks to Groups
+        // Add Clip to Bookmark Group
         bool key_addmarks_add();
         bool key_addmarks_down();
         bool key_addmarks_up();
@@ -167,7 +181,6 @@ public:
         bool key_main_filter_start();
         bool key_main_command_start();
         bool key_main_copy();
-        bool key_main_addgroup_start();
         bool key_main_addclip_start();
         bool key_main_help_start();
         bool key_main_accessmarks_start();
@@ -203,9 +216,19 @@ public:
     char getCharFromMsg(MSG* msg);
 #endif
     
-    void updateFilteredBookmarkClips();
-    size_t getBookmarkItemCount();
-    
+    // Bookmark storage helpers
+    void loadBookmarkGroups();
+    void saveBookmarkGroups();
+    void addClipToBookmarkGroup(const std::string& groupPath, const std::string& content);
+    void deleteBookmarkGroup(const std::string& groupPath);
+    std::string bookmarkFileForGroup(const std::string& groupPath) const;
+    std::string parentGroupPath(const std::string& groupPath) const;
+    std::string groupName(const std::string& groupPath) const;
+    std::string joinGroupPath(const std::string& parentPath, const std::string& name) const;
+    std::vector<std::string> getBookmarkClipLines(const std::string& groupPath) const;
+    void setBookmarkClipLines(const std::string& groupPath, const std::vector<std::string>& lines) const;
+    std::vector<BookmarkEntry> getBookmarkEntries(const std::string& parentPath, const std::string& filter = "") const;
+
     // Helper methods
 
     size_t getDisplayItemCount();
@@ -215,7 +238,6 @@ public:
     void updateScrollOffset();
     void updateEditDialogScrollOffset();
     void updateConsoleScrollOffset();
-    void updateBookmarkMgmtScrollOffset();
     void updatePinnedScrollOffset();
     void updateAddBookmarkScrollOffset();
     void updateThemeSelectScrollOffset();
@@ -223,26 +245,65 @@ public:
     void updateHelpDialogScrollOffset(int direction);
 
     
+/*!
+    Get Clip List Width
+
+    !_method
+
+    ----
+
+    Handles get clip list width behavior.
+*/
     int getClipListWidth() const
     {
         return clipListWidth;
     }
+//!
     
+/*!
+    Get Window Width
+
+    !_method
+
+    ----
+
+    Handles get window width behavior.
+*/
     int getWindowWidth() const
     {
         return windowWidth;
     }
+//!
     
+/*!
+    Get Window Height
+
+    !_method
+
+    ----
+
+    Handles get window height behavior.
+*/
     int getWindowHeight() const
     {
         return windowHeight;
     }
+//!
     
     
     
     // Dialog positioning and sizing structure
 
     
+/*!
+    Execute Command
+
+    !_method
+
+    ----
+
+    Handles execute command behavior.
+*/
     void executeCommand(const std::string& command)
     {
         // Parse command and arguments
@@ -346,74 +407,17 @@ public:
         // - "clear" - clear all items
         // - "export" - export clipboard history
     }
+//!
     
-    void loadBookmarkGroups()
-    {
-        // Cross-platform path separator
-#ifdef _WIN32
-        const char pathSep = '\\';
-#else
-        const char pathSep = '/';
-#endif
-        
-        std::string bookmarkFile = config.bookmarksDir + pathSep + "bookmarks.txt";
-        std::ifstream file(bookmarkFile);
-        bookmarkGroups.clear();
-        
-        if (file.is_open())
-        {
-            std::string line;
-            while (std::getline(file, line))
-            {
-                if (!line.empty() && line.find('|') != std::string::npos)
-                {
-                    size_t pos = line.find('|');
-                    std::string groupName = line.substr(0, pos);
-                    if (!groupName.empty())
-                    {
-                        bookmarkGroups.push_back(groupName);
-                    }
-                }
-            }
-            file.close();
-        }
-        
-        // Always ensure we have at least one group
-        if (bookmarkGroups.empty())
-        {
-            bookmarkGroups.push_back("default");
-        }
-    }
-    
-    void saveBookmarkGroups()
-    {
-        std::string bookmarkFile = config.bookmarksDir + "/bookmarks.txt";
-        std::ofstream file(bookmarkFile);
-        
-        if (file.is_open())
-        {
-            for (const auto& group : bookmarkGroups)
-            {
-                file << group << "|0\n"; // Group name | clip count
-            }
-            file.close();
-        }
-    }
-    
-    void addClipToBookmarkGroup(const std::string& groupName, const std::string& content)
-    {
-        std::string bookmarkFile = config.bookmarksDir + "/bookmarks_" + groupName + ".txt";
-        std::ofstream file(bookmarkFile, std::ios::app);
-        
-        if (file.is_open())
-        {
-            auto timestamp = std::chrono::system_clock::now().time_since_epoch().count();
-            std::string contentToSave = encrypt(content, config);
-            file << timestamp << "|" << contentToSave << "\n";
-            file.close();
-        }
-    }
+/*!
+    Add Clip To Pinned
 
+    !_method
+
+    ----
+
+    Handles add clip to pinned behavior.
+*/
     void addClipToPinned(const std::string& content)
     {
         std::ofstream file(config.pinnedFile, std::ios::app);
@@ -426,7 +430,17 @@ public:
             file.close();
         }
     }
+//!
 
+/*!
+    Create Window
+
+    !_method
+
+    ----
+
+    Handles create window behavior.
+*/
     void createWindow()
     {
 #ifdef __linux__
@@ -484,7 +498,17 @@ public:
         // macOS window creation
 #endif
     }
+//!
     
+/*!
+    Setup Hotkeys
+
+    !_method
+
+    ----
+
+    Handles setup hotkeys behavior.
+*/
     void setupHotkeys()
     {
 #ifdef __linux__
@@ -572,8 +596,18 @@ public:
         XSync(display, False);
 #endif
     }
+//!
 
     
+/*!
+    Show Window
+
+    !_method
+
+    ----
+
+    Handles show window behavior.
+*/
     void showWindow()
     {
         std::cout << "Visible: " << visible << "\n";
@@ -590,7 +624,17 @@ public:
             std::cout << "Window shown\n";
         }
     }
+//!
     
+/*!
+    Hide Window
+
+    !_method
+
+    ----
+
+    Handles hide window behavior.
+*/
     void hideWindow()
     {
         if (visible)
@@ -615,7 +659,17 @@ public:
             std::cout << "Window hidden\n";
         }
     }
+//!
 
+/*!
+    Update Window Position
+
+    !_method
+
+    ----
+
+    Handles update window position behavior.
+*/
     void updateWindowPosition()
     {
 #ifdef __linux__
@@ -644,7 +698,17 @@ public:
         }
 #endif
     }
+//!
 
+/*!
+    Restore Window Position
+
+    !_method
+
+    ----
+
+    Handles restore window position behavior.
+*/
     void restoreWindowPosition()
     {
 #ifdef __linux__
@@ -662,6 +726,7 @@ public:
         }
 #endif
     }
+//!
 
     void drawConsole();
 

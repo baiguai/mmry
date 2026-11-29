@@ -1,5 +1,14 @@
 #include "../../clipboard_manager.h"
 
+/*!
+    Get Display Item Count
+
+    !_method
+
+    ----
+
+    Handles get display item count behavior.
+*/
 size_t ClipboardManager::getDisplayItemCount()
 {
     if (filterMode)
@@ -8,7 +17,17 @@ size_t ClipboardManager::getDisplayItemCount()
     }
     return items.size();
 }
+//!
 
+/*!
+    Get Actual Item Index
+
+    !_method
+
+    ----
+
+    Handles get actual item index behavior.
+*/
 size_t ClipboardManager::getActualItemIndex(size_t displayIndex)
 {
     if (filterMode && displayIndex < filteredItems.size())
@@ -17,7 +36,17 @@ size_t ClipboardManager::getActualItemIndex(size_t displayIndex)
     }
     return displayIndex;
 }
+//!
 
+/*!
+    Update Filtered Items
+
+    !_method
+
+    ----
+
+    Handles update filtered items behavior.
+*/
 void ClipboardManager::updateFilteredItems()
 {
     selectedItem = 0;
@@ -160,3 +189,4 @@ void ClipboardManager::updateFilteredItems()
         selectedItem = filteredItems.size() - 1;
     }
 }
+//!

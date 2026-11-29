@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Key Edit Add Char
+
+    !_method
+
+    ----
+
+    Handles key edit add char behavior.
+*/
 void ClipboardManager::key_edit_add_char(char c)
 {
     std::string& text = editDialogInput;
@@ -26,7 +35,17 @@ void ClipboardManager::key_edit_add_char(char c)
     updateEditDialogScrollOffset();
     drawConsole();
 }
+//!
 
+/*!
+    Key Edit Add Newline
+
+    !_method
+
+    ----
+
+    Handles key edit add newline behavior.
+*/
 bool ClipboardManager::key_edit_add_newline()
 {
     key_edit_add_char('\n');
@@ -35,7 +54,17 @@ bool ClipboardManager::key_edit_add_newline()
     updateEditDialogScrollOffset();
     return true;
 }
+//!
 
+/*!
+    Key Edit Backspace
+
+    !_method
+
+    ----
+
+    Handles key edit backspace behavior.
+*/
 bool ClipboardManager::key_edit_backspace()
 {
     std::string& text = editDialogInput;
@@ -86,7 +115,17 @@ bool ClipboardManager::key_edit_backspace()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Edit Delete
+
+    !_method
+
+    ----
+
+    Handles key edit delete behavior.
+*/
 bool ClipboardManager::key_edit_delete()
 {
     std::string& text = editDialogInput;
@@ -116,7 +155,17 @@ bool ClipboardManager::key_edit_delete()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Save
+
+    !_method
+
+    ----
+
+    Handles key edit save behavior.
+*/
 bool ClipboardManager::key_edit_save()
 {
     if (!editDialogInput.empty())
@@ -136,7 +185,17 @@ bool ClipboardManager::key_edit_save()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Edit Scroll Up
+
+    !_method
+
+    ----
+
+    Handles key edit scroll up behavior.
+*/
 bool ClipboardManager::key_edit_scroll_up()
 {
     if (editDialogScrollOffset > 0)
@@ -146,7 +205,17 @@ bool ClipboardManager::key_edit_scroll_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Scroll Down
+
+    !_method
+
+    ----
+
+    Handles key edit scroll down behavior.
+*/
 bool ClipboardManager::key_edit_scroll_down()
 {
     // Need to calculate max scroll offset based on content and dialog height
@@ -191,3 +260,4 @@ bool ClipboardManager::key_edit_scroll_down()
     }
     return true;
 }
+//!

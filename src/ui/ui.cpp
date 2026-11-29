@@ -1,8 +1,62 @@
 #include "../clipboard_manager.h"
+#include "ui_framework.h"
+
+namespace
+{
+    /*!
+        Build Bookmark Display Lines
+
+        !_method
+
+        ----
+
+        Converts bookmark entries into trimmed dialog rows with group and clip
+        prefixes.
+    */
+    std::vector<std::string> buildBookmarkDisplayLines(const std::vector<BookmarkEntry>& entries, int maxContentLength)
+    {
+        std::vector<std::string> lines;
+        lines.reserve(entries.size());
+        int textLimit { std::max(4, maxContentLength - 2) };
+
+        for (const auto& entry : entries)
+        {
+            std::string text { uiFitText(entry.display, textLimit) };
+            lines.push_back((entry.isGroup ? "/ " : "  ") + text);
+        }
+
+        return lines;
+    }
+    //!
+
+    /*!
+        Make Dialog Style
+
+        !_method
+
+        ----
+
+        Builds a DialogViewStyle from the active configuration colors.
+    */
+    DialogViewStyle makeDialogStyle(const ConfigManager& config)
+    {
+        return { config.backgroundColor, config.textColor, config.selectionColor, config.borderColor };
+    }
+    //!
+}
 
 // Linux UI Methods
 // !@!
 #ifdef __linux__
+/*!
+    Draw Console
+
+    !_method
+
+    ----
+
+    Handles draw console behavior.
+*/
     void ClipboardManager::drawConsole()
     {
         if (!visible) return;
@@ -145,162 +199,67 @@
         ::drawConsole(display, window, gc, data);
         
         // Draw dialogs if visible
-        if (bookmarkDialogVisible)
-        {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> filteredGroups;
-            for (const auto& group : bookmarkGroups)
-            {
-                if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-                {
-                    filteredGroups.push_back(group);
-                }
-            }
-            drawBookmarkDialog(display, window, gc, font, dims,
-                             bookmarkDialogInput, filteredGroups,
-                             selectedBookmarkGroup, bookmarkMgmtScrollOffset,
-                             config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
-        }
         if (addToBookmarkDialogVisible)
         {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> displayedGroups;
-            if (filterAddBookmarksMode)
+            DialogLayout layout { makeAddBookmarkLayout(windowWidth, windowHeight, addBookmarkNameMode) };
+            int maxChars { layout.maxContentChars() };
+            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
+            std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
+
+            if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
             {
-                std::string lowerFilterText = stringToLower(filterAddBookmarksText);
-                for (const auto& group : bookmarkGroups)
-                {
-                    if (stringToLower(group).find(lowerFilterText) != std::string::npos)
-                    {
-                        displayedGroups.push_back(group);
-                    }
-                }
-            }
-            else
-            {
-                displayedGroups = bookmarkGroups;
-            }
-            if (selectedAddBookmarkGroup >= displayedGroups.size() && !displayedGroups.empty())
-            {
-                selectedAddBookmarkGroup = displayedGroups.size() - 1;
+                selectedAddBookmarkGroup = displayedEntries.size() - 1;
             }
 
-            drawAddToBookmarkDialog(display, window, gc, font, dims,
-                                  displayedGroups,
-                                  selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                  filterAddBookmarksMode, filterAddBookmarksText,
-                                  config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
+            DialogViewData view;
+            view.title = "Bookmark Group";
+            view.headerLines.push_back("Path: /" + uiFitText(addBookmarkCurrentPath, maxChars - 7));
+            if (addBookmarkNameMode)
+            {
+                view.headerLines.push_back("New group name:");
+                view.headerLines.push_back(uiFitText(addBookmarkNameInput, maxChars - 2) + "_");
+                view.headerLines.push_back("Groups and clips:");
+                view.highlightedHeaderLine = 2;
+            }
+            view.items = displayedEntries;
+            view.selectedItem = selectedAddBookmarkGroup;
+            view.scrollOffset = addBookmarkScrollOffset;
+            view.emptyMessage = "No groups or clips in this folder";
+            std::cout << "DBG draw m: entries=" << displayedEntries.size()
+                      << " nameMode=" << addBookmarkNameMode
+                      << " filter='" << filterAddBookmarksText << "'\n";
+            if (filterAddBookmarksMode || !filterAddBookmarksText.empty())
+            {
+                view.footer = "Filter: /" + uiFitText(filterAddBookmarksText, maxChars - 9)
+                            + (filterAddBookmarksMode ? "_" : "");
+            }
+
+            uiDrawDialog(display, window, gc, font, layout, view, makeDialogStyle(config));
         }
         if (viewBookmarksDialogVisible)
         {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-            std::string title;
-            std::vector<std::string> items;
-            size_t selItem = 0;
-            size_t scrollOff = 0;
-            bool filterActive = false;
-            std::string filterTxt;
-            int itemLH = 18;
-            std::string emptyMsg;
-            if (viewBookmarksShowingGroups)
+            DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 600, 500, LINE_HEIGHT, 60, 20, 14) };
+            int maxChars { layout.maxContentChars() };
+            auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
+            std::vector<std::string> items { buildBookmarkDisplayLines(entries, maxChars) };
+
+            if (!items.empty() && selectedViewBookmarkGroup >= items.size())
             {
-                title = "Select Bookmark Group";
-                if (filterBookmarksMode)
-                {
-                    std::string lowerFilter = stringToLower(filterBookmarksText);
-                    for (const auto& group : bookmarkGroups)
-                    {
-                        if (stringToLower(group).find(lowerFilter) != std::string::npos)
-                        {
-                            items.push_back(group);
-                        }
-                    }
-                    filterActive = true;
-                    filterTxt = filterBookmarksText;
-                }
-                else
-                {
-                    items = bookmarkGroups;
-                }
-                if (selectedViewBookmarkGroup >= items.size() && !items.empty())
-                {
-                    selectedViewBookmarkGroup = items.size() - 1;
-                }
-                selItem = selectedViewBookmarkGroup;
-                scrollOff = viewBookmarksScrollOffset;
-            }
-            else
-            {
-                if (selectedViewBookmarkGroup < bookmarkGroups.size())
-                {
-                    title = "View Bookmarks: " + bookmarkGroups[selectedViewBookmarkGroup];
-                }
-                else
-                {
-                    title = "View Bookmarks";
-                }
-                if (filterBookmarkClipsMode)
-                {
-                    items = filteredBookmarkClips;
-                    filterActive = true;
-                    filterTxt = filterBookmarkClipsText;
-                }
-                else
-                {
-                    if (selectedViewBookmarkGroup < bookmarkGroups.size())
-                    {
-                        std::string selectedGroup = bookmarkGroups[selectedViewBookmarkGroup];
-                        std::string bookmarkFile = config.bookmarksDir + "/bookmarks_" + selectedGroup + ".txt";
-                        std::ifstream file(bookmarkFile);
-                        if (file.is_open())
-                        {
-                            std::string line;
-                            while (std::getline(file, line))
-                            {
-                                size_t pos = line.find('|');
-                                if (pos != std::string::npos && pos > 0)
-                                {
-                                    std::string content = line.substr(pos + 1);
-                                    try
-                                    {
-                                        items.push_back(decrypt(content, config));
-                                    }
-                                    catch (...)
-                                    {
-                                        items.push_back(content);
-                                    }
-                                }
-                            }
-                            file.close();
-                        }
-                    }
-                }
-                int maxContentLength = calculateDialogContentLength(dims);
-                for (auto& item : items)
-                {
-                    if (static_cast<int>(item.length()) > maxContentLength)
-                    {
-                        item = smartTrim(item, maxContentLength);
-                    }
-                    for (char& c : item)
-                    {
-                        if (c == '\n' || c == '\r') c = ' ';
-                    }
-                }
-                if (selectedViewBookmarkItem >= items.size() && !items.empty())
-                {
-                    selectedViewBookmarkItem = items.size() - 1;
-                }
-                selItem = selectedViewBookmarkItem;
-                scrollOff = viewBookmarksScrollOffset;
-                itemLH = LINE_HEIGHT;
-                emptyMsg = "No bookmarks in this group";
+                selectedViewBookmarkGroup = items.size() - 1;
             }
 
-            drawViewBookmarksDialog(display, window, gc, font, dims,
-                                  title, items, selItem, scrollOff,
-                                  filterActive, filterTxt, itemLH, emptyMsg,
-                                  config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
+            DialogViewData view;
+            view.title = "Bookmarks: /" + uiFitText(viewBookmarkCurrentPath, maxChars - 12);
+            view.items = items;
+            view.selectedItem = selectedViewBookmarkGroup;
+            view.scrollOffset = viewBookmarksScrollOffset;
+            view.emptyMessage = "No groups or bookmarks in this folder";
+            if (filterBookmarksMode)
+            {
+                view.footer = "Filter: /" + uiFitText(filterBookmarksText, maxChars - 9) + "_";
+            }
+
+            uiDrawDialog(display, window, gc, font, layout, view, makeDialogStyle(config));
         }
         if (pinnedDialogVisible)
         {
@@ -372,6 +331,7 @@
                            config.backgroundColor, config.textColor, config.borderColor);
         }
     }
+//!
 #endif
 // End Linux UI Methods
 
@@ -381,6 +341,15 @@
 
 // Windows UI Methods
 #ifdef _WIN32
+/*!
+    Draw Console
+
+    !_method
+
+    ----
+
+    Handles draw console behavior.
+*/
     void ClipboardManager::drawConsole()
     {
         if (!visible) return;
@@ -539,167 +508,65 @@
         ::drawConsole(hdc, data, WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         
         // Draw dialogs if visible
-        if (bookmarkDialogVisible)
-        {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> filteredGroups;
-            for (const auto& group : bookmarkGroups)
-            {
-                if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-                {
-                    filteredGroups.push_back(group);
-                }
-            }
-
-            drawBookmarkDialog(hdc, dims,
-                             bookmarkDialogInput, filteredGroups,
-                             selectedBookmarkGroup, bookmarkMgmtScrollOffset,
-                             config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
-                             WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
-        }
-
         if (addToBookmarkDialogVisible)
         {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> displayedGroups;
-            if (filterAddBookmarksMode)
+            DialogLayout layout { makeAddBookmarkLayout(windowWidth, windowHeight, addBookmarkNameMode) };
+            int maxChars { layout.maxContentChars() };
+            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
+            std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
+
+            if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
             {
-                std::string lowerFilterText = stringToLower(filterAddBookmarksText);
-                for (const auto& group : bookmarkGroups)
-                {
-                    if (stringToLower(group).find(lowerFilterText) != std::string::npos)
-                    {
-                        displayedGroups.push_back(group);
-                    }
-                }
-            }
-            else
-            {
-                displayedGroups = bookmarkGroups;
-            }
-            if (selectedAddBookmarkGroup >= displayedGroups.size() && !displayedGroups.empty())
-            {
-                selectedAddBookmarkGroup = displayedGroups.size() - 1;
+                selectedAddBookmarkGroup = displayedEntries.size() - 1;
             }
 
-            drawAddToBookmarkDialog(hdc, dims,
-                                  displayedGroups,
-                                  selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                  filterAddBookmarksMode, filterAddBookmarksText,
-                                  config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
-                                  WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
+            DialogViewData view;
+            view.title = "Bookmark Group";
+            view.headerLines.push_back("Path: /" + uiFitText(addBookmarkCurrentPath, maxChars - 7));
+            if (addBookmarkNameMode)
+            {
+                view.headerLines.push_back("New group name:");
+                view.headerLines.push_back(uiFitText(addBookmarkNameInput, maxChars - 2) + "_");
+                view.headerLines.push_back("Groups and clips:");
+                view.highlightedHeaderLine = 2;
+            }
+            view.items = displayedEntries;
+            view.selectedItem = selectedAddBookmarkGroup;
+            view.scrollOffset = addBookmarkScrollOffset;
+            view.emptyMessage = "No groups or clips in this folder";
+            if (filterAddBookmarksMode || !filterAddBookmarksText.empty())
+            {
+                view.footer = "Filter: /" + uiFitText(filterAddBookmarksText, maxChars - 9)
+                            + (filterAddBookmarksMode ? "_" : "");
+            }
+
+            uiDrawDialog(hdc, layout, view, makeDialogStyle(config), WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         }
 
         if (viewBookmarksDialogVisible)
         {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-            std::string title;
-            std::vector<std::string> items;
-            size_t selItem = 0;
-            size_t scrollOff = 0;
-            bool filterActive = false;
-            std::string filterTxt;
-            int itemLH = LINE_HEIGHT;
-            std::string emptyMsg;
-            if (viewBookmarksShowingGroups)
+            DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 600, 500, LINE_HEIGHT, 60, 20, 14) };
+            int maxChars { layout.maxContentChars() };
+            auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
+            std::vector<std::string> items { buildBookmarkDisplayLines(entries, maxChars) };
+
+            if (!items.empty() && selectedViewBookmarkGroup >= items.size())
             {
-                title = "Select Bookmark Group";
-                if (filterBookmarksMode)
-                {
-                    std::string lowerFilter = stringToLower(filterBookmarksText);
-                    for (const auto& group : bookmarkGroups)
-                    {
-                        if (stringToLower(group).find(lowerFilter) != std::string::npos)
-                        {
-                            items.push_back(group);
-                        }
-                    }
-                    filterActive = true;
-                    filterTxt = filterBookmarksText;
-                }
-                else
-                {
-                    items = bookmarkGroups;
-                }
-                if (selectedViewBookmarkGroup >= items.size() && !items.empty())
-                {
-                    selectedViewBookmarkGroup = items.size() - 1;
-                }
-                selItem = selectedViewBookmarkGroup;
-                scrollOff = viewBookmarksScrollOffset;
-            }
-            else
-            {
-                if (selectedViewBookmarkGroup < bookmarkGroups.size())
-                {
-                    title = "View Bookmarks: " + bookmarkGroups[selectedViewBookmarkGroup];
-                }
-                else
-                {
-                    title = "View Bookmarks";
-                }
-                if (filterBookmarkClipsMode)
-                {
-                    items = filteredBookmarkClips;
-                    filterActive = true;
-                    filterTxt = filterBookmarkClipsText;
-                }
-                else
-                {
-                    if (selectedViewBookmarkGroup < bookmarkGroups.size())
-                    {
-                        std::string selectedGroup = bookmarkGroups[selectedViewBookmarkGroup];
-                        std::string bookmarkFile = config.bookmarksDir + "/bookmarks_" + selectedGroup + ".txt";
-                        std::ifstream file(bookmarkFile);
-                        if (file.is_open())
-                        {
-                            std::string line;
-                            while (std::getline(file, line))
-                            {
-                                size_t pos = line.find('|');
-                                if (pos != std::string::npos && pos > 0)
-                                {
-                                    std::string content = line.substr(pos + 1);
-                                    try
-                                    {
-                                        items.push_back(decrypt(content, config));
-                                    }
-                                    catch (...)
-                                    {
-                                        items.push_back(content);
-                                    }
-                                }
-                            }
-                            file.close();
-                        }
-                    }
-                }
-                int maxContentLength = calculateDialogContentLength(dims);
-                for (auto& item : items)
-                {
-                    if (static_cast<int>(item.length()) > maxContentLength)
-                    {
-                        item = smartTrim(item, maxContentLength);
-                    }
-                    for (char& c : item)
-                    {
-                        if (c == '\n' || c == '\r') c = ' ';
-                    }
-                }
-                if (selectedViewBookmarkItem >= items.size() && !items.empty())
-                {
-                    selectedViewBookmarkItem = items.size() - 1;
-                }
-                selItem = selectedViewBookmarkItem;
-                scrollOff = viewBookmarksScrollOffset;
-                emptyMsg = "No bookmarks in this group";
+                selectedViewBookmarkGroup = items.size() - 1;
             }
 
-            drawViewBookmarksDialog(hdc, dims,
-                                  title, items, selItem, scrollOff,
-                                  filterActive, filterTxt, itemLH, emptyMsg,
-                                  config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
-                                  WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
+            DialogViewData view;
+            view.title = "Bookmarks: /" + uiFitText(viewBookmarkCurrentPath, maxChars - 12);
+            view.items = items;
+            view.selectedItem = selectedViewBookmarkGroup;
+            view.scrollOffset = viewBookmarksScrollOffset;
+            view.emptyMessage = "No groups or bookmarks in this folder";
+            if (filterBookmarksMode)
+            {
+                view.footer = "Filter: /" + uiFitText(filterBookmarksText, maxChars - 9) + "_";
+            }
+
+            uiDrawDialog(hdc, layout, view, makeDialogStyle(config), WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         }
 
         if (pinnedDialogVisible)
@@ -780,6 +647,7 @@
         DeleteObject(hFont);
         ReleaseDC(hwnd, hdc);
     }
+//!
 #endif
 // End Windows UI Methods
 

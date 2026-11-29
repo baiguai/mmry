@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Key Filter Delete
+
+    !_method
+
+    ----
+
+    Handles key filter delete behavior.
+*/
 bool ClipboardManager::key_filter_delete()
 {
     if (!items.empty() && selectedItem < getDisplayItemCount())
@@ -22,7 +31,17 @@ bool ClipboardManager::key_filter_delete()
     }
     return true;
 }
+//!
 
+/*!
+    Key Filter Copy
+
+    !_method
+
+    ----
+
+    Handles key filter copy behavior.
+*/
 bool ClipboardManager::key_filter_copy()
 {
     if (!items.empty() && selectedItem < getDisplayItemCount())
@@ -45,7 +64,17 @@ bool ClipboardManager::key_filter_copy()
     }
     return true;
 }
+//!
 
+/*!
+    Key Filter Down
+
+    !_method
+
+    ----
+
+    Handles key filter down behavior.
+*/
 bool ClipboardManager::key_filter_down()
 {
     size_t displayCount = getDisplayItemCount();
@@ -57,7 +86,17 @@ bool ClipboardManager::key_filter_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Filter Up
+
+    !_method
+
+    ----
+
+    Handles key filter up behavior.
+*/
 bool ClipboardManager::key_filter_up()
 {
     if (selectedItem > 0)
@@ -68,3 +107,4 @@ bool ClipboardManager::key_filter_up()
     }
     return true;
 }
+//!
