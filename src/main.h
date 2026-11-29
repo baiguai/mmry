@@ -80,6 +80,30 @@ struct ClipboardItem
 //!
 
 
+/*!
+    Bookmark Entry Struct
+*/
+//>>
+struct BookmarkEntry
+{
+    bool isGroup { false };
+    std::string path;
+    std::string content;
+    std::string display;
+};
+
+inline std::string formatBookmarkEntry(const BookmarkEntry& entry)
+{
+    if (entry.isGroup)
+    {
+        return "/ " + entry.display;
+    }
+    return "  " + entry.display;
+}
+//<<
+//!
+
+
 
 /*!
     Single Instance Class
@@ -337,6 +361,7 @@ inline int ignore_x11_errors(Display* d, XErrorEvent* e)
 
     // Add to bookmark dialog state
     inline bool addToBookmarkDialogVisible { false };
+    inline std::string addBookmarkCurrentPath;
     inline size_t selectedAddBookmarkGroup { 0 };
     inline size_t addBookmarkScrollOffset { 0 }; // For scrolling long lists
     inline bool addBookmarkNameMode { false };
@@ -357,9 +382,8 @@ inline int ignore_x11_errors(Display* d, XErrorEvent* e)
 
     // View bookmarks dialog state
     inline bool viewBookmarksDialogVisible { false };
-    inline bool viewBookmarksShowingGroups { true }; // true = groups, false = clips
+    inline std::string viewBookmarkCurrentPath;
     inline size_t selectedViewBookmarkGroup { 0 };
-    inline size_t selectedViewBookmarkItem { 0 };
     inline size_t viewBookmarksScrollOffset { 0 }; // For scrolling long lists
 
     // Bookmark dialog filtering
@@ -368,11 +392,6 @@ inline int ignore_x11_errors(Display* d, XErrorEvent* e)
 
     inline bool filterAddBookmarksMode { false };
     inline std::string filterAddBookmarksText;
-
-    // Bookmark clips filtering
-    inline bool filterBookmarkClipsMode { false };
-    inline std::string filterBookmarkClipsText;
-    inline std::vector<std::string> filteredBookmarkClips;
     //<<
 //!
 

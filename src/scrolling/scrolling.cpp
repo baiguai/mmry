@@ -1,58 +1,5 @@
 #include "../clipboard_manager.h"
 
-void ClipboardManager::updateScrollOffset()
-{
-    DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-    const int ITEM_LINE_HEIGHT = 25; // Now uses LINE_HEIGHT
-    
-    // This 'y' is the starting point of the list within the dialog
-    // This needs to match the y = dims.y + 60 in drawViewBookmarksDialog
-    const int LIST_START_OFFSET_Y = 60; 
-
-    // Calculate how many items can actually fit in the scrollable area
-    // dims.contentHeight is the total content area. Subtract the space taken by the header.
-    int availableHeightForScrollableItems = dims.contentHeight - LIST_START_OFFSET_Y;
-    
-    int dynamicVisibleItems = std::max(1, availableHeightForScrollableItems / ITEM_LINE_HEIGHT);
-
-    if (viewBookmarksShowingGroups)
-    {
-        // Scrolling for groups
-        if (selectedViewBookmarkGroup < viewBookmarksScrollOffset)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkGroup;
-        }
-        else if (selectedViewBookmarkGroup >= viewBookmarksScrollOffset + dynamicVisibleItems)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkGroup - dynamicVisibleItems + 1;
-        }
-    }
-    else
-    {
-        // Scrolling for clips
-        size_t currentItemCount = filterBookmarkClipsMode ? filteredBookmarkClips.size() : getBookmarkItemCount();
-        
-        if (selectedViewBookmarkItem < viewBookmarksScrollOffset)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkItem;
-        }
-        else if (selectedViewBookmarkItem >= viewBookmarksScrollOffset + dynamicVisibleItems)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkItem - dynamicVisibleItems + 1;
-        }
-
-        // Ensure scroll offset does not exceed available items
-        if (currentItemCount == 0)
-        {
-            viewBookmarksScrollOffset = 0;
-        }
-        else if (viewBookmarksScrollOffset + dynamicVisibleItems > currentItemCount)
-        {
-            viewBookmarksScrollOffset = std::max(0, (int)currentItemCount - dynamicVisibleItems);
-        }
-    }
-}
-
 void ClipboardManager::updateEditDialogScrollOffset()
 {
     DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 400);
@@ -155,30 +102,6 @@ void ClipboardManager::updatePinnedScrollOffset()
         viewPinnedScrollOffset = selectedViewPinnedItem - m_maxVisiblePinnedItems + 1;
     }
 }
-
-/*!
-    Update Add Bookmark Scroll Offset
-
-    !_method
-
-    ----
-
-    Keeps the selected bookmark group visible in the Bookmark Group dialog.
-*/
-void ClipboardManager::updateAddBookmarkScrollOffset()
-{
-    const int VISIBLE_ITEMS = 10; // Number of groups visible in add bookmark dialog
-    
-    if (selectedAddBookmarkGroup < addBookmarkScrollOffset)
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup;
-    }
-    else if (selectedAddBookmarkGroup >= addBookmarkScrollOffset + VISIBLE_ITEMS)
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup - VISIBLE_ITEMS + 1;
-    }
-}
-//!
 
 void ClipboardManager::updateThemeSelectScrollOffset()
 {

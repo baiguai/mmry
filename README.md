@@ -82,7 +82,8 @@ mmry_cpp
 ### Hotkeys
 - `Ctrl+Alt+C` - Show/hide clipboard window
 - `?` - Show help dialog
-- `m` - Bookmark groups (`a` to add a new group)
+- `m` - Bookmark dialogs (`a` adds a child group, `l`/`h` enter/leave groups)
+- `` ` `` - View bookmarks (`l`/`h` enter/leave groups)
 - `/` - Filter clipboard items
 - `Escape` - Hide window
 - `Shift+Q` - Quit application

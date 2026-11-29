@@ -1,0 +1,212 @@
+#include "../clipboard_manager.h"
+
+bool ClipboardManager::key_addmarks_add()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    std::string targetPath { addBookmarkCurrentPath };
+
+    if (selectedAddBookmarkGroup < entries.size() && entries[selectedAddBookmarkGroup].isGroup)
+    {
+        targetPath = entries[selectedAddBookmarkGroup].path;
+    }
+
+    if (!items.empty() && selectedItem < getDisplayItemCount())
+    {
+        size_t actualIndex { getActualItemIndex(selectedItem) };
+        std::string clipContent { items[actualIndex].content };
+        bool alreadyExists { false };
+
+        for (const auto& line : getBookmarkClipLines(targetPath))
+        {
+            size_t pos { line.find('|') };
+            if (pos == std::string::npos || pos == 0)
+            {
+                continue;
+            }
+
+            std::string encrypted { line.substr(pos + 1) };
+            std::string decrypted { encrypted };
+            try
+            {
+                decrypted = decrypt(encrypted, config);
+            }
+            catch (...)
+            {
+            }
+
+            if (decrypted == clipContent)
+            {
+                alreadyExists = true;
+                break;
+            }
+        }
+
+        if (!alreadyExists)
+        {
+            addClipToBookmarkGroup(targetPath, clipContent);
+            std::cout << "Added clip to bookmark group: " << (targetPath.empty() ? "default" : targetPath) << "\n";
+        }
+        else
+        {
+            std::cout << "Clip already exists in bookmark group: " << (targetPath.empty() ? "default" : targetPath) << "\n";
+        }
+    }
+
+    addToBookmarkDialogVisible = false;
+    filterAddBookmarksMode = false;
+    filterAddBookmarksText.clear();
+    drawConsole();
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_down()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    if (!entries.empty() && selectedAddBookmarkGroup < entries.size() - 1)
+    {
+        selectedAddBookmarkGroup++;
+        updateAddBookmarkScrollOffset();
+        drawConsole();
+    }
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_up()
+{
+    if (selectedAddBookmarkGroup > 0)
+    {
+        selectedAddBookmarkGroup--;
+        updateAddBookmarkScrollOffset();
+        drawConsole();
+    }
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_top()
+{
+    selectedAddBookmarkGroup = 0;
+    addBookmarkScrollOffset = 0;
+    drawConsole();
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_bottom()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    if (!entries.empty())
+    {
+        selectedAddBookmarkGroup = entries.size() - 1;
+        updateAddBookmarkScrollOffset();
+        drawConsole();
+    }
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_delete()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    if (selectedAddBookmarkGroup >= entries.size())
+    {
+        return true;
+    }
+
+    const auto& selected { entries[selectedAddBookmarkGroup] };
+
+    if (selected.isGroup)
+    {
+        deleteBookmarkGroup(selected.path);
+        saveBookmarkGroups();
+        filterAddBookmarksMode = false;
+        filterAddBookmarksText.clear();
+    }
+    else
+    {
+        auto lines { getBookmarkClipLines(addBookmarkCurrentPath) };
+        for (size_t i = 0; i < lines.size(); ++i)
+        {
+            size_t pos { lines[i].find('|') };
+            if (pos == std::string::npos || pos == 0)
+            {
+                continue;
+            }
+
+            std::string encrypted { lines[i].substr(pos + 1) };
+            std::string content { encrypted };
+            try
+            {
+                content = decrypt(encrypted, config);
+            }
+            catch (...)
+            {
+            }
+
+            if (content == selected.content)
+            {
+                lines.erase(lines.begin() + static_cast<long>(i));
+                setBookmarkClipLines(addBookmarkCurrentPath, lines);
+                break;
+            }
+        }
+    }
+
+    auto remaining { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    if (selectedAddBookmarkGroup >= remaining.size() && !remaining.empty())
+    {
+        selectedAddBookmarkGroup = remaining.size() - 1;
+    }
+    if (remaining.empty())
+    {
+        selectedAddBookmarkGroup = 0;
+    }
+
+    updateAddBookmarkScrollOffset();
+    drawConsole();
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_enter_group()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    if (selectedAddBookmarkGroup >= entries.size() || !entries[selectedAddBookmarkGroup].isGroup)
+    {
+        return true;
+    }
+
+    addBookmarkCurrentPath = entries[selectedAddBookmarkGroup].path;
+    selectedAddBookmarkGroup = 0;
+    addBookmarkScrollOffset = 0;
+    filterAddBookmarksMode = false;
+    filterAddBookmarksText.clear();
+    drawConsole();
+    return true;
+}
+
+bool ClipboardManager::key_addmarks_parent_group()
+{
+    if (addBookmarkCurrentPath.empty())
+    {
+        return true;
+    }
+
+    std::string parentPath { parentGroupPath(addBookmarkCurrentPath) };
+    std::string childPath { addBookmarkCurrentPath };
+    addBookmarkCurrentPath = parentPath;
+    selectedAddBookmarkGroup = 0;
+    addBookmarkScrollOffset = 0;
+    filterAddBookmarksMode = false;
+    filterAddBookmarksText.clear();
+
+    auto entries { getBookmarkEntries(parentPath) };
+    for (size_t i = 0; i < entries.size(); ++i)
+    {
+        if (entries[i].isGroup && entries[i].path == childPath)
+        {
+            selectedAddBookmarkGroup = i;
+            break;
+        }
+    }
+
+    updateAddBookmarkScrollOffset();
+    drawConsole();
+    return true;
+}

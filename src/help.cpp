@@ -214,12 +214,13 @@ void buildHelpTopicsCache()
     helpTopicsCache.push_back({"Escape", "Exit pinned clips", false});
 
     helpTopicsCache.push_back({"Bookmark Group Dialog:", "", true});
-    helpTopicsCache.push_back({"a", "Specify new group name", false});
-    helpTopicsCache.push_back({"D", "Delete bookmark group", false});
-    helpTopicsCache.push_back({"j/k", "Navigate group", false});
+    helpTopicsCache.push_back({"a", "Create child group here", false});
+    helpTopicsCache.push_back({"l/h", "Enter group / go to parent", false});
+    helpTopicsCache.push_back({"D", "Delete group recursively", false});
+    helpTopicsCache.push_back({"j/k", "Navigate groups then clips", false});
     helpTopicsCache.push_back({"g/G", "Top/bottom", false});
-    helpTopicsCache.push_back({"/", "Begin filtering groups", false});
-    helpTopicsCache.push_back({"Enter", "Add clip to selected group", false});
+    helpTopicsCache.push_back({"/", "Begin filtering groups and clips", false});
+    helpTopicsCache.push_back({"Enter", "Add clip to current or selected group", false});
     helpTopicsCache.push_back({"Escape", "Exit filtering / Exit dialog", false});
 
     helpTopicsCache.push_back({"New Bookmark Group Name:", "", true});
@@ -229,12 +230,12 @@ void buildHelpTopicsCache()
     helpTopicsCache.push_back({"Escape", "Hide name field", false});
 
     helpTopicsCache.push_back({"View/Delete/Use Bookmarks Dialog", "", true});
-    helpTopicsCache.push_back({"j/k", "Navigate groups/clips", false});
+    helpTopicsCache.push_back({"j/k", "Navigate groups then clips", false});
     helpTopicsCache.push_back({"g/G", "Top/bottom", false});
-    helpTopicsCache.push_back({"h", "Back to groups list", false});
-    helpTopicsCache.push_back({"Shift+d", "Delete item", false});
-    helpTopicsCache.push_back({"/", "Begin filtering groups", false});
-    helpTopicsCache.push_back({"Enter", "View group clips/copy clip", false});
+    helpTopicsCache.push_back({"l/h", "Enter group / go to parent", false});
+    helpTopicsCache.push_back({"Shift+d", "Delete group recursively / delete clip", false});
+    helpTopicsCache.push_back({"/", "Begin filtering groups and clips", false});
+    helpTopicsCache.push_back({"Enter", "Enter group / copy clip", false});
     helpTopicsCache.push_back({"Escape", "Exit filtering / Exit dialog", false});
 
     helpTopicsCache.push_back({"Commands:", "", true});

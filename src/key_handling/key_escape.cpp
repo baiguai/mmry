@@ -34,13 +34,6 @@ bool ClipboardManager::key_global_escape()
         drawConsole();
         return true;
     }
-    if (filterBookmarkClipsMode)
-    {
-        filterBookmarkClipsMode = false;
-        filterBookmarkClipsText.clear();
-        drawConsole();
-        return true;
-    }
     if (pinnedDialogVisible)
     {
         pinnedDialogVisible = false;

@@ -297,224 +297,111 @@
                 if (key_marks_show()) return;
             }
 
-
-            // Groups view
-            //
-            if (viewBookmarksShowingGroups)
+            if (filterBookmarksMode)
             {
-                if (key_value == "CONTROL_DELETE")
+                if (key_value == "RETURN")
                 {
-                    if (key_marks_groups_delete()) return;
+                    if (key_marks_activate()) return;
                 }
-
-                if (filterBookmarksMode)
+                if (key_value == "ESCAPE")
                 {
-                    if (key_value == "RETURN")
+                    filterBookmarksMode = false;
+                    filterBookmarksText.clear();
+                    updateScrollOffset();
+                    drawConsole();
+                    return;
+                }
+                if (key_value == "j" || key_value == "DOWN")
+                {
+                    if (key_marks_down()) return;
+                }
+                if (key_value == "k" || key_value == "UP")
+                {
+                    if (key_marks_up()) return;
+                }
+                if (key_value == "g")
+                {
+                    if (key_marks_top()) return;
+                }
+                if (key_value == "G")
+                {
+                    if (key_marks_bottom()) return;
+                }
+                if (key_value == "BACKSPACE")
+                {
+                    if (!filterBookmarksText.empty())
                     {
-                        if (key_marks_groups_clips()) return;
-                    }
-                    if (key_value == "ESCAPE")
-                    {
-                        filterBookmarksMode = false;
-                        filterBookmarksText.clear();
+                        filterBookmarksText.pop_back();
+                        updateScrollOffset();
                         drawConsole();
-                        return;
                     }
-                    // ADDED: UP/DOWN arrow key handling for filtered bookmark groups
-                    if (key_value == "j" || key_value == "DOWN")
-                    {
-                        if (key_marks_groups_down()) return;
-                    }
-
-                    if (key_value == "k" || key_value == "UP")
-                    {
-                        if (key_marks_groups_up()) return;
-                    }
-                    // End ADDED
-                    if (key_value == "BACKSPACE")
-                    {
-                        if (!filterBookmarksText.empty())
-                        {
-                            filterBookmarksText.pop_back();
-                            drawConsole();
-                        }
-                        return;
-                    }
-                    // Text input for filter
+                    return;
+                }
 #ifdef _WIN32
-                    char typedChar = getCharFromMsg(msg);
-                    if (typedChar != 0)
+                char typedChar = getCharFromMsg(msg);
+                if (typedChar != 0 && typedChar != '\r' && typedChar != '\n')
+                {
+                    if (!(filterBookmarksText.empty() && typedChar == '/'))
                     {
                         filterBookmarksText += typedChar;
+                        updateScrollOffset();
                         drawConsole();
                     }
+                }
 #else
-                    char buffer[10];
-                    int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
-                    if (count > 0)
+                char buffer[10];
+                int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
+                if (count > 0 && buffer[0] != '\r' && buffer[0] != '\n')
+                {
+                    if (!(filterBookmarksText.empty() && buffer[0] == '/'))
                     {
                         filterBookmarksText += std::string(buffer, count);
+                        updateScrollOffset();
                         drawConsole();
                     }
+                }
 #endif
-                    return;
-                }
-
-                if (key_value == "/")
-                {
-                    filterBookmarksMode = true;
-                    filterBookmarksText.clear();
-                    drawConsole();
-                    return;
-                }
-                if (key_value == "j" || key_value == "DOWN")
-                {
-                    if (key_marks_groups_down()) return;
-                }
-
-                if (key_value == "k" || key_value == "UP")
-                {
-                    if (key_marks_groups_up()) return;
-                }
-
-                if (key_value == "g")
-                {
-                    if (key_marks_groups_top()) return;
-                }
-
-                if (key_value == "G")
-                {
-                    if (key_marks_groups_bottom()) return;
-                }
-
-                if (key_value == "D")
-                {
-                    if (key_marks_groups_delete()) return;
-                }
-
-                if (key_value == "RETURN")
-                {
-                    if (key_marks_groups_clips()) return;
-                }
+                return;
             }
 
-            // Clips are being shown
-            //
-            else
+            if (key_value == "/")
             {
-                if (filterBookmarkClipsMode)
-                {
-                    if (key_value == "RETURN")
-                    {
-                        if (key_marks_clips_copy()) return;
-                    }
-                    if (key_value == "ESCAPE")
-                    {
-                        filterBookmarkClipsMode = false;
-                        filterBookmarkClipsText.clear();
-                        drawConsole();
-                        return;
-                    }
-                    if (key_value == "BACKSPACE")
-                    {
-                        if (!filterBookmarkClipsText.empty()) {
-                            filterBookmarkClipsText.pop_back();
-                            updateFilteredBookmarkClips();
-                            drawConsole();
-                        }
-                        return;
-                    }
-                    // ADDED: UP/DOWN arrow key handling for filtered bookmark clips
-                    if (key_value == "j" || key_value == "DOWN")
-                    {
-                        if (key_marks_clips_down()) return;
-                    }
-
-                    if (key_value == "k" || key_value == "UP")
-                    {
-                        if (key_marks_clips_up()) return;
-                    }
-                    // End ADDED
-                    // Text input for filter
-#ifdef _WIN32
-                    char typedChar = getCharFromMsg(msg);
-                    if (typedChar != 0 && typedChar != '\r' && typedChar != '\n')
-                    {
-                        // Don't add the triggering '/' as the first character
-                        if (filterBookmarkClipsText.empty() && typedChar == '/')
-                        {
-                            // do nothing
-                        }
-                        else
-                        {
-                            filterBookmarkClipsText += typedChar;
-                            updateFilteredBookmarkClips();
-                            drawConsole();
-                        }
-                    }
-#else
-                    char buffer[10];
-                    int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
-                    if (count > 0 && buffer[0] != '\r' && buffer[0] != '\n')
-                    {
-                        // Don't add the triggering '/' as the first character
-                        if (filterBookmarkClipsText.empty() && buffer[0] == '/')
-                        {
-                            // do nothing
-                        }
-                        else
-                        {
-                            filterBookmarkClipsText += std::string(buffer, count);
-                            updateFilteredBookmarkClips();
-                            drawConsole();
-                        }
-                    }
-#endif
-                    return;
-                }
-
-                if (key_value == "/")
-                {
-                    filterBookmarkClipsMode = true;
-                    filterBookmarkClipsText.clear();
-                    updateFilteredBookmarkClips(); // Initial filter
-                    drawConsole();
-                    return;
-                }
-                if (key_value == "j" || key_value == "DOWN")
-                {
-                    if (key_marks_clips_down()) return;
-                }
-
-                if (key_value == "k" || key_value == "UP")
-                {
-                    if (key_marks_clips_up()) return;
-                }
-
-                if (key_value == "g")
-                {
-                    if (key_marks_clips_top()) return;
-                }
-
-                if (key_value == "G")
-                {
-                    if (key_marks_clips_bottom()) return;
-                }
-
-                if (key_value == "D")
-                {
-                    if (key_marks_clips_delete()) return;
-                }
-
-                if (key_value == "RETURN")
-                {
-                    if (key_marks_clips_copy()) return;
-                }
-
-                if (key_value == "h")
-                {
-                    if (key_marks_clips_groups()) return;
-                }
+                filterBookmarksMode = true;
+                filterBookmarksText.clear();
+                drawConsole();
+                return;
+            }
+            if (key_value == "j" || key_value == "DOWN")
+            {
+                if (key_marks_down()) return;
+            }
+            if (key_value == "k" || key_value == "UP")
+            {
+                if (key_marks_up()) return;
+            }
+            if (key_value == "g")
+            {
+                if (key_marks_top()) return;
+            }
+            if (key_value == "G")
+            {
+                if (key_marks_bottom()) return;
+            }
+            if (key_value == "D")
+            {
+                if (key_marks_delete()) return;
+            }
+            if (key_value == "RETURN")
+            {
+                if (key_marks_activate()) return;
+            }
+            if (key_value == "l")
+            {
+                if (key_marks_enter_group()) return;
+            }
+            if (key_value == "h")
+            {
+                if (key_marks_parent_group()) return;
             }
             return;
         }
@@ -650,7 +537,7 @@
 
             if (key_value == "D")
             {
-                if (key_marks_groups_delete()) return;
+                if (key_addmarks_delete()) return;
             }
 
             if (key_value == "RETURN")
@@ -676,6 +563,16 @@
             if (key_value == "G")
             {
                 if (key_addmarks_bottom()) return;
+            }
+
+            if (key_value == "l")
+            {
+                if (key_addmarks_enter_group()) return;
+            }
+
+            if (key_value == "h")
+            {
+                if (key_addmarks_parent_group()) return;
             }
 
             return;

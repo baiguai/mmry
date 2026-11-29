@@ -81,6 +81,7 @@ void drawPinnedDialog(
 void drawAddToBookmarkDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const DialogDimensions& dims,
+    const std::string& currentPath,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,
@@ -136,6 +137,7 @@ void drawPinnedDialog(
 void drawAddToBookmarkDialog(
     HDC hdc,
     const DialogDimensions& dims,
+    const std::string& currentPath,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,

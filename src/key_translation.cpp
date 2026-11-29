@@ -17,8 +17,8 @@
 
     ----
 
-    Maps a platform key event to a named key, including the 'a' binding used
-    to add a bookmark group from the Bookmark Group dialog.
+    Maps a platform key event to a named key, including the bookmark dialog
+    bindings used to add groups and navigate between them.
 */
 std::string translateKey(void* eventPtr)
 {
@@ -49,6 +49,7 @@ std::string translateKey(void* eventPtr)
     if (keysym == XK_i) key_value = "i";
     if (keysym == XK_j) key_value = "j";
     if (keysym == XK_k) key_value = "k";
+    if (keysym == XK_l) key_value = "l";
     if (keysym == XK_m) key_value = "m";
     if (keysym == XK_p) key_value = "p";
     if (keysym == XK_Q && (keyEvent->state & ShiftMask)) key_value = "Q";
@@ -96,6 +97,7 @@ std::string translateKey(void* eventPtr)
     if (msg->wParam == 'I') key_value = "i";
     if (msg->wParam == 'J') key_value = "j";
     if (msg->wParam == 'K') key_value = "k";
+    if (msg->wParam == 'L') key_value = "l";
     if (msg->wParam == 'M' && !(GetKeyState(VK_SHIFT) & 0x8000)) key_value = "m";
     if (msg->wParam == 'P') key_value = "p";
     if (msg->wParam == 'Q' && (GetKeyState(VK_SHIFT) & 0x8000)) key_value = "Q";

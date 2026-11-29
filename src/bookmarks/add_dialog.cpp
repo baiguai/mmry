@@ -26,12 +26,16 @@ bool ClipboardManager::key_addmarks_name_start()
 
     ----
 
-    Appends a typed character to the new group name field.
+    Appends a typed character to the new group name field. Path and registry
+    separators are ignored so nested names cannot corrupt group storage.
 */
 bool ClipboardManager::key_addmarks_name_add_char(char c)
 {
-    addBookmarkNameInput += c;
-    drawConsole();
+    if (c != '/' && c != '|' && c != '\r' && c != '\n')
+    {
+        addBookmarkNameInput += c;
+        drawConsole();
+    }
     return true;
 }
 //!
@@ -82,8 +86,8 @@ bool ClipboardManager::key_addmarks_name_hide()
 
     ----
 
-    Creates a bookmark group from the name field (unless one with that name
-    already exists), selects it in the dialog and hides the field.
+    Creates a child group under the currently open group (unless one with that
+    name already exists), selects it in the dialog and hides the field.
 */
 bool ClipboardManager::key_addmarks_create_group()
 {
@@ -92,24 +96,38 @@ bool ClipboardManager::key_addmarks_create_group()
         return true;
     }
 
-    bool groupExists = false;
-    for (size_t i = 0; i < bookmarkGroups.size(); ++i)
+    std::string fullPath { joinGroupPath(addBookmarkCurrentPath, addBookmarkNameInput) };
+    bool groupExists { false };
+    for (const auto& group : bookmarkGroups)
     {
-        if (bookmarkGroups[i] == addBookmarkNameInput)
+        if (group == fullPath)
         {
             groupExists = true;
-            selectedAddBookmarkGroup = i;
             break;
         }
     }
 
     if (!groupExists)
     {
-        bookmarkGroups.push_back(addBookmarkNameInput);
-        selectedAddBookmarkGroup = bookmarkGroups.size() - 1;
+        bookmarkGroups.push_back(fullPath);
         saveBookmarkGroups();
     }
 
+    filterAddBookmarksMode = false;
+    filterAddBookmarksText.clear();
+
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath) };
+    selectedAddBookmarkGroup = 0;
+    for (size_t i = 0; i < entries.size(); ++i)
+    {
+        if (entries[i].isGroup && entries[i].path == fullPath)
+        {
+            selectedAddBookmarkGroup = i;
+            break;
+        }
+    }
+
+    addBookmarkScrollOffset = 0;
     updateAddBookmarkScrollOffset();
     addBookmarkNameMode = false;
     addBookmarkNameInput.clear();

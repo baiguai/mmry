@@ -1013,6 +1013,87 @@
     "content": "",
     "children": [
       {
+        "id": "8ab28bd4",
+        "title": "bookmarks",
+        "content": "",
+        "children": [
+          {
+            "id": "887fdcf1",
+            "title": "add_dialog.cpp",
+            "content": "",
+            "children": [
+              {
+                "id": "4a26e6cf",
+                "title": "Add Marks Create Group",
+                "content": "Add Marks Create Group\n\nSignature: bool ClipboardManager::key_addmarks_create_group()\nMethod: key_addmarks_create_group\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nCreates a child group under the currently open group (unless one with that\nname already exists), selects it in the dialog and hides the field.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "8d48b1b3",
+                "title": "Add Marks Name Add Char",
+                "content": "Add Marks Name Add Char\n\nSignature: bool ClipboardManager::key_addmarks_name_add_char(char c)\nMethod: key_addmarks_name_add_char\nReturns: bool ClipboardManager\nParameters:\n    c char\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nAppends a typed character to the new group name field. Path and registry\nseparators are ignored so nested names cannot corrupt group storage.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "cb435b6d",
+                "title": "Add Marks Name Back",
+                "content": "Add Marks Name Back\n\nSignature: bool ClipboardManager::key_addmarks_name_back()\nMethod: key_addmarks_name_back\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nRemoves the last character from the new group name field.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "18b45408",
+                "title": "Add Marks Name Hide",
+                "content": "Add Marks Name Hide\n\nSignature: bool ClipboardManager::key_addmarks_name_hide()\nMethod: key_addmarks_name_hide\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [key_global_escape]_Global Escape_\n\n--------------------------------------------------------------------------------\n\nHides the new group name field without creating a group, leaving the\nBookmark Group dialog open.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "1c22d296",
+                "title": "Add Marks Name Start",
+                "content": "Add Marks Name Start\n\nSignature: bool ClipboardManager::key_addmarks_name_start()\nMethod: key_addmarks_name_start\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nShows the new group name field in the Bookmark Group dialog, clearing any\ntext left over from a previous entry.",
+                "children": [],
+                "expanded": false
+              }
+            ],
+            "expanded": false
+          },
+          {
+            "id": "c702a0dd",
+            "title": "ui_linux.cpp",
+            "content": "",
+            "children": [
+              {
+                "id": "b2d8e863",
+                "title": "Draw Add To Bookmark Dialog",
+                "content": "Draw Add To Bookmark Dialog\n\nSignature: void drawAddToBookmarkDialog( Display* display, Window window, GC gc, XFontStruct* font, const DialogDimensions& dims, const std::string& currentPath, const std::vector<std::string>& displayedGroups, size_t selectedGroup, size_t scrollOffset, bool filterMode, const std::string& filterText, bool nameMode, const std::string& nameInput, unsigned long bgColor, unsigned long textColor, unsigned long selColor, unsigned long borderColor)\nMethod: drawAddToBookmarkDialog\nReturns: void\nParameters:\n    display         Display*\n    window          Window\n    gc              GC\n    font            XFontStruct*\n    dims            const DialogDimensions&\n    currentPath     const std::string&\n    displayedGroups const std::vector<std::string>&\n    selectedGroup   size_t\n    scrollOffset    size_t\n    filterMode      bool\n    filterText      const std::string&\n    nameMode        bool\n    nameInput       const std::string&\n    bgColor         unsigned long\n    textColor       unsigned long\n    selColor        unsigned long\n    borderColor     unsigned long\nCalls: (none found)\nCalled By: (none found)\n\n--------------------------------------------------------------------------------\n\nDraws the Bookmark Group dialog, including the optional new group name\nfield used by the 'a' key binding.",
+                "children": [],
+                "expanded": false
+              }
+            ],
+            "expanded": false
+          },
+          {
+            "id": "870c00ca",
+            "title": "ui_win32.cpp",
+            "content": "",
+            "children": [
+              {
+                "id": "55b8e642",
+                "title": "Draw Add To Bookmark Dialog",
+                "content": "Draw Add To Bookmark Dialog\n\nSignature: void drawAddToBookmarkDialog( HDC hdc, const DialogDimensions& dims, const std::string& currentPath, const std::vector<std::string>& displayedGroups, size_t selectedGroup, size_t scrollOffset, bool filterMode, const std::string& filterText, bool nameMode, const std::string& nameInput, unsigned long bgColor, unsigned long textColor, unsigned long selColor, unsigned long borderColor, int winSelRectHeight, int winSelRectOffsetY)\nMethod: drawAddToBookmarkDialog\nReturns: void\nParameters:\n    hdc               HDC\n    dims              const DialogDimensions&\n    currentPath       const std::string&\n    displayedGroups   const std::vector<std::string>&\n    selectedGroup     size_t\n    scrollOffset      size_t\n    filterMode        bool\n    filterText        const std::string&\n    nameMode          bool\n    nameInput         const std::string&\n    bgColor           unsigned long\n    textColor         unsigned long\n    selColor          unsigned long\n    borderColor       unsigned long\n    winSelRectHeight  int\n    winSelRectOffsetY int\nCalls: (none found)\nCalled By: (none found)\n\n--------------------------------------------------------------------------------\n\nDraws the Bookmark Group dialog, including the optional new group name\nfield used by the 'a' key binding.",
+                "children": [],
+                "expanded": false
+              }
+            ],
+            "expanded": false
+          }
+        ],
+        "expanded": false
+      },
+      {
         "id": "213f3ac2",
         "title": "clipboard",
         "content": "",
@@ -1114,49 +1195,6 @@
             "expanded": false
           },
           {
-            "id": "24c2b013",
-            "title": "key_groups.cpp",
-            "content": "",
-            "children": [
-              {
-                "id": "508b8208",
-                "title": "Add Marks Create Group",
-                "content": "Add Marks Create Group\n\nSignature: bool ClipboardManager::key_addmarks_create_group()\nMethod: key_addmarks_create_group\nReturns: bool ClipboardManager\nCalls:\n    [updateAddBookmarkScrollOffset]_Update Add Bookmark Scroll Offset_\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nCreates a bookmark group from the name field (unless one with that name\nalready exists), selects it in the dialog and hides the field.",
-                "children": [],
-                "expanded": false
-              },
-              {
-                "id": "6746404e",
-                "title": "Add Marks Name Add Char",
-                "content": "Add Marks Name Add Char\n\nSignature: bool ClipboardManager::key_addmarks_name_add_char(char c)\nMethod: key_addmarks_name_add_char\nReturns: bool ClipboardManager\nParameters:\n    c char\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nAppends a typed character to the new group name field.",
-                "children": [],
-                "expanded": false
-              },
-              {
-                "id": "e97eac74",
-                "title": "Add Marks Name Back",
-                "content": "Add Marks Name Back\n\nSignature: bool ClipboardManager::key_addmarks_name_back()\nMethod: key_addmarks_name_back\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nRemoves the last character from the new group name field.",
-                "children": [],
-                "expanded": false
-              },
-              {
-                "id": "5a560b93",
-                "title": "Add Marks Name Hide",
-                "content": "Add Marks Name Hide\n\nSignature: bool ClipboardManager::key_addmarks_name_hide()\nMethod: key_addmarks_name_hide\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [key_global_escape]_Global Escape_\n\n--------------------------------------------------------------------------------\n\nHides the new group name field without creating a group, leaving the\nBookmark Group dialog open.",
-                "children": [],
-                "expanded": false
-              },
-              {
-                "id": "082249f9",
-                "title": "Add Marks Name Start",
-                "content": "Add Marks Name Start\n\nSignature: bool ClipboardManager::key_addmarks_name_start()\nMethod: key_addmarks_name_start\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nShows the new group name field in the Bookmark Group dialog, clearing any\ntext left over from a previous entry.",
-                "children": [],
-                "expanded": false
-              }
-            ],
-            "expanded": false
-          },
-          {
             "id": "92ce5152",
             "title": "key_press_common.cpp",
             "content": "",
@@ -1171,7 +1209,7 @@
               {
                 "id": "1df981e0",
                 "title": "Handle Key Press Common",
-                "content": "Handle Key Press Common\n\nSignature: void ClipboardManager::handleKeyPressCommon(void* eventPtr)\nMethod: handleKeyPressCommon\nReturns: void ClipboardManager\nParameters:\n    eventPtr void*\nCalls:\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_addmarks_name_add_char]_Add Marks Name Add Char_\n    [key_addmarks_name_back]_Add Marks Name Back_\n    [key_addmarks_name_start]_Add Marks Name Start_\n    [key_global_escape]_Global Escape_\n    [key_main_addclip_start]_Key Main Addclip Start_\n    [moveCursorWordLeft]_Move Cursor Word Left_\n    [moveCursorWordRight]_Move Cursor Word Right_\n    [translateKey]_Translate Key_\n    [updateFilteredBookmarkClips]_Update Filtered Bookmark Clips_\nCalled By:\n    [handleKeyPress]_Handle Key Press_\n    [Windows - Window Proc Handler]_Windows - Window Proc Handler_\n\n--------------------------------------------------------------------------------\n\nRoutes a translated key press to the dialog or main-list handler that is\ncurrently active.",
+                "content": "Handle Key Press Common\n\nSignature: void ClipboardManager::handleKeyPressCommon(void* eventPtr)\nMethod: handleKeyPressCommon\nReturns: void ClipboardManager\nParameters:\n    eventPtr void*\nCalls:\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_addmarks_name_add_char]_Add Marks Name Add Char_\n    [key_addmarks_name_back]_Add Marks Name Back_\n    [key_addmarks_name_start]_Add Marks Name Start_\n    [key_global_escape]_Global Escape_\n    [key_main_addclip_start]_Key Main Addclip Start_\n    [moveCursorWordLeft]_Move Cursor Word Left_\n    [moveCursorWordRight]_Move Cursor Word Right_\n    [translateKey]_Translate Key_\nCalled By:\n    [handleKeyPress]_Handle Key Press_\n    [Windows - Window Proc Handler]_Windows - Window Proc Handler_\n\n--------------------------------------------------------------------------------\n\nRoutes a translated key press to the dialog or main-list handler that is\ncurrently active.",
                 "children": [],
                 "expanded": false
               }
@@ -1189,7 +1227,7 @@
           {
             "id": "59bea84e",
             "title": "Translate Key",
-            "content": "Translate Key\n\nSignature: std::string translateKey(void* eventPtr)\nMethod: translateKey\nReturns: std::string\nParameters:\n    eventPtr void*\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nMaps a platform key event to a named key, including the 'a' binding used\nto add a bookmark group from the Bookmark Group dialog.",
+            "content": "Translate Key\n\nSignature: std::string translateKey(void* eventPtr)\nMethod: translateKey\nReturns: std::string\nParameters:\n    eventPtr void*\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nMaps a platform key event to a named key, including the bookmark dialog\nbindings used to add groups and navigate between them.",
             "children": [],
             "expanded": false
           }
@@ -1203,27 +1241,20 @@
         "children": [
           {
             "id": "19d04705",
-            "title": "Get Bookmark Item Count",
-            "content": "Get Bookmark Item Count\n\nSignature: size_t ClipboardManager::getBookmarkItemCount()\nMethod: getBookmarkItemCount\nReturns: size_t ClipboardManager\nCalls: (none found)\nCalled By:\n    [scrolling.cpp:33]_scrolling.cpp_",
-            "children": [],
-            "expanded": false
-          },
-          {
-            "id": "d954ca81",
             "title": "Global Pointer for Signal Handling",
             "content": "Global Pointer for Signal Handling\n\n--------------------------------------------------------------------------------\n\nClipboardManager* g_manager = nullptr;\n\n#include <signal.h>\n\nvoid signal_handler(int signal)\n{\n    std::cout << \"\\nReceived signal \" << signal << \", cleaning up...\\n\";\n\n    if (g_manager)\n    {\n        // Just set running to false, don't join in signal handler\n        g_manager->setRunning(false);\n    }\n    exit(0);\n}",
             "children": [],
             "expanded": false
           },
           {
-            "id": "e594c73b",
+            "id": "d954ca81",
             "title": "Linux Main",
             "content": "Linux Main\n\nSignature: int main_linux()\nMethod: main_linux\nReturns: int\nCalls:\n    [isAnotherInstanceRunning]_Another Instance Check_\nCalled By:\n    [main]_Main_",
             "children": [],
             "expanded": false
           },
           {
-            "id": "58b5c626",
+            "id": "e594c73b",
             "title": "Main",
             "content": "Main\n\nSignature: int main()\nMethod: main\nReturns: int\nCalls:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\nCalled By: (none found)",
             "children": [],
@@ -1244,28 +1275,21 @@
             "expanded": false
           },
           {
-            "id": "4fe6346e",
+            "id": "fb8beac6",
             "title": "String to Lower",
             "content": "String to Lower\n\nSignature: std::string stringToLower(const std::string& str)\nMethod: stringToLower\nReturns: std::string\nParameters:\n    str const std::string&\nCalls: (none found)\nCalled By: (none found)",
             "children": [],
             "expanded": false
           },
           {
-            "id": "fb8beac6",
-            "title": "Update Filtered Bookmark Clips",
-            "content": "Update Filtered Bookmark Clips\n\nSignature: void ClipboardManager::updateFilteredBookmarkClips()\nMethod: updateFilteredBookmarkClips\nReturns: void ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nThis method gets a filtered list of the stored clips, if a Bookmark Group is selected\nthe filtered list is drawn from within that group.",
-            "children": [],
-            "expanded": false
-          },
-          {
-            "id": "920f700a",
+            "id": "4fe6346e",
             "title": "Windows - Window Proc Handler",
             "content": "Windows - Window Proc Handler\n\n--------------------------------------------------------------------------------\n\n#ifdef _WIN32\nLRESULT CALLBACK MMRYWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)\n{\n    // Get the ClipboardManager instance\n    ClipboardManager* manager = nullptr;\n\n    if (msg == WM_NCCREATE)\n    {\n        // Store instance pointer\n        CREATESTRUCT* pCreate = (CREATESTRUCT*)lParam;\n        manager = (ClipboardManager*)pCreate->lpCreateParams;\n        SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)manager);\n    }\n    else\n    {\n        manager = (ClipboardManager*)GetWindowLongPtr(hwnd, GWLP_USERDATA);\n    }\n\n    switch (msg)\n    {\n        case WM_SIZE:\n            if (manager)\n            {\n                int newWidth = LOWORD(lParam);\n                int newHeight = HIWORD(lParam);\n                manager->updateWindowDimensions(newWidth, newHeight);\n                manager->drawConsole();\n            }\n            return 0;\n\n        case WM_KEYDOWN:\n            // Process WM_KEYDOWN only - this prevents double processing\n            if (manager)\n            {\n                MSG winMsg = {hwnd, msg, wParam, lParam, 0, 0, 0};\n                manager->handleKeyPressCommon(&winMsg);\n            }\n            return 0;\n\n        case WM_CHAR:\n            // Skip WM_CHAR to prevent double processing\n            // All key handling is done via WM_KEYDOWN\n            return 0;\n\n        case WM_PAINT:\n            if (manager)\n            {\n                PAINTSTRUCT ps;\n                BeginPaint(hwnd, &ps);\n                manager->drawConsole();\n                EndPaint(hwnd, &ps);\n            }\n            return 0;\n\n        case WM_ERASEBKGND:\n            // Return 1 to indicate we handled background erasing\n            // This prevents Windows from erasing to white\n            return 1;\n\n        case WM_CLIPBOARDUPDATE:\n            if (manager)\n            {\n                if (OpenClipboard(hwnd))\n                {\n                    if (IsClipboardFormatAvailable(CF_TEXT))\n                    {\n                        HANDLE hData = GetClipboardData(CF_TEXT);\n                        if (hData)\n                        {\n                            char* pszText = static_cast<char*>(GlobalLock(hData));\n                            if (pszText)\n                            {\n                                manager->processClipboardContent(pszText);\n                                GlobalUnlock(hData);\n                            }\n                        }\n                    }\n                    CloseClipboard();\n                }\n            }\n            return 0;\n\n        case WM_DESTROY:\n            if (manager)\n            {\n                RemoveClipboardFormatListener(hwnd);\n            }\n            PostQuitMessage(0);\n            return 0;\n\n        default:\n            return DefWindowProc(hwnd, msg, wParam, lParam);\n    }\n}\n#endif",
             "children": [],
             "expanded": false
           },
           {
-            "id": "974db498",
+            "id": "920f700a",
             "title": "Windows Main",
             "content": "Windows Main\n\nSignature: int main_windows()\nMethod: main_windows\nReturns: int\nCalls: (none found)\nCalled By:\n    [main]_Main_",
             "children": [],
@@ -1279,6 +1303,13 @@
         "title": "main.h",
         "content": "",
         "children": [
+          {
+            "id": "bf25b94b",
+            "title": "Bookmark Entry Struct",
+            "content": "Bookmark Entry Struct\n\nstruct BookmarkEntry\n{\n    bool isGroup { false };\n    std::string path;\n    std::string content;\n    std::string display;\n};\n\ninline std::string formatBookmarkEntry(const BookmarkEntry& entry)\n{\n    if (entry.isGroup)\n    {\n        return \"/ \" + entry.display;\n    }\n    return \"  \" + entry.display;\n}",
+            "children": [],
+            "expanded": false
+          },
           {
             "id": "fe71924b",
             "title": "Clipboard Item Struct",
@@ -1294,31 +1325,31 @@
             "expanded": false
           },
           {
-            "id": "bf25b94b",
+            "id": "a8d2bce4",
             "title": "Single Instance Class",
             "content": "Single Instance Class",
             "children": [
               {
-                "id": "d733ad94",
+                "id": "5d281a7b",
                 "title": "Global Variables",
-                "content": "Global Variables\n\ninline std::atomic<bool> running;\ninline std::atomic<bool> visible;\n// Window properties\ninline int windowWidth { 800 };\ninline int windowHeight { 600 };\nconst int WINDOW_X { 100 };\nconst int WINDOW_Y { 100 };\nconst int LINE_HEIGHT { 25 };\nconst int WIN_SEL_RECT_HEIGHT { 26 };\nconst int WIN_SEL_RECT_OFFSET_Y { 4 };\nconst int FONT_SIZE { 16 };\nconst std::string FONT_NAME { \"Consolas\" };\n\n// Minimum window size constraints\nconst int MIN_WINDOW_WIDTH { 425 };\nconst int MIN_WINDOW_HEIGHT { 525 };\n\n// Dynamic width adjustment for clip list\ninline int clipListWidth { 780 }; // Default width (windowWidth - 20 for margins)\n\n// Clipboard data\ninline std::vector<ClipboardItem> items;\ninline std::string lastClipboardContent;\n\n// Navigation\ninline size_t selectedItem { 0 };\ninline size_t consoleScrollOffset { 0 }; // For scrolling main clips list\ninline bool filterMode { false };\ninline std::string filterText;\ninline std::vector<size_t> filteredItems;\ninline bool regexSubmitted { false };\ninline int pendingRepeatCount { 0 };\n\n// Command mode\ninline bool commandMode { false };\ninline std::string commandText;\n\n// Theme selection mode\ninline bool cmd_themeSelectMode { false };\ninline std::vector<std::string> availableThemes;\ninline size_t selectedTheme { 0 };\ninline size_t themeSelectScrollOffset { 0 };\n\n// Config selection mode\ninline bool cmd_configSelectMode { false };\ninline std::vector<std::string> availableConfigs;\ninline size_t selectedConfig { 0 };\ninline size_t configSelectScrollOffset { 0 };\n\n\n\n// Bookmark groups\ninline std::vector<std::string> bookmarkGroups;\n\n// Pinned dialog\ninline bool pinnedDialogVisible { false };\ninline size_t selectedViewPinnedItem { 0 };\ninline size_t viewPinnedScrollOffset { 0 }; // For scrolling long lists\ninline int m_maxVisiblePinnedItems { 1 }; // Stores the number of currently visible pinned items\n\n// Add to bookmark dialog state\ninline bool addToBookmarkDialogVisible { false };\ninline size_t selectedAddBookmarkGroup { 0 };\ninline size_t addBookmarkScrollOffset { 0 }; // For scrolling long lists\ninline bool addBookmarkNameMode { false };\ninline std::string addBookmarkNameInput;\n\n// Help dialog state\ninline bool helpDialogVisible { false };\ninline int helpDialogScrollOffset { 0 };\ninline bool helpFilterMode { false };\ninline size_t helpFilterScrollOffset { 0 };\n\n// Edit dialog state\ninline bool editDialogVisible { false };\ninline std::string editDialogInput;\ninline int editDialogScrollOffset { 0 };\ninline size_t editDialogCursorPos { 0 };\ninline size_t editDialogCursorLine { 0 };\n\n// View bookmarks dialog state\ninline bool viewBookmarksDialogVisible { false };\ninline bool viewBookmarksShowingGroups { true }; // true = groups, false = clips\ninline size_t selectedViewBookmarkGroup { 0 };\ninline size_t selectedViewBookmarkItem { 0 };\ninline size_t viewBookmarksScrollOffset { 0 }; // For scrolling long lists\n\n// Bookmark dialog filtering\ninline bool filterBookmarksMode { false };\ninline std::string filterBookmarksText;\n\ninline bool filterAddBookmarksMode { false };\ninline std::string filterAddBookmarksText;\n\n// Bookmark clips filtering\ninline bool filterBookmarkClipsMode { false };\ninline std::string filterBookmarkClipsText;\ninline std::vector<std::string> filteredBookmarkClips;",
+                "content": "Global Variables\n\ninline std::atomic<bool> running;\ninline std::atomic<bool> visible;\n// Window properties\ninline int windowWidth { 800 };\ninline int windowHeight { 600 };\nconst int WINDOW_X { 100 };\nconst int WINDOW_Y { 100 };\nconst int LINE_HEIGHT { 25 };\nconst int WIN_SEL_RECT_HEIGHT { 26 };\nconst int WIN_SEL_RECT_OFFSET_Y { 4 };\nconst int FONT_SIZE { 16 };\nconst std::string FONT_NAME { \"Consolas\" };\n\n// Minimum window size constraints\nconst int MIN_WINDOW_WIDTH { 425 };\nconst int MIN_WINDOW_HEIGHT { 525 };\n\n// Dynamic width adjustment for clip list\ninline int clipListWidth { 780 }; // Default width (windowWidth - 20 for margins)\n\n// Clipboard data\ninline std::vector<ClipboardItem> items;\ninline std::string lastClipboardContent;\n\n// Navigation\ninline size_t selectedItem { 0 };\ninline size_t consoleScrollOffset { 0 }; // For scrolling main clips list\ninline bool filterMode { false };\ninline std::string filterText;\ninline std::vector<size_t> filteredItems;\ninline bool regexSubmitted { false };\ninline int pendingRepeatCount { 0 };\n\n// Command mode\ninline bool commandMode { false };\ninline std::string commandText;\n\n// Theme selection mode\ninline bool cmd_themeSelectMode { false };\ninline std::vector<std::string> availableThemes;\ninline size_t selectedTheme { 0 };\ninline size_t themeSelectScrollOffset { 0 };\n\n// Config selection mode\ninline bool cmd_configSelectMode { false };\ninline std::vector<std::string> availableConfigs;\ninline size_t selectedConfig { 0 };\ninline size_t configSelectScrollOffset { 0 };\n\n\n\n// Bookmark groups\ninline std::vector<std::string> bookmarkGroups;\n\n// Pinned dialog\ninline bool pinnedDialogVisible { false };\ninline size_t selectedViewPinnedItem { 0 };\ninline size_t viewPinnedScrollOffset { 0 }; // For scrolling long lists\ninline int m_maxVisiblePinnedItems { 1 }; // Stores the number of currently visible pinned items\n\n// Add to bookmark dialog state\ninline bool addToBookmarkDialogVisible { false };\ninline std::string addBookmarkCurrentPath;\ninline size_t selectedAddBookmarkGroup { 0 };\ninline size_t addBookmarkScrollOffset { 0 }; // For scrolling long lists\ninline bool addBookmarkNameMode { false };\ninline std::string addBookmarkNameInput;\n\n// Help dialog state\ninline bool helpDialogVisible { false };\ninline int helpDialogScrollOffset { 0 };\ninline bool helpFilterMode { false };\ninline size_t helpFilterScrollOffset { 0 };\n\n// Edit dialog state\ninline bool editDialogVisible { false };\ninline std::string editDialogInput;\ninline int editDialogScrollOffset { 0 };\ninline size_t editDialogCursorPos { 0 };\ninline size_t editDialogCursorLine { 0 };\n\n// View bookmarks dialog state\ninline bool viewBookmarksDialogVisible { false };\ninline std::string viewBookmarkCurrentPath;\ninline size_t selectedViewBookmarkGroup { 0 };\ninline size_t viewBookmarksScrollOffset { 0 }; // For scrolling long lists\n\n// Bookmark dialog filtering\ninline bool filterBookmarksMode { false };\ninline std::string filterBookmarksText;\n\ninline bool filterAddBookmarksMode { false };\ninline std::string filterAddBookmarksText;",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "2a92f552",
+                "id": "5e1a0f10",
                 "title": "Ignore Bad Access Errors",
                 "content": "Ignore Bad Access Errors",
                 "children": [
                   {
-                    "id": "03da5926",
+                    "id": "b1f78837",
                     "title": "Linux Access Errors",
                     "content": "Linux Access Errors\n\ninline int ignore_x11_errors(Display* d, XErrorEvent* e)\n{\n    (void)d; // Suppress unused parameter warning\n    // 10 = BadAccess\n    if (e->error_code == BadAccess)\n    {\n        return 0; // ignore the error\n    }\n    return 0; // ignore all other errors too\n}",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "b1f78837",
+                    "id": "3c8f56ee",
                     "title": "Windows Access Errors",
                     "content": "Windows Access Errors\n\nLRESULT CALLBACK MMRYWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);",
                     "children": [],
@@ -1328,19 +1359,19 @@
                 "expanded": false
               },
               {
-                "id": "a6586e07",
+                "id": "b6ce02fa",
                 "title": "Private Members",
                 "content": "Private Members",
                 "children": [
                   {
-                    "id": "3b69ce0b",
+                    "id": "f6a586db",
                     "title": "Linux",
                     "content": "Linux\n\nint lockFile;\nstd::string lockPath;",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "a8d2bce4",
+                    "id": "3b69ce0b",
                     "title": "Windows",
                     "content": "Windows\n\nHANDLE mutex;",
                     "children": [],
@@ -1350,24 +1381,24 @@
                 "expanded": false
               },
               {
-                "id": "afce48fc",
+                "id": "bd99e27d",
                 "title": "Public Members",
                 "content": "Public Members",
                 "children": [
                   {
-                    "id": "a12377b7",
+                    "id": "70d1469f",
                     "title": "Another Instance Check",
                     "content": "Another Instance Check\n\nSignature: bool isAnotherInstanceRunning() const\nMethod: isAnotherInstanceRunning\nReturns: bool\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [main_linux]_Linux Main_",
                     "children": [
                       {
-                        "id": "642ec0f5",
+                        "id": "d39e1d85",
                         "title": "Linux Instance Check",
                         "content": "Linux Instance Check\n\nreturn (lockFile == -1);",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "baf91841",
+                        "id": "642ec0f5",
                         "title": "Window Instance Check",
                         "content": "Window Instance Check\n\nreturn (mutex == NULL);",
                         "children": [],
@@ -1377,19 +1408,19 @@
                     "expanded": false
                   },
                   {
-                    "id": "4753f307",
+                    "id": "2138b9f3",
                     "title": "Single Instance",
                     "content": "Single Instance\n\nSignature: SingleInstance(const std::string& appName)\nMethod: SingleInstance\nParameters:\n    appName const std::string&\nCalls: (none found)\nCalled By: (none found)",
                     "children": [
                       {
-                        "id": "e846fee9",
+                        "id": "7c41834e",
                         "title": "Linux Single Instance",
                         "content": "Linux Single Instance\n\n// Unix/Linux/macOS: Use a lock file\nlockPath = \"/tmp/\" + appName + \".lock\";\nlockFile = open(lockPath.c_str(), O_CREAT | O_RDWR, 0666);\n\nif (lockFile == -1)\n{\n    lockFile = -1;\n    return;\n}\n\n// Try to acquire exclusive lock\nif (flock(lockFile, LOCK_EX | LOCK_NB) == -1)\n{\n    close(lockFile);\n    lockFile = -1;\n}",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "bd99e27d",
+                        "id": "e846fee9",
                         "title": "Windows Single Instance",
                         "content": "Windows Single Instance\n\n// Windows: Use a named mutex\nstd::string mutexName = \"Global\\\\\" + appName + \"_SingleInstance\";\nmutex = CreateMutexA(NULL, FALSE, mutexName.c_str());\n\nif (GetLastError() == ERROR_ALREADY_EXISTS)\n{\n    CloseHandle(mutex);\n    mutex = NULL;\n}",
                         "children": [],
@@ -1399,19 +1430,19 @@
                     "expanded": false
                   },
                   {
-                    "id": "fa23d1c7",
+                    "id": "51e6d0e0",
                     "title": "Single Instance Destructor",
                     "content": "Single Instance Destructor",
                     "children": [
                       {
-                        "id": "c80a1fba",
+                        "id": "0ed5aecb",
                         "title": "Linux Destructor",
                         "content": "Linux Destructor\n\nif (lockFile != -1)\n{\n    flock(lockFile, LOCK_UN);\n    close(lockFile);\n    unlink(lockPath.c_str());\n}",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "8503a0d0",
+                        "id": "c80a1fba",
                         "title": "Windows Destructor",
                         "content": "Windows Destructor\n\nif (mutex)\n{\n    CloseHandle(mutex);\n}",
                         "children": [],
@@ -1424,7 +1455,7 @@
                 "expanded": false
               },
               {
-                "id": "1ae840e3",
+                "id": "2a92f552",
                 "title": "String to Lower Helper",
                 "content": "String to Lower Helper\n\nstd::string stringToLower(const std::string& str);",
                 "children": [],
@@ -1449,64 +1480,11 @@
               {
                 "id": "9f904ca1",
                 "title": "Key Main Addclip Start",
-                "content": "Key Main Addclip Start\n\nSignature: bool ClipboardManager::key_main_addclip_start()\nMethod: key_main_addclip_start\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nOpens the Bookmark Group dialog with a fresh selection, scroll position,\nname field and filter.",
+                "content": "Key Main Addclip Start\n\nSignature: bool ClipboardManager::key_main_addclip_start()\nMethod: key_main_addclip_start\nReturns: bool ClipboardManager\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nOpens the Bookmark Group dialog at the root with a fresh selection, scroll\nposition, name field and filter.",
                 "children": [],
                 "expanded": false
               }
             ],
-            "expanded": false
-          }
-        ],
-        "expanded": false
-      },
-      {
-        "id": "c28b4924",
-        "title": "scrolling",
-        "content": "",
-        "children": [
-          {
-            "id": "d6a10e4c",
-            "title": "scrolling.cpp",
-            "content": "",
-            "children": [
-              {
-                "id": "c36791a5",
-                "title": "Update Add Bookmark Scroll Offset",
-                "content": "Update Add Bookmark Scroll Offset\n\nSignature: void ClipboardManager::updateAddBookmarkScrollOffset()\nMethod: updateAddBookmarkScrollOffset\nReturns: void ClipboardManager\nCalls: (none found)\nCalled By:\n    [key_addmarks_create_group]_Add Marks Create Group_\n\n--------------------------------------------------------------------------------\n\nKeeps the selected bookmark group visible in the Bookmark Group dialog.",
-                "children": [],
-                "expanded": false
-              }
-            ],
-            "expanded": false
-          }
-        ],
-        "expanded": false
-      },
-      {
-        "id": "088ab84d",
-        "title": "ui_linux.cpp",
-        "content": "",
-        "children": [
-          {
-            "id": "3390e777",
-            "title": "Draw Add To Bookmark Dialog",
-            "content": "Draw Add To Bookmark Dialog\n\nSignature: void drawAddToBookmarkDialog( Display* display, Window window, GC gc, XFontStruct* font, const DialogDimensions& dims, const std::vector<std::string>& displayedGroups, size_t selectedGroup, size_t scrollOffset, bool filterMode, const std::string& filterText, bool nameMode, const std::string& nameInput, unsigned long bgColor, unsigned long textColor, unsigned long selColor, unsigned long borderColor)\nMethod: drawAddToBookmarkDialog\nReturns: void\nParameters:\n    display         Display*\n    window          Window\n    gc              GC\n    font            XFontStruct*\n    dims            const DialogDimensions&\n    displayedGroups const std::vector<std::string>&\n    selectedGroup   size_t\n    scrollOffset    size_t\n    filterMode      bool\n    filterText      const std::string&\n    nameMode        bool\n    nameInput       const std::string&\n    bgColor         unsigned long\n    textColor       unsigned long\n    selColor        unsigned long\n    borderColor     unsigned long\nCalls: (none found)\nCalled By: (none found)\n\n--------------------------------------------------------------------------------\n\nDraws the Bookmark Group dialog, including the optional new group name\nfield used by the 'a' key binding.",
-            "children": [],
-            "expanded": false
-          }
-        ],
-        "expanded": false
-      },
-      {
-        "id": "a07dba26",
-        "title": "ui_win32.cpp",
-        "content": "",
-        "children": [
-          {
-            "id": "3eb37ed3",
-            "title": "Draw Add To Bookmark Dialog",
-            "content": "Draw Add To Bookmark Dialog\n\nSignature: void drawAddToBookmarkDialog( HDC hdc, const DialogDimensions& dims, const std::vector<std::string>& displayedGroups, size_t selectedGroup, size_t scrollOffset, bool filterMode, const std::string& filterText, bool nameMode, const std::string& nameInput, unsigned long bgColor, unsigned long textColor, unsigned long selColor, unsigned long borderColor, int winSelRectHeight, int winSelRectOffsetY)\nMethod: drawAddToBookmarkDialog\nReturns: void\nParameters:\n    hdc               HDC\n    dims              const DialogDimensions&\n    displayedGroups   const std::vector<std::string>&\n    selectedGroup     size_t\n    scrollOffset      size_t\n    filterMode        bool\n    filterText        const std::string&\n    nameMode          bool\n    nameInput         const std::string&\n    bgColor           unsigned long\n    textColor         unsigned long\n    selColor          unsigned long\n    borderColor       unsigned long\n    winSelRectHeight  int\n    winSelRectOffsetY int\nCalls: (none found)\nCalled By: (none found)\n\n--------------------------------------------------------------------------------\n\nDraws the Bookmark Group dialog, including the optional new group name\nfield used by the 'a' key binding.",
-            "children": [],
             "expanded": false
           }
         ],
@@ -1518,7 +1496,7 @@
   {
     "id": "dea8cf44",
     "title": "Project Structure",
-    "content": "Project Structure\n\nsrc/\n|-- clipboard/\n|   `-- clipboard.cpp\n|-- clipboard_manager.h\n|-- command/\n|   |-- command_general.cpp\n|   |-- config.cpp\n|   `-- theme.cpp\n|-- config.cpp\n|-- config.h\n|-- core/\n|   |-- run.cpp\n|   `-- window.cpp\n|-- help.cpp\n|-- help.h\n|-- helpers/\n|   `-- ui/\n|       `-- general.cpp\n|-- io/\n|   `-- io.cpp\n|-- key_handling/\n|   |-- key_edit.cpp\n|   |-- key_escape.cpp\n|   |-- key_filter.cpp\n|   |-- key_group_marks.cpp\n|   |-- key_groups.cpp\n|   |-- key_help.cpp\n|   |-- key_marks.cpp\n|   |-- key_pinned.cpp\n|   `-- key_press_common.cpp\n|-- key_translation.cpp\n|-- key_translation.h\n|-- main.cpp\n|-- main.h\n|-- main_list/\n|   |-- edit.cpp\n|   |-- manage.cpp\n|   `-- navigation.cpp\n|-- scrolling/\n|   `-- scrolling.cpp\n|-- ui/\n|   `-- ui.cpp\n|-- ui.h\n|-- ui_linux.cpp\n|-- ui_win32.cpp\n|-- utils.cpp\n`-- utils.h",
+    "content": "Project Structure\n\nsrc/\n|-- bookmarks/\n|   |-- add_dialog.cpp\n|   |-- add_dialog_navigation.cpp\n|   |-- scrolling.cpp\n|   |-- storage.cpp\n|   |-- ui_linux.cpp\n|   |-- ui_win32.cpp\n|   `-- view_dialog.cpp\n|-- clipboard/\n|   `-- clipboard.cpp\n|-- clipboard_manager.h\n|-- command/\n|   |-- command_general.cpp\n|   |-- config.cpp\n|   `-- theme.cpp\n|-- config.cpp\n|-- config.h\n|-- core/\n|   |-- run.cpp\n|   `-- window.cpp\n|-- help.cpp\n|-- help.h\n|-- helpers/\n|   `-- ui/\n|       `-- general.cpp\n|-- io/\n|   `-- io.cpp\n|-- key_handling/\n|   |-- key_edit.cpp\n|   |-- key_escape.cpp\n|   |-- key_filter.cpp\n|   |-- key_help.cpp\n|   |-- key_pinned.cpp\n|   `-- key_press_common.cpp\n|-- key_translation.cpp\n|-- key_translation.h\n|-- main.cpp\n|-- main.h\n|-- main_list/\n|   |-- edit.cpp\n|   |-- manage.cpp\n|   `-- navigation.cpp\n|-- scrolling/\n|   `-- scrolling.cpp\n|-- ui/\n|   `-- ui.cpp\n|-- ui.h\n|-- ui_linux.cpp\n|-- ui_win32.cpp\n|-- utils.cpp\n`-- utils.h",
     "children": [],
     "expanded": false
   },

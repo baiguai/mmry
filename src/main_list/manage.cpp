@@ -103,16 +103,17 @@ bool ClipboardManager::key_main_copy()
 
     ----
 
-    Opens the Bookmark Group dialog with a fresh selection, scroll position,
-    name field and filter.
+    Opens the Bookmark Group dialog at the root with a fresh selection, scroll
+    position, name field and filter.
 */
 bool ClipboardManager::key_main_addclip_start()
 {
     if (!bookmarkGroups.empty())
     {
         addToBookmarkDialogVisible = true;
+        addBookmarkCurrentPath.clear();
         selectedAddBookmarkGroup = 0;
-        addBookmarkScrollOffset = 0; // Reset scroll when opening
+        addBookmarkScrollOffset = 0;
         addBookmarkNameMode = false;
         addBookmarkNameInput.clear();
         filterAddBookmarksMode = false;
@@ -139,10 +140,11 @@ bool ClipboardManager::key_main_accessmarks_start()
     if (!bookmarkGroups.empty())
     {
         viewBookmarksDialogVisible = true;
-        viewBookmarksShowingGroups = true; // Start with group selection
+        viewBookmarkCurrentPath.clear();
         selectedViewBookmarkGroup = 0;
-        selectedViewBookmarkItem = 0;
-        viewBookmarksScrollOffset = 0; // Reset scroll when opening
+        viewBookmarksScrollOffset = 0;
+        filterBookmarksMode = false;
+        filterBookmarksText.clear();
         drawConsole();
     }
     return true;
