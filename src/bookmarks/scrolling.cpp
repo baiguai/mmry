@@ -1,58 +1,41 @@
 #include "../clipboard_manager.h"
+#include "../ui/ui_framework.h"
 
+/*!
+    Update Bookmark Scroll Offset
+
+    !_method
+
+    ----
+
+    Keeps the selected bookmark entry visible using the shared dialog layout.
+*/
 void ClipboardManager::updateScrollOffset()
 {
-    DialogDimensions dims { calculateDialogDimensions(windowWidth, windowHeight, 600, 500) };
-    const int ITEM_LINE_HEIGHT { 25 };
-    const int LIST_START_OFFSET_Y { 60 };
-
-    int availableHeight { dims.contentHeight - LIST_START_OFFSET_Y };
-    int dynamicVisibleItems { std::max(1, availableHeight / ITEM_LINE_HEIGHT) };
-
+    DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 600, 500, LINE_HEIGHT, 60, 20, 14) };
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
-    size_t currentItemCount { entries.size() };
 
-    if (selectedViewBookmarkGroup < viewBookmarksScrollOffset)
-    {
-        viewBookmarksScrollOffset = selectedViewBookmarkGroup;
-    }
-    else if (selectedViewBookmarkGroup >= viewBookmarksScrollOffset + static_cast<size_t>(dynamicVisibleItems))
-    {
-        viewBookmarksScrollOffset = selectedViewBookmarkGroup - static_cast<size_t>(dynamicVisibleItems) + 1;
-    }
-
-    if (currentItemCount == 0)
-    {
-        viewBookmarksScrollOffset = 0;
-    }
-    else if (viewBookmarksScrollOffset + static_cast<size_t>(dynamicVisibleItems) > currentItemCount)
-    {
-        viewBookmarksScrollOffset = static_cast<size_t>(std::max(0, static_cast<int>(currentItemCount) - dynamicVisibleItems));
-    }
+    uiEnsureVisible(selectedViewBookmarkGroup, viewBookmarksScrollOffset,
+                    entries.size(), layout.visibleItems());
 }
+//!
 
+/*!
+    Update Add Bookmark Scroll Offset
+
+    !_method
+
+    ----
+
+    Keeps the selected add-to-bookmark entry visible using the shared dialog
+    layout.
+*/
 void ClipboardManager::updateAddBookmarkScrollOffset()
 {
-    const int VISIBLE_ITEMS { 9 };
-
+    DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 400, 300, 18, 60, 20, 9) };
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
-    size_t currentItemCount { entries.size() };
 
-    if (selectedAddBookmarkGroup < addBookmarkScrollOffset)
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup;
-    }
-    else if (selectedAddBookmarkGroup >= addBookmarkScrollOffset + static_cast<size_t>(VISIBLE_ITEMS))
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup - static_cast<size_t>(VISIBLE_ITEMS) + 1;
-    }
-
-    if (currentItemCount == 0)
-    {
-        addBookmarkScrollOffset = 0;
-    }
-    else if (addBookmarkScrollOffset + static_cast<size_t>(VISIBLE_ITEMS) > currentItemCount)
-    {
-        addBookmarkScrollOffset = static_cast<size_t>(std::max(0, static_cast<int>(currentItemCount) - VISIBLE_ITEMS));
-    }
+    uiEnsureVisible(selectedAddBookmarkGroup, addBookmarkScrollOffset,
+                    entries.size(), layout.visibleItems());
 }
+//!

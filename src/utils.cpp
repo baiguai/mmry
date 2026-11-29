@@ -16,6 +16,15 @@ namespace
     class PathDetector
     {
     public:
+/*!
+    Is File Path
+
+    !_method
+
+    ----
+
+    Handles is file path behavior.
+*/
         static bool isFilePath(const std::string& text)
         {
             if (text.empty() || text.length() > 4096) return false;
@@ -30,8 +39,18 @@ namespace
 
             return false;
         }
+//!
 
     private:
+/*!
+    Trim
+
+    !_method
+
+    ----
+
+    Handles trim behavior.
+*/
         static std::string trim(const std::string& str)
         {
             size_t start = str.find_first_not_of(" \t\n\r");
@@ -39,7 +58,17 @@ namespace
             size_t end = str.find_last_not_of(" \t\n\r");
             return str.substr(start, end - start + 1);
         }
+//!
 
+/*!
+    Is Absolute Path
+
+    !_method
+
+    ----
+
+    Handles is absolute path behavior.
+*/
         static bool isAbsolutePath(const std::string& text)
         {
             if (text[0] == '/') return true;
@@ -59,7 +88,17 @@ namespace
 
             return false;
         }
+//!
 
+/*!
+    Has Path Separators
+
+    !_method
+
+    ----
+
+    Handles has path separators behavior.
+*/
         static bool hasPathSeparators(const std::string& text)
         {
             size_t slashCount = std::count(text.begin(), text.end(), '/');
@@ -75,7 +114,17 @@ namespace
 
             return false;
         }
+//!
 
+/*!
+    Has Valid File Extension
+
+    !_method
+
+    ----
+
+    Handles has valid file extension behavior.
+*/
         static bool hasValidFileExtension(const std::string& text)
         {
             size_t lastDot = text.find_last_of('.');
@@ -136,7 +185,17 @@ namespace
 
             return std::find(commonExts.begin(), commonExts.end(), extLower) != commonExts.end();
         }
+//!
 
+/*!
+    Matches Path Pattern
+
+    !_method
+
+    ----
+
+    Handles matches path pattern behavior.
+*/
         static bool matchesPathPattern(const std::string& text)
         {
             static const std::regex patterns[] =
@@ -159,6 +218,7 @@ namespace
 
             return false;
         }
+//!
     };
 
     // ============================================================
@@ -168,6 +228,15 @@ namespace
     class StringTrimmer
     {
     public:
+/*!
+    Trim Middle
+
+    !_method
+
+    ----
+
+    Handles trim middle behavior.
+*/
         static std::string trimMiddle(const std::string& text, size_t maxLength)
         {
             if (text.length() <= maxLength)
@@ -199,8 +268,18 @@ namespace
 
             return trimBalanced(text, maxLength, ellipsisLen);
         }
+//!
 
     private:
+/*!
+    Trim Url Middle
+
+    !_method
+
+    ----
+
+    Handles trim url middle behavior.
+*/
         static std::string trimUrlMiddle(const std::string& url, size_t maxLength, size_t ellipsisLen)
         {
             size_t protocolEnd = url.find("://");
@@ -278,7 +357,17 @@ namespace
 
             return trimBalanced(url, maxLength, ellipsisLen);
         }
+//!
 
+/*!
+    Trim Path Middle
+
+    !_method
+
+    ----
+
+    Handles trim path middle behavior.
+*/
         static std::string trimPathMiddle(const std::string& path, size_t maxLength, size_t ellipsisLen)
         {
             std::string prefix;
@@ -413,7 +502,17 @@ namespace
 
             return trimBalanced(path, maxLength, ellipsisLen);
         }
+//!
 
+/*!
+    Trim Balanced
+
+    !_method
+
+    ----
+
+    Handles trim balanced behavior.
+*/
         static std::string trimBalanced(const std::string& text, size_t maxLength, size_t ellipsisLen)
         {
             size_t availableSpace = maxLength - ellipsisLen;
@@ -422,6 +521,7 @@ namespace
 
             return text.substr(0, keepStart) + "..." + text.substr(text.length() - keepEnd);
         }
+//!
     };
 } // anonymous namespace
 
@@ -429,6 +529,15 @@ namespace
 // Public API
 // ============================================================
 
+/*!
+    Is Url
+
+    !_method
+
+    ----
+
+    Handles is url behavior.
+*/
 bool isUrl(const std::string& text)
 {
     return (text.substr(0, 7) == "http://" ||
@@ -437,17 +546,47 @@ bool isUrl(const std::string& text)
             text.substr(0, 7) == "sftp://" ||
             text.substr(0, 4) == "www.");
 }
+//!
 
+/*!
+    Is File Path
+
+    !_method
+
+    ----
+
+    Handles is file path behavior.
+*/
 bool isFilePath(const std::string& text)
 {
     return PathDetector::isFilePath(text);
 }
+//!
 
+/*!
+    Is Path
+
+    !_method
+
+    ----
+
+    Handles is path behavior.
+*/
 bool isPath(const std::string& text)
 {
     return isUrl(text) || isFilePath(text);
 }
+//!
 
+/*!
+    Smart Trim
+
+    !_method
+
+    ----
+
+    Handles smart trim behavior.
+*/
 std::string smartTrim(const std::string& text, size_t maxLength)
 {
     if (isPath(text))
@@ -456,12 +595,32 @@ std::string smartTrim(const std::string& text, size_t maxLength)
     }
     return text.substr(0, maxLength - 3) + "...";
 }
+//!
 
+/*!
+    Trim Middle
+
+    !_method
+
+    ----
+
+    Handles trim middle behavior.
+*/
 std::string trimMiddle(const std::string& text, size_t maxLength)
 {
     return StringTrimmer::trimMiddle(text, maxLength);
 }
+//!
 
+/*!
+    Wildcard To Regex
+
+    !_method
+
+    ----
+
+    Handles wildcard to regex behavior.
+*/
 std::string wildcardToRegex(const std::string& pattern)
 {
     std::string regex_pattern;
@@ -484,7 +643,17 @@ std::string wildcardToRegex(const std::string& pattern)
     }
     return regex_pattern;
 }
+//!
 
+/*!
+    Is Regex Pattern Safe
+
+    !_method
+
+    ----
+
+    Handles is regex pattern safe behavior.
+*/
 bool isRegexPatternSafe(const std::string& pattern)
 {
     if (pattern.empty()) return true;
@@ -505,6 +674,7 @@ bool isRegexPatternSafe(const std::string& pattern)
     }
     return true;
 }
+//!
 
 // Try to extract search terms from common lookahead patterns like:
 //   (?=.*term)           -> required: {"term"}
@@ -512,6 +682,15 @@ bool isRegexPatternSafe(const std::string& pattern)
 //   (?!.*bad)            -> forbidden: {"bad"}
 //   ^(?=.*t1)(?=.*t2).*$ -> same as above with anchors
 // Returns false if the pattern doesn't match a simple lookahead structure.
+/*!
+    Extract Lookahead Terms
+
+    !_method
+
+    ----
+
+    Handles extract lookahead terms behavior.
+*/
 bool extractLookaheadTerms(const std::string& pattern,
                            std::vector<std::string>& required,
                            std::vector<std::string>& forbidden)
@@ -571,7 +750,17 @@ bool extractLookaheadTerms(const std::string& pattern,
 
     return !required.empty() || !forbidden.empty();
 }
+//!
 
+/*!
+    Count Lines
+
+    !_method
+
+    ----
+
+    Handles count lines behavior.
+*/
 int countLines(const std::string& content)
 {
     if (content.empty()) return 0;
@@ -582,7 +771,17 @@ int countLines(const std::string& content)
     }
     return lines;
 }
+//!
 
+/*!
+    Calculate Dialog Content Length
+
+    !_method
+
+    ----
+
+    Handles calculate dialog content length behavior.
+*/
 int calculateDialogContentLength(const DialogDimensions& dims)
 {
     int availableWidth = dims.contentWidth;
@@ -591,7 +790,17 @@ int calculateDialogContentLength(const DialogDimensions& dims)
     if (maxChars > 100) maxChars = 100;
     return maxChars;
 }
+//!
 
+/*!
+    Calculate Max Content Length
+
+    !_method
+
+    ----
+
+    Handles calculate max content length behavior.
+*/
 int calculateMaxContentLength(int clipListWidth, bool verboseMode)
 {
     int availableWidth = clipListWidth - 30;
@@ -607,7 +816,17 @@ int calculateMaxContentLength(int clipListWidth, bool verboseMode)
 
     return maxChars;
 }
+//!
 
+/*!
+    Calculate Dialog Dimensions
+
+    !_method
+
+    ----
+
+    Handles calculate dialog dimensions behavior.
+*/
 DialogDimensions calculateDialogDimensions(int windowWidth, int windowHeight, int preferredWidth, int preferredHeight)
 {
     DialogDimensions dims;
@@ -631,7 +850,17 @@ DialogDimensions calculateDialogDimensions(int windowWidth, int windowHeight, in
 
     return dims;
 }
+//!
 
+/*!
+    Encrypt
+
+    !_method
+
+    ----
+
+    Handles encrypt behavior.
+*/
 std::string encrypt(const std::string& data, const ConfigManager& config)
 {
     if (!config.encrypted || config.encryptionKey.empty())
@@ -674,7 +903,17 @@ std::string encrypt(const std::string& data, const ConfigManager& config)
 
     return result;
 }
+//!
 
+/*!
+    Decrypt
+
+    !_method
+
+    ----
+
+    Handles decrypt behavior.
+*/
 std::string decrypt(const std::string& data, const ConfigManager& config)
 {
     if (!config.encrypted || config.encryptionKey.empty())
@@ -713,7 +952,17 @@ std::string decrypt(const std::string& data, const ConfigManager& config)
 
     return decrypted;
 }
+//!
 
+/*!
+    Get Sorted Pinned Items
+
+    !_method
+
+    ----
+
+    Handles get sorted pinned items behavior.
+*/
 std::vector<std::string> getSortedPinnedItems(const std::string& pinnedFile)
 {
     std::vector<std::pair<long long, std::string>> pinnedItems;
@@ -750,3 +999,4 @@ std::vector<std::string> getSortedPinnedItems(const std::string& pinnedFile)
 
     return sortedLines;
 }
+//!

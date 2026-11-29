@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Save To File
+
+    !_method
+
+    ----
+
+    Handles save to file behavior.
+*/
 void ClipboardManager::saveToFile()
 {
     std::ofstream file(config.dataFile);
@@ -16,7 +25,17 @@ void ClipboardManager::saveToFile()
         file.close();
     }
 }
+//!
 
+/*!
+    Load From File
+
+    !_method
+
+    ----
+
+    Handles load from file behavior.
+*/
 void ClipboardManager::loadFromFile()
 {
     std::ifstream file(config.dataFile);
@@ -92,3 +111,4 @@ void ClipboardManager::loadFromFile()
         }
     }
 }
+//!

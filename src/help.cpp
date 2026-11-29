@@ -13,6 +13,15 @@ std::string helpFilterText;
 
 
 #ifdef __linux__
+/*!
+    Draw Help Topic
+
+    !_method
+
+    ----
+
+    Handles draw help topic behavior.
+*/
 void drawHelpTopic(HDC /*hdc*/, int x, int y, int contentTop, int contentBottom, const std::string& topic)
 {
     if (y >= contentTop && y < contentBottom)
@@ -20,9 +29,19 @@ void drawHelpTopic(HDC /*hdc*/, int x, int y, int contentTop, int contentBottom,
         XDrawString(display, window, gc, x, y, topic.c_str(), topic.length());
     }
 }
+//!
 #endif
 
 #ifdef _WIN32
+/*!
+    Draw Help Topic
+
+    !_method
+
+    ----
+
+    Handles draw help topic behavior.
+*/
 void drawHelpTopic(HDC hdc, int x, int y, int contentTop, int contentBottom, const std::string& topic)
 {
     if (hdc && y >= contentTop && y < contentBottom)
@@ -42,12 +61,22 @@ void drawHelpTopic(HDC hdc, int x, int y, int contentTop, int contentBottom, con
         );
     }
 }
+//!
 #endif
 
 #ifdef __APPLE__
         // (If we eventually implement macOS)
 #endif
 
+/*!
+    Build Help Draw Lines
+
+    !_method
+
+    ----
+
+    Handles build help draw lines behavior.
+*/
 std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
 {
     if (helpTopicsCache.empty())
@@ -154,7 +183,17 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
 
     return lines;
 }
+//!
 
+/*!
+    Draw All Help Topics
+
+    !_method
+
+    ----
+
+    Handles draw all help topics behavior.
+*/
 void drawAllHelpTopics(HDC hdc, int titleLeft, int topicLeft, int lineHeight, int gap, int y, int contentTop, int contentBottom)
 {
     std::vector<HelpDrawLine> lines = buildHelpDrawLines(lineHeight, gap);
@@ -166,7 +205,17 @@ void drawAllHelpTopics(HDC hdc, int titleLeft, int topicLeft, int lineHeight, in
         y += lineHeight;
     }
 }
+//!
 
+/*!
+    Measure Help Content Height
+
+    !_method
+
+    ----
+
+    Handles measure help content height behavior.
+*/
 int measureHelpContentHeight(int lineHeight, int gap)
 {
     std::vector<HelpDrawLine> lines = buildHelpDrawLines(lineHeight, gap);
@@ -178,7 +227,17 @@ int measureHelpContentHeight(int lineHeight, int gap)
     }
     return height;
 }
+//!
 
+/*!
+    Build Help Topics Cache
+
+    !_method
+
+    ----
+
+    Handles build help topics cache behavior.
+*/
 void buildHelpTopicsCache()
 {
     helpTopicsCache.clear();
@@ -252,3 +311,4 @@ void buildHelpTopicsCache()
     helpTopicsCache.push_back({"g/G", "Go to top/bottom", false});
     helpTopicsCache.push_back({"Escape", "Close help", false});
 }
+//!

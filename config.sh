@@ -23,8 +23,7 @@ SOURCES=(
     "src/bookmarks/add_dialog_navigation.cpp"
     "src/bookmarks/view_dialog.cpp"
     "src/bookmarks/scrolling.cpp"
-    "src/bookmarks/ui_linux.cpp"
-    "src/bookmarks/ui_win32.cpp"
+    "src/ui/ui_framework.cpp"
     "src/command/command_general.cpp"
     "src/command/theme.cpp"
     "src/command/config.cpp"
@@ -46,5 +45,6 @@ HEADERS=(
     "src/key_translation.h"
     "src/main.h"
     "src/ui.h"
+    "src/ui/ui_framework.h"
     "src/utils.h"
 )

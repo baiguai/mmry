@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Key Addmarks Add
+
+    !_method
+
+    ----
+
+    Handles key addmarks add behavior.
+*/
 bool ClipboardManager::key_addmarks_add()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -58,7 +67,17 @@ bool ClipboardManager::key_addmarks_add()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Down
+
+    !_method
+
+    ----
+
+    Handles key addmarks down behavior.
+*/
 bool ClipboardManager::key_addmarks_down()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -70,7 +89,17 @@ bool ClipboardManager::key_addmarks_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Up
+
+    !_method
+
+    ----
+
+    Handles key addmarks up behavior.
+*/
 bool ClipboardManager::key_addmarks_up()
 {
     if (selectedAddBookmarkGroup > 0)
@@ -81,7 +110,17 @@ bool ClipboardManager::key_addmarks_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Top
+
+    !_method
+
+    ----
+
+    Handles key addmarks top behavior.
+*/
 bool ClipboardManager::key_addmarks_top()
 {
     selectedAddBookmarkGroup = 0;
@@ -89,7 +128,17 @@ bool ClipboardManager::key_addmarks_top()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Bottom
+
+    !_method
+
+    ----
+
+    Handles key addmarks bottom behavior.
+*/
 bool ClipboardManager::key_addmarks_bottom()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -101,7 +150,17 @@ bool ClipboardManager::key_addmarks_bottom()
     }
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Delete
+
+    !_method
+
+    ----
+
+    Handles key addmarks delete behavior.
+*/
 bool ClipboardManager::key_addmarks_delete()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -163,7 +222,18 @@ bool ClipboardManager::key_addmarks_delete()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Add Bookmarks Filter Activate
+
+    !_method
+
+    ----
+
+    Enters the only matching group, or leaves filter editing active on the
+    filtered list when there is not exactly one group match.
+*/
 bool ClipboardManager::key_addmarks_filter_activate()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -191,7 +261,17 @@ bool ClipboardManager::key_addmarks_filter_activate()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Enter Group
+
+    !_method
+
+    ----
+
+    Handles key addmarks enter group behavior.
+*/
 bool ClipboardManager::key_addmarks_enter_group()
 {
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
@@ -208,7 +288,17 @@ bool ClipboardManager::key_addmarks_enter_group()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Addmarks Parent Group
+
+    !_method
+
+    ----
+
+    Handles key addmarks parent group behavior.
+*/
 bool ClipboardManager::key_addmarks_parent_group()
 {
     if (addBookmarkCurrentPath.empty())
@@ -238,3 +328,4 @@ bool ClipboardManager::key_addmarks_parent_group()
     drawConsole();
     return true;
 }
+//!

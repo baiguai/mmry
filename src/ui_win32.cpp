@@ -1,9 +1,119 @@
 #include "ui.h"
+#include "ui/ui_framework.h"
 #include "help.h"
 #include <sstream>
 
 #ifdef _WIN32
 
+/*!
+    UI Draw Dialog
+
+    !_method
+
+    ----
+
+    Draws a platform-agnostic dialog model on GDI using the shared layout,
+    view data, and style from the UI framework.
+*/
+void uiDrawDialog(HDC hdc, const DialogLayout& layout, const DialogViewData& view,
+                  const DialogViewStyle& style, int winSelRectHeight, int winSelRectOffsetY)
+{
+    HFONT hFont = CreateFont(14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+                             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+                             CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, "Consolas");
+    HFONT hOldFont = static_cast<HFONT>(SelectObject(hdc, hFont));
+    SetBkMode(hdc, TRANSPARENT);
+
+    const DialogDimensions& dims { layout.dims };
+
+    HBRUSH hBgBrush = CreateSolidBrush(style.bgColor);
+    RECT bgRect = { dims.x, dims.y, dims.x + dims.width, dims.y + dims.height };
+    FillRect(hdc, &bgRect, hBgBrush);
+    DeleteObject(hBgBrush);
+
+    HPEN hBorderPen = CreatePen(PS_SOLID, 1, style.borderColor);
+    HPEN hOldPen = static_cast<HPEN>(SelectObject(hdc, hBorderPen));
+    HBRUSH hOldBrush = static_cast<HBRUSH>(SelectObject(hdc, GetStockObject(NULL_BRUSH)));
+
+    MoveToEx(hdc, dims.x, dims.y, NULL);
+    LineTo(hdc, dims.x + dims.width, dims.y);
+    LineTo(hdc, dims.x + dims.width, dims.y + dims.height);
+    LineTo(hdc, dims.x, dims.y + dims.height);
+    LineTo(hdc, dims.x, dims.y);
+
+    SelectObject(hdc, hOldBrush);
+    SelectObject(hdc, hOldPen);
+    DeleteObject(hBorderPen);
+
+    SetTextColor(hdc, style.textColor);
+    int titleWidth { static_cast<int>(view.title.length() * 8) };
+    TextOut(hdc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25,
+            view.title.c_str(), view.title.length());
+
+    int headerY { dims.y + 42 };
+    for (size_t i = 0; i < view.headerLines.size(); ++i)
+    {
+        int y { headerY + static_cast<int>(i) * layout.lineHeight };
+        if (i == view.highlightedHeaderLine)
+        {
+            HBRUSH hInputBrush = CreateSolidBrush(style.selColor);
+            RECT inputRect = { dims.x + 20, y - 12, dims.x + dims.width - 20, y + layout.lineHeight - 3 };
+            FillRect(hdc, &inputRect, hInputBrush);
+            DeleteObject(hInputBrush);
+        }
+        SetTextColor(hdc, style.textColor);
+        TextOut(hdc, dims.x + 25, y, view.headerLines[i].c_str(), view.headerLines[i].length());
+    }
+
+    int y { dims.y + layout.listTop };
+    if (view.items.empty() && !view.emptyMessage.empty())
+    {
+        TextOut(hdc, dims.x + 20, y, view.emptyMessage.c_str(), view.emptyMessage.length());
+    }
+    else
+    {
+        ScrollRange range { uiVisibleRange(view.items.size(), view.scrollOffset, layout.visibleItems()) };
+        for (size_t i = range.start; i < range.end; ++i)
+        {
+            std::string text { view.items[i] };
+            if (i == view.selectedItem)
+            {
+                text = "> " + text;
+                HBRUSH hHighlightBrush = CreateSolidBrush(style.selColor);
+                RECT highlightRect = { dims.x + 15, y - winSelRectOffsetY,
+                                       dims.x + dims.width - 15, y - winSelRectOffsetY + winSelRectHeight };
+                FillRect(hdc, &highlightRect, hHighlightBrush);
+                DeleteObject(hHighlightBrush);
+            }
+            else
+            {
+                text = "  " + text;
+            }
+            SetTextColor(hdc, style.textColor);
+            TextOut(hdc, dims.x + 20, y, text.c_str(), text.length());
+            y += layout.lineHeight;
+        }
+    }
+
+    if (!view.footer.empty())
+    {
+        TextOut(hdc, dims.x + 20, dims.y + dims.height - 20, view.footer.c_str(), view.footer.length());
+    }
+
+    SelectObject(hdc, hOldFont);
+    DeleteObject(hFont);
+}
+//!
+
+/*!
+    Draw Pinned Dialog
+
+    !_method
+
+    ----
+
+    Handles draw pinned dialog behavior.
+*/
 void drawPinnedDialog(
     HDC hdc,
     const std::vector<std::pair<long long, std::string>>& displayItems,
@@ -68,7 +178,17 @@ void drawPinnedDialog(
         TextOut(hdc, dims.x + 20, itemY, "No pinned clips", 16);
     }
 }
+//!
 
+/*!
+    Draw Edit Dialog
+
+    !_method
+
+    ----
+
+    Handles draw edit dialog behavior.
+*/
 void drawEditDialog(
     HDC hdc,
     const DialogDimensions& dims,
@@ -184,7 +304,17 @@ void drawEditDialog(
     SelectObject(hdc, hOldFont);
     DeleteObject(hFont);
 }
+//!
 
+/*!
+    Draw Help Dialog
+
+    !_method
+
+    ----
+
+    Handles draw help dialog behavior.
+*/
 void drawHelpDialog(
     HDC hdc,
     const DialogDimensions& dims,
@@ -263,7 +393,17 @@ void drawHelpDialog(
 
     SelectClipRgn(hdc, oldClip == NULLREGION ? nullptr : reinterpret_cast<HRGN>(oldClip));
 }
+//!
 
+/*!
+    Draw Console
+
+    !_method
+
+    ----
+
+    Handles draw console behavior.
+*/
 void drawConsole(
     HDC hdc,
     const ConsoleDrawData& data,
@@ -463,5 +603,6 @@ void drawConsole(
         TextOut(hdc, 10, y, empty.c_str(), empty.length());
     }
 }
+//!
 
 #endif

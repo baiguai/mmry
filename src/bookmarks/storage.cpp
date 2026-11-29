@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Load Bookmark Groups
+
+    !_method
+
+    ----
+
+    Handles load bookmark groups behavior.
+*/
 void ClipboardManager::loadBookmarkGroups()
 {
     std::string bookmarkFile { config.bookmarksDir + "/bookmarks.txt" };
@@ -29,7 +38,17 @@ void ClipboardManager::loadBookmarkGroups()
         bookmarkGroups.push_back("default");
     }
 }
+//!
 
+/*!
+    Save Bookmark Groups
+
+    !_method
+
+    ----
+
+    Handles save bookmark groups behavior.
+*/
 void ClipboardManager::saveBookmarkGroups()
 {
     std::string bookmarkFile { config.bookmarksDir + "/bookmarks.txt" };
@@ -44,7 +63,17 @@ void ClipboardManager::saveBookmarkGroups()
         file.close();
     }
 }
+//!
 
+/*!
+    Bookmark File For Group
+
+    !_method
+
+    ----
+
+    Handles bookmark file for group behavior.
+*/
 std::string ClipboardManager::bookmarkFileForGroup(const std::string& groupPath) const
 {
     std::string name { groupPath };
@@ -73,7 +102,17 @@ std::string ClipboardManager::bookmarkFileForGroup(const std::string& groupPath)
 
     return config.bookmarksDir + "/bookmarks_" + name + ".txt";
 }
+//!
 
+/*!
+    Parent Group Path
+
+    !_method
+
+    ----
+
+    Handles parent group path behavior.
+*/
 std::string ClipboardManager::parentGroupPath(const std::string& groupPath) const
 {
     size_t pos { groupPath.rfind('/') };
@@ -83,7 +122,17 @@ std::string ClipboardManager::parentGroupPath(const std::string& groupPath) cons
     }
     return groupPath.substr(0, pos);
 }
+//!
 
+/*!
+    Group Name
+
+    !_method
+
+    ----
+
+    Handles group name behavior.
+*/
 std::string ClipboardManager::groupName(const std::string& groupPath) const
 {
     size_t pos { groupPath.rfind('/') };
@@ -93,7 +142,17 @@ std::string ClipboardManager::groupName(const std::string& groupPath) const
     }
     return groupPath.substr(pos + 1);
 }
+//!
 
+/*!
+    Join Group Path
+
+    !_method
+
+    ----
+
+    Handles join group path behavior.
+*/
 std::string ClipboardManager::joinGroupPath(const std::string& parentPath, const std::string& name) const
 {
     if (parentPath.empty())
@@ -102,7 +161,17 @@ std::string ClipboardManager::joinGroupPath(const std::string& parentPath, const
     }
     return parentPath + "/" + name;
 }
+//!
 
+/*!
+    Get Bookmark Clip Lines
+
+    !_method
+
+    ----
+
+    Handles get bookmark clip lines behavior.
+*/
 std::vector<std::string> ClipboardManager::getBookmarkClipLines(const std::string& groupPath) const
 {
     std::vector<std::string> lines;
@@ -120,7 +189,17 @@ std::vector<std::string> ClipboardManager::getBookmarkClipLines(const std::strin
 
     return lines;
 }
+//!
 
+/*!
+    Set Bookmark Clip Lines
+
+    !_method
+
+    ----
+
+    Handles set bookmark clip lines behavior.
+*/
 void ClipboardManager::setBookmarkClipLines(const std::string& groupPath, const std::vector<std::string>& lines) const
 {
     std::ofstream file(bookmarkFileForGroup(groupPath));
@@ -134,7 +213,17 @@ void ClipboardManager::setBookmarkClipLines(const std::string& groupPath, const 
         file.close();
     }
 }
+//!
 
+/*!
+    Get Bookmark Entries
+
+    !_method
+
+    ----
+
+    Handles get bookmark entries behavior.
+*/
 std::vector<BookmarkEntry> ClipboardManager::getBookmarkEntries(const std::string& parentPath, const std::string& filter) const
 {
     std::vector<BookmarkEntry> entries;
@@ -191,7 +280,17 @@ std::vector<BookmarkEntry> ClipboardManager::getBookmarkEntries(const std::strin
 
     return entries;
 }
+//!
 
+/*!
+    Add Clip To Bookmark Group
+
+    !_method
+
+    ----
+
+    Handles add clip to bookmark group behavior.
+*/
 void ClipboardManager::addClipToBookmarkGroup(const std::string& groupPath, const std::string& content)
 {
     std::ofstream file(bookmarkFileForGroup(groupPath), std::ios::app);
@@ -204,7 +303,17 @@ void ClipboardManager::addClipToBookmarkGroup(const std::string& groupPath, cons
         file.close();
     }
 }
+//!
 
+/*!
+    Delete Bookmark Group
+
+    !_method
+
+    ----
+
+    Handles delete bookmark group behavior.
+*/
 void ClipboardManager::deleteBookmarkGroup(const std::string& groupPath)
 {
     std::vector<std::string> children;
@@ -225,3 +334,4 @@ void ClipboardManager::deleteBookmarkGroup(const std::string& groupPath)
     unlink(bookmarkFile.c_str());
     bookmarkGroups.erase(std::remove(bookmarkGroups.begin(), bookmarkGroups.end(), groupPath), bookmarkGroups.end());
 }
+//!

@@ -7,6 +7,15 @@
 #include <utility>
 #include <cstdio>
 
+/*!
+    Rgb To Hex
+
+    !_method
+
+    ----
+
+    Handles rgb to hex behavior.
+*/
 inline std::string rgbToHex(unsigned long color)
 {
 #ifdef _WIN32
@@ -22,6 +31,7 @@ inline std::string rgbToHex(unsigned long color)
     std::snprintf(buf, sizeof(buf), "#%02lx%02lx%02lx", r, g, b);
     return std::string(buf);
 }
+//!
 
 struct ConsoleDrawData
 {
@@ -78,29 +88,6 @@ void drawPinnedDialog(
     unsigned long selColor, unsigned long borderColor,
     int lineHeight);
 
-void drawAddToBookmarkDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& currentPath,
-    const std::vector<std::string>& displayedGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    bool filterMode, bool filterEditing, const std::string& filterText,
-    bool nameMode, const std::string& nameInput,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor);
-
-void drawViewBookmarksDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& title,
-    const std::vector<std::string>& items,
-    size_t selectedItem, size_t scrollOffset,
-    bool filterActive, const std::string& filterText,
-    int itemLineHeight,
-    const std::string& emptyMessage,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor);
-
 void drawEditDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const DialogDimensions& dims,
@@ -133,31 +120,6 @@ void drawPinnedDialog(
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor,
     int lineHeight, int winSelRectHeight, int winSelRectOffsetY);
-
-void drawAddToBookmarkDialog(
-    HDC hdc,
-    const DialogDimensions& dims,
-    const std::string& currentPath,
-    const std::vector<std::string>& displayedGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    bool filterMode, bool filterEditing, const std::string& filterText,
-    bool nameMode, const std::string& nameInput,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor,
-    int winSelRectHeight, int winSelRectOffsetY);
-
-void drawViewBookmarksDialog(
-    HDC hdc,
-    const DialogDimensions& dims,
-    const std::string& title,
-    const std::vector<std::string>& items,
-    size_t selectedItem, size_t scrollOffset,
-    bool filterActive, const std::string& filterText,
-    int itemLineHeight,
-    const std::string& emptyMessage,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor,
-    int winSelRectHeight, int winSelRectOffsetY);
 
 void drawEditDialog(
     HDC hdc,

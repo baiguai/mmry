@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Run
+
+    !_method
+
+    ----
+
+    Handles run behavior.
+*/
 void ClipboardManager::run()
 {
     running = true;
@@ -344,12 +353,32 @@ Comment=Autostart for )" << appLabel << R"(
     // This would require NSApplication setup
 #endif
 }
+//!
 
+/*!
+    Set Running
+
+    !_method
+
+    ----
+
+    Handles set running behavior.
+*/
 void ClipboardManager::setRunning(bool state)
 {
     running = state;
 }
+//!
 
+/*!
+    Stop
+
+    !_method
+
+    ----
+
+    Handles stop behavior.
+*/
 void ClipboardManager::stop()
 {
     running = false;
@@ -377,8 +406,18 @@ void ClipboardManager::stop()
     }
 #endif
 }
+//!
 
 #ifdef _WIN32
+/*!
+    Get Char From Msg
+
+    !_method
+
+    ----
+
+    Handles get char from msg behavior.
+*/
     char ClipboardManager::getCharFromMsg(MSG* msg)
     {
         // Get the scan code from lParam
@@ -398,4 +437,5 @@ void ClipboardManager::stop()
         }
         return 0; // Return null character if conversion fails
     }
+//!
 #endif

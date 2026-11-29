@@ -118,9 +118,19 @@ bool ClipboardManager::key_global_escape()
 }
 //!
 
+/*!
+    Key Edit Escape
+
+    !_method
+
+    ----
+
+    Handles key edit escape behavior.
+*/
 bool ClipboardManager::key_edit_escape()
 {
     editDialogVisible = false;
     drawConsole();
     return true;
 }
+//!

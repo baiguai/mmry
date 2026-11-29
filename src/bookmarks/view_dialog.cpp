@@ -1,5 +1,14 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Key Marks Show
+
+    !_method
+
+    ----
+
+    Handles key marks show behavior.
+*/
 bool ClipboardManager::key_marks_show()
 {
     viewBookmarksDialogVisible = false;
@@ -9,7 +18,17 @@ bool ClipboardManager::key_marks_show()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Marks Down
+
+    !_method
+
+    ----
+
+    Handles key marks down behavior.
+*/
 bool ClipboardManager::key_marks_down()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -21,7 +40,17 @@ bool ClipboardManager::key_marks_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Marks Up
+
+    !_method
+
+    ----
+
+    Handles key marks up behavior.
+*/
 bool ClipboardManager::key_marks_up()
 {
     if (selectedViewBookmarkGroup > 0)
@@ -32,7 +61,17 @@ bool ClipboardManager::key_marks_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Marks Top
+
+    !_method
+
+    ----
+
+    Handles key marks top behavior.
+*/
 bool ClipboardManager::key_marks_top()
 {
     selectedViewBookmarkGroup = 0;
@@ -40,7 +79,17 @@ bool ClipboardManager::key_marks_top()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Marks Bottom
+
+    !_method
+
+    ----
+
+    Handles key marks bottom behavior.
+*/
 bool ClipboardManager::key_marks_bottom()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -52,7 +101,17 @@ bool ClipboardManager::key_marks_bottom()
     }
     return true;
 }
+//!
 
+/*!
+    Key Marks Delete
+
+    !_method
+
+    ----
+
+    Handles key marks delete behavior.
+*/
 bool ClipboardManager::key_marks_delete()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -126,7 +185,17 @@ bool ClipboardManager::key_marks_delete()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Marks Copy
+
+    !_method
+
+    ----
+
+    Handles key marks copy behavior.
+*/
 bool ClipboardManager::key_marks_copy()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -155,7 +224,17 @@ bool ClipboardManager::key_marks_copy()
     hideWindow();
     return true;
 }
+//!
 
+/*!
+    Key Marks Activate
+
+    !_method
+
+    ----
+
+    Handles key marks activate behavior.
+*/
 bool ClipboardManager::key_marks_activate()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -170,7 +249,17 @@ bool ClipboardManager::key_marks_activate()
     }
     return key_marks_copy();
 }
+//!
 
+/*!
+    Key Marks Enter Group
+
+    !_method
+
+    ----
+
+    Handles key marks enter group behavior.
+*/
 bool ClipboardManager::key_marks_enter_group()
 {
     auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
@@ -187,7 +276,17 @@ bool ClipboardManager::key_marks_enter_group()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Marks Parent Group
+
+    !_method
+
+    ----
+
+    Handles key marks parent group behavior.
+*/
 bool ClipboardManager::key_marks_parent_group()
 {
     if (viewBookmarkCurrentPath.empty())
@@ -217,3 +316,4 @@ bool ClipboardManager::key_marks_parent_group()
     drawConsole();
     return true;
 }
+//!

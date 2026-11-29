@@ -52,6 +52,15 @@ private:
     ConfigManager config;
 
     // Helper method for logging
+/*!
+    Write Log
+
+    !_method
+
+    ----
+
+    Handles write log behavior.
+*/
     void writeLog(const std::string& message) const
     {
         if (config.m_debugging)
@@ -61,6 +70,7 @@ private:
             logfile << std::put_time(std::localtime(&in_time_t), "%Y-%m-%d %X") << " | " << message << std::endl;
         }
     }
+//!
 
     void moveCursorWordLeft();
     void moveCursorWordRight();
@@ -234,26 +244,65 @@ public:
     void updateHelpDialogScrollOffset(int direction);
 
     
+/*!
+    Get Clip List Width
+
+    !_method
+
+    ----
+
+    Handles get clip list width behavior.
+*/
     int getClipListWidth() const
     {
         return clipListWidth;
     }
+//!
     
+/*!
+    Get Window Width
+
+    !_method
+
+    ----
+
+    Handles get window width behavior.
+*/
     int getWindowWidth() const
     {
         return windowWidth;
     }
+//!
     
+/*!
+    Get Window Height
+
+    !_method
+
+    ----
+
+    Handles get window height behavior.
+*/
     int getWindowHeight() const
     {
         return windowHeight;
     }
+//!
     
     
     
     // Dialog positioning and sizing structure
 
     
+/*!
+    Execute Command
+
+    !_method
+
+    ----
+
+    Handles execute command behavior.
+*/
     void executeCommand(const std::string& command)
     {
         // Parse command and arguments
@@ -357,7 +406,17 @@ public:
         // - "clear" - clear all items
         // - "export" - export clipboard history
     }
+//!
     
+/*!
+    Add Clip To Pinned
+
+    !_method
+
+    ----
+
+    Handles add clip to pinned behavior.
+*/
     void addClipToPinned(const std::string& content)
     {
         std::ofstream file(config.pinnedFile, std::ios::app);
@@ -370,7 +429,17 @@ public:
             file.close();
         }
     }
+//!
 
+/*!
+    Create Window
+
+    !_method
+
+    ----
+
+    Handles create window behavior.
+*/
     void createWindow()
     {
 #ifdef __linux__
@@ -428,7 +497,17 @@ public:
         // macOS window creation
 #endif
     }
+//!
     
+/*!
+    Setup Hotkeys
+
+    !_method
+
+    ----
+
+    Handles setup hotkeys behavior.
+*/
     void setupHotkeys()
     {
 #ifdef __linux__
@@ -516,8 +595,18 @@ public:
         XSync(display, False);
 #endif
     }
+//!
 
     
+/*!
+    Show Window
+
+    !_method
+
+    ----
+
+    Handles show window behavior.
+*/
     void showWindow()
     {
         std::cout << "Visible: " << visible << "\n";
@@ -534,7 +623,17 @@ public:
             std::cout << "Window shown\n";
         }
     }
+//!
     
+/*!
+    Hide Window
+
+    !_method
+
+    ----
+
+    Handles hide window behavior.
+*/
     void hideWindow()
     {
         if (visible)
@@ -559,7 +658,17 @@ public:
             std::cout << "Window hidden\n";
         }
     }
+//!
 
+/*!
+    Update Window Position
+
+    !_method
+
+    ----
+
+    Handles update window position behavior.
+*/
     void updateWindowPosition()
     {
 #ifdef __linux__
@@ -588,7 +697,17 @@ public:
         }
 #endif
     }
+//!
 
+/*!
+    Restore Window Position
+
+    !_method
+
+    ----
+
+    Handles restore window position behavior.
+*/
     void restoreWindowPosition()
     {
 #ifdef __linux__
@@ -606,6 +725,7 @@ public:
         }
 #endif
     }
+//!
 
     void drawConsole();
 
