@@ -196,7 +196,7 @@ namespace
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
             int maxChars { calculateDialogContentLength(dims) };
-            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
             std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
@@ -211,8 +211,9 @@ namespace
             drawAddToBookmarkDialog(display, window, gc, font, dims,
                                    pathDisplay, displayedEntries,
                                    selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                   filterAddBookmarksMode, filterDisplay,
-                                   addBookmarkNameMode, nameDisplay,
+                                  filterAddBookmarksMode || !filterAddBookmarksText.empty(),
+                                  filterAddBookmarksMode, filterDisplay,
+                                  addBookmarkNameMode, nameDisplay,
                                    config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
         }
         if (viewBookmarksDialogVisible)
@@ -478,7 +479,7 @@ namespace
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
             int maxChars { calculateDialogContentLength(dims) };
-            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+            auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
             std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
@@ -493,8 +494,9 @@ namespace
             drawAddToBookmarkDialog(hdc, dims,
                                    pathDisplay, displayedEntries,
                                    selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                   filterAddBookmarksMode, filterDisplay,
-                                   addBookmarkNameMode, nameDisplay,
+                                  filterAddBookmarksMode || !filterAddBookmarksText.empty(),
+                                  filterAddBookmarksMode, filterDisplay,
+                                  addBookmarkNameMode, nameDisplay,
                                    config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
                                    WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         }

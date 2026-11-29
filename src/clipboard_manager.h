@@ -100,6 +100,7 @@ public:
         bool key_addmarks_name_hide();
         bool key_addmarks_create_group();
         bool key_addmarks_delete();
+        bool key_addmarks_filter_activate();
         bool key_addmarks_enter_group();
         bool key_addmarks_parent_group();
 

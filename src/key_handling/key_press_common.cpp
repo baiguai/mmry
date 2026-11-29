@@ -484,7 +484,7 @@
             {
                 if (key_value == "RETURN")
                 {
-                    if (key_addmarks_add()) return;
+                    if (key_addmarks_filter_activate()) return;
                 }
                 if (key_value == "ESCAPE")
                 {
@@ -525,7 +525,6 @@
             if (key_value == "/")
             {
                 filterAddBookmarksMode = true;
-                filterAddBookmarksText.clear();
                 drawConsole();
                 return;
             }

@@ -2,7 +2,7 @@
 
 bool ClipboardManager::key_addmarks_add()
 {
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     std::string targetPath { addBookmarkCurrentPath };
 
     if (selectedAddBookmarkGroup < entries.size() && entries[selectedAddBookmarkGroup].isGroup)
@@ -61,7 +61,7 @@ bool ClipboardManager::key_addmarks_add()
 
 bool ClipboardManager::key_addmarks_down()
 {
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     if (!entries.empty() && selectedAddBookmarkGroup < entries.size() - 1)
     {
         selectedAddBookmarkGroup++;
@@ -92,7 +92,7 @@ bool ClipboardManager::key_addmarks_top()
 
 bool ClipboardManager::key_addmarks_bottom()
 {
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     if (!entries.empty())
     {
         selectedAddBookmarkGroup = entries.size() - 1;
@@ -104,7 +104,7 @@ bool ClipboardManager::key_addmarks_bottom()
 
 bool ClipboardManager::key_addmarks_delete()
 {
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     if (selectedAddBookmarkGroup >= entries.size())
     {
         return true;
@@ -149,7 +149,7 @@ bool ClipboardManager::key_addmarks_delete()
         }
     }
 
-    auto remaining { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto remaining { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     if (selectedAddBookmarkGroup >= remaining.size() && !remaining.empty())
     {
         selectedAddBookmarkGroup = remaining.size() - 1;
@@ -164,9 +164,37 @@ bool ClipboardManager::key_addmarks_delete()
     return true;
 }
 
+bool ClipboardManager::key_addmarks_filter_activate()
+{
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
+    size_t groupCount { 0 };
+    size_t groupIndex { 0 };
+
+    for (size_t i = 0; i < entries.size(); ++i)
+    {
+        if (entries[i].isGroup)
+        {
+            groupCount++;
+            groupIndex = i;
+        }
+    }
+
+    filterAddBookmarksMode = false;
+
+    if (groupCount == 1)
+    {
+        selectedAddBookmarkGroup = groupIndex;
+        return key_addmarks_enter_group();
+    }
+
+    updateAddBookmarkScrollOffset();
+    drawConsole();
+    return true;
+}
+
 bool ClipboardManager::key_addmarks_enter_group()
 {
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     if (selectedAddBookmarkGroup >= entries.size() || !entries[selectedAddBookmarkGroup].isGroup)
     {
         return true;

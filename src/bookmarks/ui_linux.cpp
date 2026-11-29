@@ -19,7 +19,7 @@ void drawAddToBookmarkDialog(
     const std::string& currentPath,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
-    bool filterMode, const std::string& filterText,
+    bool filterMode, bool filterEditing, const std::string& filterText,
     bool nameMode, const std::string& nameInput,
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor)
@@ -78,7 +78,7 @@ void drawAddToBookmarkDialog(
 
     if (filterMode)
     {
-        std::string filterDisplay = "Filter: /" + filterText + "_";
+        std::string filterDisplay = "Filter: /" + filterText + (filterEditing ? "_" : "");
         XDrawString(display, window, gc, dims.x + 20, dims.y + dims.height - 20, filterDisplay.c_str(), filterDisplay.length());
     }
 }

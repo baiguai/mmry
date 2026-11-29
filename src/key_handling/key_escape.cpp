@@ -8,7 +8,8 @@
     ----
 
     Closes the innermost active input or dialog, or hides the window when no
-    dialog is open. The new group name field closes before its parent dialog.
+    dialog is open. The new group name field and bookmark filters close before
+    their parent dialog.
 */
 bool ClipboardManager::key_global_escape()
 {
@@ -27,10 +28,11 @@ bool ClipboardManager::key_global_escape()
         drawConsole();
         return true;
     }
-    if (filterAddBookmarksMode)
+    if (filterAddBookmarksMode || !filterAddBookmarksText.empty())
     {
         filterAddBookmarksMode = false;
         filterAddBookmarksText.clear();
+        updateAddBookmarkScrollOffset();
         drawConsole();
         return true;
     }

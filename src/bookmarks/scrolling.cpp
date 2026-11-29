@@ -35,7 +35,7 @@ void ClipboardManager::updateAddBookmarkScrollOffset()
 {
     const int VISIBLE_ITEMS { 9 };
 
-    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
+    auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
     size_t currentItemCount { entries.size() };
 
     if (selectedAddBookmarkGroup < addBookmarkScrollOffset)
