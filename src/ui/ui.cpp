@@ -1,5 +1,52 @@
 #include "../clipboard_manager.h"
 
+namespace
+{
+    std::string trimDialogText(const std::string& text, int maxLength)
+    {
+        size_t limit { static_cast<size_t>(std::max(4, maxLength)) };
+        std::string result { text };
+        for (char& c : result)
+        {
+            if (c == '\n' || c == '\r')
+            {
+                c = ' ';
+            }
+        }
+        if (result.length() > limit)
+        {
+            result = smartTrim(result, limit);
+        }
+        return result;
+    }
+
+    std::vector<std::string> buildBookmarkDisplayLines(const std::vector<BookmarkEntry>& entries, int maxContentLength)
+    {
+        std::vector<std::string> lines;
+        lines.reserve(entries.size());
+        size_t textLimit { static_cast<size_t>(std::max(4, maxContentLength - 2)) };
+
+        for (const auto& entry : entries)
+        {
+            std::string text { entry.display };
+            for (char& c : text)
+            {
+                if (c == '\n' || c == '\r')
+                {
+                    c = ' ';
+                }
+            }
+            if (text.length() > textLimit)
+            {
+                text = smartTrim(text, textLimit);
+            }
+            lines.push_back((entry.isGroup ? "/ " : "  ") + text);
+        }
+
+        return lines;
+    }
+}
+
 // Linux UI Methods
 // !@!
 #ifdef __linux__
@@ -148,60 +195,45 @@
         if (addToBookmarkDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
+            int maxChars { calculateDialogContentLength(dims) };
             auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
-            std::vector<std::string> displayedEntries;
-            displayedEntries.reserve(entries.size());
-            for (const auto& entry : entries)
-            {
-                displayedEntries.push_back(formatBookmarkEntry(entry));
-            }
+            std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
             {
                 selectedAddBookmarkGroup = displayedEntries.size() - 1;
             }
 
+            std::string pathDisplay { trimDialogText(addBookmarkCurrentPath, maxChars - 7) };
+            std::string nameDisplay { trimDialogText(addBookmarkNameInput, maxChars - 2) };
+            std::string filterDisplay { trimDialogText(filterAddBookmarksText, maxChars - 9) };
+
             drawAddToBookmarkDialog(display, window, gc, font, dims,
-                                   addBookmarkCurrentPath, displayedEntries,
+                                   pathDisplay, displayedEntries,
                                    selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                   filterAddBookmarksMode, filterAddBookmarksText,
-                                   addBookmarkNameMode, addBookmarkNameInput,
+                                   filterAddBookmarksMode, filterDisplay,
+                                   addBookmarkNameMode, nameDisplay,
                                    config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
         }
         if (viewBookmarksDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-            std::string title { "Bookmarks: /" + (viewBookmarkCurrentPath.empty() ? "" : viewBookmarkCurrentPath) };
+            int maxChars { calculateDialogContentLength(dims) };
+            std::string pathDisplay { trimDialogText(viewBookmarkCurrentPath, maxChars - 12) };
+            std::string title { "Bookmarks: /" + pathDisplay };
             auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
-            std::vector<std::string> items;
-            items.reserve(entries.size());
-            int maxContentLength { std::max(1, calculateDialogContentLength(dims) - 2) };
-
-            for (const auto& entry : entries)
-            {
-                std::string text { entry.display };
-                if (static_cast<int>(text.length()) > maxContentLength)
-                {
-                    text = smartTrim(text, maxContentLength);
-                }
-                for (char& c : text)
-                {
-                    if (c == '\n' || c == '\r')
-                    {
-                        c = ' ';
-                    }
-                }
-                items.push_back((entry.isGroup ? "/ " : "  ") + text);
-            }
+            std::vector<std::string> items { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!items.empty() && selectedViewBookmarkGroup >= items.size())
             {
                 selectedViewBookmarkGroup = items.size() - 1;
             }
 
+            std::string filterDisplay { trimDialogText(filterBookmarksText, maxChars - 9) };
+
             drawViewBookmarksDialog(display, window, gc, font, dims,
                                   title, items, selectedViewBookmarkGroup, viewBookmarksScrollOffset,
-                                  filterBookmarksMode, filterBookmarksText, LINE_HEIGHT,
+                                  filterBookmarksMode, filterDisplay, LINE_HEIGHT,
                                   "No groups or bookmarks in this folder",
                                   config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
         }
@@ -445,24 +477,24 @@
         if (addToBookmarkDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
+            int maxChars { calculateDialogContentLength(dims) };
             auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksMode ? filterAddBookmarksText : "") };
-            std::vector<std::string> displayedEntries;
-            displayedEntries.reserve(entries.size());
-            for (const auto& entry : entries)
-            {
-                displayedEntries.push_back(formatBookmarkEntry(entry));
-            }
+            std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!displayedEntries.empty() && selectedAddBookmarkGroup >= displayedEntries.size())
             {
                 selectedAddBookmarkGroup = displayedEntries.size() - 1;
             }
 
+            std::string pathDisplay { trimDialogText(addBookmarkCurrentPath, maxChars - 7) };
+            std::string nameDisplay { trimDialogText(addBookmarkNameInput, maxChars - 2) };
+            std::string filterDisplay { trimDialogText(filterAddBookmarksText, maxChars - 9) };
+
             drawAddToBookmarkDialog(hdc, dims,
-                                   addBookmarkCurrentPath, displayedEntries,
+                                   pathDisplay, displayedEntries,
                                    selectedAddBookmarkGroup, addBookmarkScrollOffset,
-                                   filterAddBookmarksMode, filterAddBookmarksText,
-                                   addBookmarkNameMode, addBookmarkNameInput,
+                                   filterAddBookmarksMode, filterDisplay,
+                                   addBookmarkNameMode, nameDisplay,
                                    config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
                                    WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         }
@@ -470,37 +502,22 @@
         if (viewBookmarksDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-            std::string title { "Bookmarks: /" + (viewBookmarkCurrentPath.empty() ? "" : viewBookmarkCurrentPath) };
+            int maxChars { calculateDialogContentLength(dims) };
+            std::string pathDisplay { trimDialogText(viewBookmarkCurrentPath, maxChars - 12) };
+            std::string title { "Bookmarks: /" + pathDisplay };
             auto entries { getBookmarkEntries(viewBookmarkCurrentPath, filterBookmarksMode ? filterBookmarksText : "") };
-            std::vector<std::string> items;
-            items.reserve(entries.size());
-            int maxContentLength { std::max(1, calculateDialogContentLength(dims) - 2) };
-
-            for (const auto& entry : entries)
-            {
-                std::string text { entry.display };
-                if (static_cast<int>(text.length()) > maxContentLength)
-                {
-                    text = smartTrim(text, maxContentLength);
-                }
-                for (char& c : text)
-                {
-                    if (c == '\n' || c == '\r')
-                    {
-                        c = ' ';
-                    }
-                }
-                items.push_back((entry.isGroup ? "/ " : "  ") + text);
-            }
+            std::vector<std::string> items { buildBookmarkDisplayLines(entries, maxChars) };
 
             if (!items.empty() && selectedViewBookmarkGroup >= items.size())
             {
                 selectedViewBookmarkGroup = items.size() - 1;
             }
 
+            std::string filterDisplay { trimDialogText(filterBookmarksText, maxChars - 9) };
+
             drawViewBookmarksDialog(hdc, dims,
                                   title, items, selectedViewBookmarkGroup, viewBookmarksScrollOffset,
-                                  filterBookmarksMode, filterBookmarksText, LINE_HEIGHT,
+                                  filterBookmarksMode, filterDisplay, LINE_HEIGHT,
                                   "No groups or bookmarks in this folder",
                                   config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
                                   WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);

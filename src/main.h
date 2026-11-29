@@ -91,15 +91,6 @@ struct BookmarkEntry
     std::string content;
     std::string display;
 };
-
-inline std::string formatBookmarkEntry(const BookmarkEntry& entry)
-{
-    if (entry.isGroup)
-    {
-        return "/ " + entry.display;
-    }
-    return "  " + entry.display;
-}
 //<<
 //!
 

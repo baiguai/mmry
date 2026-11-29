@@ -1306,7 +1306,7 @@
           {
             "id": "bf25b94b",
             "title": "Bookmark Entry Struct",
-            "content": "Bookmark Entry Struct\n\nstruct BookmarkEntry\n{\n    bool isGroup { false };\n    std::string path;\n    std::string content;\n    std::string display;\n};\n\ninline std::string formatBookmarkEntry(const BookmarkEntry& entry)\n{\n    if (entry.isGroup)\n    {\n        return \"/ \" + entry.display;\n    }\n    return \"  \" + entry.display;\n}",
+            "content": "Bookmark Entry Struct\n\nstruct BookmarkEntry\n{\n    bool isGroup { false };\n    std::string path;\n    std::string content;\n    std::string display;\n};",
             "children": [],
             "expanded": false
           },
