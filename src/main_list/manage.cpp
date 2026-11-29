@@ -96,17 +96,16 @@ bool ClipboardManager::key_main_copy()
     return true;
 }
 
-bool ClipboardManager::key_main_addgroup_start()
-{
-    bookmarkDialogVisible = true;
-    bookmarkDialogInput = "";
-    selectedBookmarkGroup = 0;
-    bookmarkMgmtScrollOffset = 0; // Reset scroll when opening
-    drawConsole();
+/*!
+    Key Main Addclip Start
 
-    return true;
-}
+    !_method
 
+    ----
+
+    Opens the Bookmark Group dialog with a fresh selection, scroll position,
+    name field and filter.
+*/
 bool ClipboardManager::key_main_addclip_start()
 {
     if (!bookmarkGroups.empty())
@@ -114,10 +113,15 @@ bool ClipboardManager::key_main_addclip_start()
         addToBookmarkDialogVisible = true;
         selectedAddBookmarkGroup = 0;
         addBookmarkScrollOffset = 0; // Reset scroll when opening
+        addBookmarkNameMode = false;
+        addBookmarkNameInput.clear();
+        filterAddBookmarksMode = false;
+        filterAddBookmarksText.clear();
         drawConsole();
     }
     return true;
 }
+//!
 
 bool ClipboardManager::key_main_help_start()
 {

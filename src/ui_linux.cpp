@@ -56,63 +56,23 @@ void drawPinnedDialog(
     }
 }
 
-void drawBookmarkDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& inputText,
-    const std::vector<std::string>& filteredGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor)
-{
-    XSetForeground(display, gc, bgColor);
-    XFillRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
-    XSetForeground(display, gc, borderColor);
-    XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
+/*!
+    Draw Add To Bookmark Dialog
 
-    std::string title = "Bookmark Groups";
-    int titleWidth = XTextWidth(font, title.c_str(), title.length());
-    XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
+    !_method
 
-    XSetForeground(display, gc, textColor);
-    XDrawString(display, window, gc, dims.x + 20, dims.y + 60, "New group name:", 16);
+    ----
 
-    XSetForeground(display, gc, selColor);
-    XFillRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
-    XSetForeground(display, gc, textColor);
-    XDrawRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
-
-    std::string displayInput = inputText + "_";
-    XDrawString(display, window, gc, dims.x + 25, dims.y + 87, displayInput.c_str(), displayInput.length());
-
-    XSetForeground(display, gc, textColor);
-    XDrawString(display, window, gc, dims.x + 20, dims.y + 120, "Existing groups:", 15);
-
-    int y = dims.y + 140;
-    const int VISIBLE_ITEMS = 8;
-
-    size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, filteredGroups.size());
-
-    for (size_t i = startIdx; i < endIdx; ++i) {
-        std::string displayText = "  " + filteredGroups[i];
-        if (i == selectedGroup) {
-            displayText = "  " + filteredGroups[i];
-            XSetForeground(display, gc, selColor);
-            XFillRectangle(display, window, gc, dims.x + 15, y - 12, dims.width - 30, 15);
-            XSetForeground(display, gc, textColor);
-        }
-        XDrawString(display, window, gc, dims.x + 20, y, displayText.c_str(), displayText.length());
-        y += 18;
-    }
-}
-
+    Draws the Bookmark Group dialog, including the optional new group name
+    field used by the 'a' key binding.
+*/
 void drawAddToBookmarkDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const DialogDimensions& dims,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,
+    bool nameMode, const std::string& nameInput,
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor)
 {
@@ -121,17 +81,36 @@ void drawAddToBookmarkDialog(
     XSetForeground(display, gc, borderColor);
     XDrawRectangle(display, window, gc, dims.x, dims.y, dims.width, dims.height);
 
-    std::string title = "Add to Bookmark Group";
+    std::string title = "Bookmark Group";
     int titleWidth = XTextWidth(font, title.c_str(), title.length());
     XDrawString(display, window, gc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
 
     XSetForeground(display, gc, textColor);
 
     int y = dims.y + 50;
-    const int VISIBLE_ITEMS = 10;
+    int visibleItems = 10;
+
+    if (nameMode)
+    {
+        XDrawString(display, window, gc, dims.x + 20, dims.y + 60, "New group name:", 16);
+
+        XSetForeground(display, gc, selColor);
+        XFillRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
+        XSetForeground(display, gc, textColor);
+        XDrawRectangle(display, window, gc, dims.x + 20, dims.y + 70, dims.width - 40, 25);
+
+        std::string displayInput = nameInput + "_";
+        XDrawString(display, window, gc, dims.x + 25, dims.y + 87, displayInput.c_str(), displayInput.length());
+
+        XSetForeground(display, gc, textColor);
+        XDrawString(display, window, gc, dims.x + 20, dims.y + 120, "Existing groups:", 15);
+
+        y = dims.y + 140;
+        visibleItems = 6;
+    }
 
     size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, displayedGroups.size());
+    size_t endIdx = std::min(startIdx + static_cast<size_t>(visibleItems), displayedGroups.size());
 
     for (size_t i = startIdx; i < endIdx; ++i) {
         std::string displayText = "  " + displayedGroups[i];
@@ -150,6 +129,7 @@ void drawAddToBookmarkDialog(
         XDrawString(display, window, gc, dims.x + 20, dims.y + dims.height - 20, filterDisplay.c_str(), filterDisplay.length());
     }
 }
+//!
 
 void drawViewBookmarksDialog(
     Display* display, Window window, GC gc, XFontStruct* font,

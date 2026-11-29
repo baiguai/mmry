@@ -145,22 +145,6 @@
         ::drawConsole(display, window, gc, data);
         
         // Draw dialogs if visible
-        if (bookmarkDialogVisible)
-        {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> filteredGroups;
-            for (const auto& group : bookmarkGroups)
-            {
-                if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-                {
-                    filteredGroups.push_back(group);
-                }
-            }
-            drawBookmarkDialog(display, window, gc, font, dims,
-                             bookmarkDialogInput, filteredGroups,
-                             selectedBookmarkGroup, bookmarkMgmtScrollOffset,
-                             config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
-        }
         if (addToBookmarkDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
@@ -189,6 +173,7 @@
                                   displayedGroups,
                                   selectedAddBookmarkGroup, addBookmarkScrollOffset,
                                   filterAddBookmarksMode, filterAddBookmarksText,
+                                  addBookmarkNameMode, addBookmarkNameInput,
                                   config.backgroundColor, config.textColor, config.selectionColor, config.borderColor);
         }
         if (viewBookmarksDialogVisible)
@@ -539,25 +524,6 @@
         ::drawConsole(hdc, data, WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         
         // Draw dialogs if visible
-        if (bookmarkDialogVisible)
-        {
-            DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
-            std::vector<std::string> filteredGroups;
-            for (const auto& group : bookmarkGroups)
-            {
-                if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-                {
-                    filteredGroups.push_back(group);
-                }
-            }
-
-            drawBookmarkDialog(hdc, dims,
-                             bookmarkDialogInput, filteredGroups,
-                             selectedBookmarkGroup, bookmarkMgmtScrollOffset,
-                             config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
-                             WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
-        }
-
         if (addToBookmarkDialogVisible)
         {
             DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 400, 300);
@@ -586,6 +552,7 @@
                                   displayedGroups,
                                   selectedAddBookmarkGroup, addBookmarkScrollOffset,
                                   filterAddBookmarksMode, filterAddBookmarksText,
+                                  addBookmarkNameMode, addBookmarkNameInput,
                                   config.backgroundColor, config.textColor, config.selectionColor, config.borderColor,
                                   WIN_SEL_RECT_HEIGHT, WIN_SEL_RECT_OFFSET_Y);
         }

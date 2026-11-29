@@ -1,12 +1,32 @@
 #include "../clipboard_manager.h"
 
 #ifdef __linux__
+    /*!
+        Handle Key Press
+
+        !_method
+
+        ----
+
+        Forwards an X11 key event to the platform-independent key handler.
+    */
     void ClipboardManager::handleKeyPress(XEvent* event)
     {
         handleKeyPressCommon(event);
     }
+    //!
 #endif
 
+/*!
+    Handle Key Press Common
+
+    !_method
+
+    ----
+
+    Routes a translated key press to the dialog or main-list handler that is
+    currently active.
+*/
     void ClipboardManager::handleKeyPressCommon(void* eventPtr)
     {
         std::string key_value = translateKey(eventPtr);
@@ -266,45 +286,6 @@
         }
 
         // ---------------------------------------------------------------------
-
-
-        // Adding bookmark groups
-        //
-        if (bookmarkDialogVisible && !addToBookmarkDialogVisible)
-        {
-            if (key_value == "RETURN")
-            {
-                if (key_addgroup_add()) return;
-            }
-
-            if (key_value == "BACKSPACE")
-            {
-                if (key_addgroup_back()) return;
-            }
-
-            // Text input for bookmark dialog - exclude vim navigation keys
-            // Plain Text
-#ifdef _WIN32
-            // Handle character input from WM_KEYDOWN
-            char typedChar = getCharFromMsg(msg); 
-            if (typedChar != 0)
-            {
-                bookmarkDialogInput += typedChar;  
-                drawConsole();
-            }
-#else
-            char buffer[10];
-            int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
-            if (count > 0)
-            {
-                bookmarkDialogInput += std::string(buffer, count);
-                drawConsole();
-            }
-#endif
-            // End Plain Text
-
-            return;
-        }
 
 
         // Accessing bookmarked clips
@@ -581,6 +562,36 @@
         //
         if (addToBookmarkDialogVisible)
         {
+            if (addBookmarkNameMode)
+            {
+                if (key_value == "RETURN")
+                {
+                    if (key_addmarks_create_group()) return;
+                }
+                if (key_value == "BACKSPACE")
+                {
+                    if (key_addmarks_name_back()) return;
+                }
+#ifdef _WIN32
+                char typedChar = getCharFromMsg(msg);
+                if (typedChar != 0 && typedChar != '\r' && typedChar != '\n')
+                {
+                    key_addmarks_name_add_char(typedChar);
+                }
+#else
+                char buffer[10];
+                int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
+                for (int i = 0; i < count; ++i)
+                {
+                    if (buffer[i] != '\r' && buffer[i] != '\n')
+                    {
+                        key_addmarks_name_add_char(buffer[i]);
+                    }
+                }
+#endif
+                return;
+            }
+
             // Add to bookmark dialog is visible - handle dialog-specific keys
             if (filterAddBookmarksMode)
             {
@@ -630,6 +641,11 @@
                 filterAddBookmarksText.clear();
                 drawConsole();
                 return;
+            }
+
+            if (key_value == "a")
+            {
+                if (key_addmarks_name_start()) return;
             }
 
             if (key_value == "D")
@@ -727,10 +743,9 @@
             // Free Text
 #ifdef _WIN32
                 // Handle character input from WM_KEYDOWN
-                char typedChar = getCharFromMsg(msg); 
+                char typedChar = getCharFromMsg(msg);
                 if (typedChar != 0)
                 {
-                    bookmarkDialogInput += typedChar;  
                     // Don't add the triggering '/' as the first character
                     if (filterText.empty() && msg->wParam == '/')
                     {
@@ -808,10 +823,9 @@
             // Free Text
 #ifdef _WIN32
                 // Handle character input from WM_KEYDOWN
-                char typedChar = getCharFromMsg(msg); 
+                char typedChar = getCharFromMsg(msg);
                 if (typedChar != 0)
                 {
-                    bookmarkDialogInput += typedChar;  
                     // Don't add the triggering ':' as the first character
                     if (commandText.empty() && msg->wParam == ':')
                     {
@@ -975,11 +989,6 @@
             if (key_main_copy()) return;
         }
 
-        if (key_value == "M")
-        {
-            if (key_main_addgroup_start()) return;
-        }
-
         if (key_value == "m")
         {
             if (key_main_addclip_start()) return;
@@ -1011,3 +1020,4 @@
             if (key_main_pins_start()) return;
         }
     }
+//!

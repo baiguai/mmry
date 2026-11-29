@@ -187,8 +187,7 @@ void buildHelpTopicsCache()
     helpTopicsCache.push_back({"j/k", "Navigate items", false});
     helpTopicsCache.push_back({"g/G", "Top/bottom", false});
     helpTopicsCache.push_back({"/", "Filter mode (! for REGEX; ?! for examples)", false});
-    helpTopicsCache.push_back({"Shift+m", "Manage bookmark groups", false});
-    helpTopicsCache.push_back({"m", "Add clip to bookmark group", false});
+    helpTopicsCache.push_back({"m", "Bookmark groups / add clip to group", false});
     helpTopicsCache.push_back({"`", "View bookmarks", false});
     helpTopicsCache.push_back({"p", "Pin clip", false});
     helpTopicsCache.push_back({"'", "View pinned clips", false});
@@ -214,19 +213,20 @@ void buildHelpTopicsCache()
     helpTopicsCache.push_back({"Enter", "Copy item", false});
     helpTopicsCache.push_back({"Escape", "Exit pinned clips", false});
 
-    helpTopicsCache.push_back({"Add Bookmark Group Dialog:", "", true});
-    helpTopicsCache.push_back({"Type text", "Define Group Name / Filter Existing", false});
-    helpTopicsCache.push_back({"Backspace", "Delete char", false});
-    helpTopicsCache.push_back({"Enter", "Create group", false});
-    helpTopicsCache.push_back({"Escape", "Exit dialog", false});
-
-    helpTopicsCache.push_back({"Add Clip to Group Dialog:", "", true});
+    helpTopicsCache.push_back({"Bookmark Group Dialog:", "", true});
+    helpTopicsCache.push_back({"a", "Specify new group name", false});
     helpTopicsCache.push_back({"D", "Delete bookmark group", false});
     helpTopicsCache.push_back({"j/k", "Navigate group", false});
     helpTopicsCache.push_back({"g/G", "Top/bottom", false});
     helpTopicsCache.push_back({"/", "Begin filtering groups", false});
-    helpTopicsCache.push_back({"Enter", "Add clip to group", false});
+    helpTopicsCache.push_back({"Enter", "Add clip to selected group", false});
     helpTopicsCache.push_back({"Escape", "Exit filtering / Exit dialog", false});
+
+    helpTopicsCache.push_back({"New Bookmark Group Name:", "", true});
+    helpTopicsCache.push_back({"Type text", "Define group name", false});
+    helpTopicsCache.push_back({"Backspace", "Delete char", false});
+    helpTopicsCache.push_back({"Enter", "Create group", false});
+    helpTopicsCache.push_back({"Escape", "Hide name field", false});
 
     helpTopicsCache.push_back({"View/Delete/Use Bookmarks Dialog", "", true});
     helpTopicsCache.push_back({"j/k", "Navigate groups/clips", false});

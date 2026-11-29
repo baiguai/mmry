@@ -93,9 +93,12 @@ public:
         bool key_help_scroll_up();
         bool key_help_scroll_top();
 
-        // Add Groups
-        bool key_addgroup_add();
-        bool key_addgroup_back();
+        // Bookmark Group Name Field
+        bool key_addmarks_name_start();
+        bool key_addmarks_name_add_char(char c);
+        bool key_addmarks_name_back();
+        bool key_addmarks_name_hide();
+        bool key_addmarks_create_group();
 
         // Bookmarks
         bool key_marks_show();
@@ -167,7 +170,6 @@ public:
         bool key_main_filter_start();
         bool key_main_command_start();
         bool key_main_copy();
-        bool key_main_addgroup_start();
         bool key_main_addclip_start();
         bool key_main_help_start();
         bool key_main_accessmarks_start();
@@ -215,7 +217,6 @@ public:
     void updateScrollOffset();
     void updateEditDialogScrollOffset();
     void updateConsoleScrollOffset();
-    void updateBookmarkMgmtScrollOffset();
     void updatePinnedScrollOffset();
     void updateAddBookmarkScrollOffset();
     void updateThemeSelectScrollOffset();

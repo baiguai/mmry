@@ -1,10 +1,24 @@
 #include "../clipboard_manager.h"
 
+/*!
+    Global Escape
+
+    !_method
+
+    ----
+
+    Closes the innermost active input or dialog, or hides the window when no
+    dialog is open. The new group name field closes before its parent dialog.
+*/
 bool ClipboardManager::key_global_escape()
 {
     if (editDialogVisible)
     {
         if (key_edit_escape()) return true;
+    }
+    if (addBookmarkNameMode)
+    {
+        if (key_addmarks_name_hide()) return true;
     }
     if (filterBookmarksMode)
     {
@@ -30,12 +44,6 @@ bool ClipboardManager::key_global_escape()
     if (pinnedDialogVisible)
     {
         pinnedDialogVisible = false;
-        drawConsole();
-    }
-    else if (bookmarkDialogVisible)
-    {
-        // Escape hides dialog but not window
-        bookmarkDialogVisible = false;
         drawConsole();
     }
     else if (addToBookmarkDialogVisible)
@@ -113,6 +121,7 @@ bool ClipboardManager::key_global_escape()
 
     return true;
 }
+//!
 
 bool ClipboardManager::key_edit_escape()
 {

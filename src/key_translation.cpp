@@ -10,6 +10,16 @@
 #include <windows.h>
 #endif
 
+/*!
+    Translate Key
+
+    !_method
+
+    ----
+
+    Maps a platform key event to a named key, including the 'a' binding used
+    to add a bookmark group from the Bookmark Group dialog.
+*/
 std::string translateKey(void* eventPtr)
 {
     std::string key_value = "";
@@ -22,6 +32,7 @@ std::string translateKey(void* eventPtr)
 
     XLookupString(keyEvent, buffer, sizeof(buffer), &keysym, nullptr);
 
+    if (keysym == XK_a) key_value = "a";
     if (keysym == XK_1) key_value = "1";
     if (keysym == XK_2) key_value = "2";
     if (keysym == XK_3) key_value = "3";
@@ -38,7 +49,6 @@ std::string translateKey(void* eventPtr)
     if (keysym == XK_i) key_value = "i";
     if (keysym == XK_j) key_value = "j";
     if (keysym == XK_k) key_value = "k";
-    if (keysym == XK_M && (keyEvent->state & ShiftMask)) key_value = "M";
     if (keysym == XK_m) key_value = "m";
     if (keysym == XK_p) key_value = "p";
     if (keysym == XK_Q && (keyEvent->state & ShiftMask)) key_value = "Q";
@@ -66,6 +76,7 @@ std::string translateKey(void* eventPtr)
     BYTE keyboardState[256] = {0};
     GetKeyboardState(keyboardState);
 
+    if (msg->wParam == 'A') key_value = "a";
     if (msg->wParam == '1') key_value = "1";
     if (msg->wParam == '2') key_value = "2";
     if (msg->wParam == '3') key_value = "3";
@@ -85,11 +96,7 @@ std::string translateKey(void* eventPtr)
     if (msg->wParam == 'I') key_value = "i";
     if (msg->wParam == 'J') key_value = "j";
     if (msg->wParam == 'K') key_value = "k";
-    if (msg->wParam == 'M')
-    {
-        if (GetKeyState(VK_SHIFT) & 0x8000) key_value = "M";
-        else key_value = "m";
-    }
+    if (msg->wParam == 'M' && !(GetKeyState(VK_SHIFT) & 0x8000)) key_value = "m";
     if (msg->wParam == 'P') key_value = "p";
     if (msg->wParam == 'Q' && (GetKeyState(VK_SHIFT) & 0x8000)) key_value = "Q";
     if (msg->wParam == VK_UP) key_value = "UP";
@@ -113,3 +120,4 @@ std::string translateKey(void* eventPtr)
 
     return key_value;
 }
+//!

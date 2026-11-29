@@ -144,30 +144,6 @@ void ClipboardManager::updateConsoleScrollOffset()
     }
 }
 
-void ClipboardManager::updateBookmarkMgmtScrollOffset()
-{
-    const int VISIBLE_ITEMS = 10; // Number of groups visible in bookmark management dialog
-    
-    // Filter groups for scroll calculation
-    std::vector<std::string> filteredGroups;
-    for (const auto& group : bookmarkGroups)
-    {
-        if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-        {
-            filteredGroups.push_back(group);
-        }
-    }
-    
-    if (selectedBookmarkGroup < bookmarkMgmtScrollOffset)
-    {
-        bookmarkMgmtScrollOffset = selectedBookmarkGroup;
-    }
-    else if (selectedBookmarkGroup >= bookmarkMgmtScrollOffset + VISIBLE_ITEMS)
-    {
-        bookmarkMgmtScrollOffset = selectedBookmarkGroup - VISIBLE_ITEMS + 1;
-    }
-}
-
 void ClipboardManager::updatePinnedScrollOffset()
 {
     if (selectedViewPinnedItem < viewPinnedScrollOffset)
@@ -180,6 +156,15 @@ void ClipboardManager::updatePinnedScrollOffset()
     }
 }
 
+/*!
+    Update Add Bookmark Scroll Offset
+
+    !_method
+
+    ----
+
+    Keeps the selected bookmark group visible in the Bookmark Group dialog.
+*/
 void ClipboardManager::updateAddBookmarkScrollOffset()
 {
     const int VISIBLE_ITEMS = 10; // Number of groups visible in add bookmark dialog
@@ -193,6 +178,7 @@ void ClipboardManager::updateAddBookmarkScrollOffset()
         addBookmarkScrollOffset = selectedAddBookmarkGroup - VISIBLE_ITEMS + 1;
     }
 }
+//!
 
 void ClipboardManager::updateThemeSelectScrollOffset()
 {

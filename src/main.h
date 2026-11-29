@@ -326,12 +326,8 @@ inline int ignore_x11_errors(Display* d, XErrorEvent* e)
 
 
 
-    // Bookmark dialog
-    inline bool bookmarkDialogVisible { false };
-    inline std::string bookmarkDialogInput;
+    // Bookmark groups
     inline std::vector<std::string> bookmarkGroups;
-    inline size_t selectedBookmarkGroup { 0 };
-    inline size_t bookmarkMgmtScrollOffset { 0 }; // For scrolling long lists
 
     // Pinned dialog
     inline bool pinnedDialogVisible { false };
@@ -343,6 +339,8 @@ inline int ignore_x11_errors(Display* d, XErrorEvent* e)
     inline bool addToBookmarkDialogVisible { false };
     inline size_t selectedAddBookmarkGroup { 0 };
     inline size_t addBookmarkScrollOffset { 0 }; // For scrolling long lists
+    inline bool addBookmarkNameMode { false };
+    inline std::string addBookmarkNameInput;
 
     // Help dialog state
     inline bool helpDialogVisible { false };

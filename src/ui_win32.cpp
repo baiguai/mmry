@@ -69,96 +69,23 @@ void drawPinnedDialog(
     }
 }
 
-void drawBookmarkDialog(
-    HDC hdc,
-    const DialogDimensions& dims,
-    const std::string& inputText,
-    const std::vector<std::string>& filteredGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor,
-    int winSelRectHeight, int winSelRectOffsetY)
-{
-    HFONT hFont = CreateFont(14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-                           DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                           CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, "Consolas");
-    HFONT hOldFont = (HFONT)SelectObject(hdc, hFont);
-    SetBkMode(hdc, TRANSPARENT);
+/*!
+    Draw Add To Bookmark Dialog
 
-    HBRUSH hBgBrush = CreateSolidBrush(bgColor);
-    RECT bgRect = {dims.x, dims.y, dims.x + dims.width, dims.y + dims.height};
-    FillRect(hdc, &bgRect, hBgBrush);
-    DeleteObject(hBgBrush);
+    !_method
 
-    HPEN hBorderPen = CreatePen(PS_SOLID, 1, borderColor);
-    HPEN hOldPen = (HPEN)SelectObject(hdc, hBorderPen);
-    HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, GetStockObject(NULL_BRUSH));
+    ----
 
-    MoveToEx(hdc, dims.x,               dims.y,                NULL);
-    LineTo(hdc,   dims.x + dims.width,  dims.y);
-    LineTo(hdc,   dims.x + dims.width,  dims.y + dims.height);
-    LineTo(hdc,   dims.x,               dims.y + dims.height);
-    LineTo(hdc,   dims.x,               dims.y);
-
-    SelectObject(hdc, hOldBrush);
-    SelectObject(hdc, hOldPen);
-    DeleteObject(hBorderPen);
-
-    std::string title = "Bookmark Groups";
-    SetTextColor(hdc, textColor);
-    TextOut(hdc, dims.x + 20, dims.y + 25, title.c_str(), title.length());
-
-    TextOut(hdc, dims.x + 20, dims.y + 60, "New group name:", 16);
-
-    HBRUSH hInputBrush = CreateSolidBrush(selColor);
-    RECT inputRect = {dims.x + 20, dims.y + 70, dims.x + dims.width - 20, dims.y + 95};
-    FillRect(hdc, &inputRect, hInputBrush);
-    DeleteObject(hInputBrush);
-
-    HPEN hInputPen = CreatePen(PS_SOLID, 1, textColor);
-    hOldBrush = (HBRUSH)SelectObject(hdc, GetStockObject(NULL_BRUSH));
-    hOldPen = (HPEN)SelectObject(hdc, hInputPen);
-    Rectangle(hdc, dims.x + 20, dims.y + 70, dims.x + dims.width - 20, dims.y + 95);
-    SelectObject(hdc, hOldPen);
-    SelectObject(hdc, hOldBrush);
-    DeleteObject(hInputPen);
-
-    std::string displayInput = inputText + "_";
-    TextOut(hdc, dims.x + 25, dims.y + 75, displayInput.c_str(), displayInput.length());
-
-    TextOut(hdc, dims.x + 20, dims.y + 120, "Existing groups:", 15);
-
-    int y = dims.y + 140;
-    const int VISIBLE_ITEMS = 8;
-
-    size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, filteredGroups.size());
-
-    for (size_t i = startIdx; i < endIdx; ++i) {
-        std::string displayText = "  " + filteredGroups[i];
-
-        if (i == selectedGroup) {
-            HBRUSH hHighlightBrush = CreateSolidBrush(selColor);
-            RECT highlightRect = {dims.x + 15, y - winSelRectOffsetY, dims.x + dims.width - 15, y - winSelRectOffsetY + winSelRectHeight};
-            FillRect(hdc, &highlightRect, hHighlightBrush);
-            DeleteObject(hHighlightBrush);
-        }
-
-        SetTextColor(hdc, textColor);
-        TextOut(hdc, dims.x + 20, y, displayText.c_str(), displayText.length());
-        y += 18;
-    }
-
-    SelectObject(hdc, hOldFont);
-    DeleteObject(hFont);
-}
-
+    Draws the Bookmark Group dialog, including the optional new group name
+    field used by the 'a' key binding.
+*/
 void drawAddToBookmarkDialog(
     HDC hdc,
     const DialogDimensions& dims,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,
+    bool nameMode, const std::string& nameInput,
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor,
     int winSelRectHeight, int winSelRectOffsetY)
@@ -188,16 +115,43 @@ void drawAddToBookmarkDialog(
     SelectObject(hdc, hOldPen);
     DeleteObject(hBorderPen);
 
-    std::string title = "Add to Bookmark Group";
-    int titleWidth = 150;
+    std::string title = "Bookmark Group";
+    int titleWidth = 110;
     SetTextColor(hdc, textColor);
     TextOut(hdc, dims.x + (dims.width - titleWidth) / 2, dims.y + 25, title.c_str(), title.length());
 
     int y = dims.y + 50;
-    const int VISIBLE_ITEMS = 10;
+    int visibleItems = 10;
+
+    if (nameMode)
+    {
+        TextOut(hdc, dims.x + 20, dims.y + 60, "New group name:", 16);
+
+        HBRUSH hInputBrush = CreateSolidBrush(selColor);
+        RECT inputRect = {dims.x + 20, dims.y + 70, dims.x + dims.width - 20, dims.y + 95};
+        FillRect(hdc, &inputRect, hInputBrush);
+        DeleteObject(hInputBrush);
+
+        HPEN hInputPen = CreatePen(PS_SOLID, 1, textColor);
+        hOldBrush = (HBRUSH)SelectObject(hdc, GetStockObject(NULL_BRUSH));
+        hOldPen = (HPEN)SelectObject(hdc, hInputPen);
+        Rectangle(hdc, dims.x + 20, dims.y + 70, dims.x + dims.width - 20, dims.y + 95);
+        SelectObject(hdc, hOldPen);
+        SelectObject(hdc, hOldBrush);
+        DeleteObject(hInputPen);
+
+        std::string displayInput = nameInput + "_";
+        SetTextColor(hdc, textColor);
+        TextOut(hdc, dims.x + 25, dims.y + 75, displayInput.c_str(), displayInput.length());
+
+        TextOut(hdc, dims.x + 20, dims.y + 120, "Existing groups:", 15);
+
+        y = dims.y + 140;
+        visibleItems = 6;
+    }
 
     size_t startIdx = scrollOffset;
-    size_t endIdx = std::min(startIdx + VISIBLE_ITEMS, displayedGroups.size());
+    size_t endIdx = std::min(startIdx + static_cast<size_t>(visibleItems), displayedGroups.size());
 
     for (size_t i = startIdx; i < endIdx; ++i) {
         std::string displayText = "  " + displayedGroups[i];
@@ -222,6 +176,7 @@ void drawAddToBookmarkDialog(
     SelectObject(hdc, hOldFont);
     DeleteObject(hFont);
 }
+//!
 
 void drawViewBookmarksDialog(
     HDC hdc,

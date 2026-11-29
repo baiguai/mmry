@@ -78,21 +78,13 @@ void drawPinnedDialog(
     unsigned long selColor, unsigned long borderColor,
     int lineHeight);
 
-void drawBookmarkDialog(
-    Display* display, Window window, GC gc, XFontStruct* font,
-    const DialogDimensions& dims,
-    const std::string& inputText,
-    const std::vector<std::string>& filteredGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor);
-
 void drawAddToBookmarkDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
     const DialogDimensions& dims,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,
+    bool nameMode, const std::string& nameInput,
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor);
 
@@ -141,22 +133,13 @@ void drawPinnedDialog(
     unsigned long selColor, unsigned long borderColor,
     int lineHeight, int winSelRectHeight, int winSelRectOffsetY);
 
-void drawBookmarkDialog(
-    HDC hdc,
-    const DialogDimensions& dims,
-    const std::string& inputText,
-    const std::vector<std::string>& filteredGroups,
-    size_t selectedGroup, size_t scrollOffset,
-    unsigned long bgColor, unsigned long textColor,
-    unsigned long selColor, unsigned long borderColor,
-    int winSelRectHeight, int winSelRectOffsetY);
-
 void drawAddToBookmarkDialog(
     HDC hdc,
     const DialogDimensions& dims,
     const std::vector<std::string>& displayedGroups,
     size_t selectedGroup, size_t scrollOffset,
     bool filterMode, const std::string& filterText,
+    bool nameMode, const std::string& nameInput,
     unsigned long bgColor, unsigned long textColor,
     unsigned long selColor, unsigned long borderColor,
     int winSelRectHeight, int winSelRectOffsetY);
