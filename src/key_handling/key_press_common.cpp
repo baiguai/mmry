@@ -30,6 +30,10 @@
     void ClipboardManager::handleKeyPressCommon(void* eventPtr)
     {
         std::string key_value = translateKey(eventPtr);
+        auto pressed = [&](const std::string& action)
+        {
+            return keys::matches(action, key_value);
+        };
 
 #ifdef __linux__
         XEvent* event = (XEvent*)eventPtr;
@@ -43,7 +47,7 @@
 #ifdef _WIN32
         MSG* msg = (MSG*)eventPtr;
 #endif
-        if (key_value == "Q")
+        if (pressed("app.quit"))
         {
             // Shift+Q quits application even from dialog
             std::cout << "Quitting MMRY...\n";
@@ -51,7 +55,7 @@
         }
 
         //---- General Escape --------------------------------------------------
-        if (key_value == "ESCAPE")
+        if (pressed("app.escape"))
         {
             if (key_global_escape()) return;
         }
@@ -59,9 +63,9 @@
 
 
         //---- Repeat Tracking -------------------------------------------------
-        if (key_value.size() == 1 && key_value[0] >= '1' && key_value[0] <= '9')
+        if (keys::isRepeatKey(key_value) && key_value.size() == 1 && std::isdigit(static_cast<unsigned char>(key_value[0])))
         {
-            pendingRepeatCount = std::stoi(key_value);
+            pendingRepeatCount = key_value[0] - '0';
         }
         //----------------------------------------------------------------------
 
@@ -69,7 +73,7 @@
         //---- Help Dialog -----------------------------------------------------
         if (helpDialogVisible)
         {
-            if (key_value == "ESCAPE")
+            if (pressed("app.escape"))
             {
                 if (helpFilterMode)
                 {
@@ -83,7 +87,7 @@
 
             if (helpFilterMode)
             {
-                if (key_value == "BACKSPACE")
+                if (pressed("edit.backspace"))
                 {
                     if (!helpFilterText.empty())
                     {
@@ -93,21 +97,21 @@
                     }
                     return;
                 }
-                if (key_value == "DOWN")
+                if (pressed("filter.down"))
                 {
                     helpFilterMode = false;
                     updateHelpDialogScrollOffset(1);
                     drawConsole();
                     return;
                 }
-                if (key_value == "UP")
+                if (pressed("filter.up"))
                 {
                     helpFilterMode = false;
                     updateHelpDialogScrollOffset(-1);
                     drawConsole();
                     return;
                 }
-                if (key_value == "LEFT" || key_value == "RIGHT" || key_value == "HOME" || key_value == "END")
+                if (pressed("help.ignore_navigation"))
                 {
                     return;
                 }
@@ -132,7 +136,7 @@
                 return;
             }
 
-            if (key_value == "/")
+            if (pressed("main.filter"))
             {
                 helpFilterMode = true;
                 helpFilterText.clear();
@@ -140,22 +144,22 @@
                 return;
             }
 
-            if (key_value == "?")
+            if (pressed("main.help"))
             {
                 if (key_help_hide()) return;
             }
 
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_help_scroll_down()) return;
             }
 
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_help_scroll_up()) return;
             }
 
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_help_scroll_top()) return;
             }
@@ -166,101 +170,71 @@
         //---- Edit Dialog -----------------------------------------------------
         if (editDialogVisible)
         {
-            if (key_value == "ESCAPE")
+            if (pressed("app.escape"))
             {
                 if (key_edit_escape()) return;
             }
 
-            // Handle CTRL+ENTER for saving
-#ifdef __linux__
-            if (keysym == XK_Return && (keyEvent->state & ControlMask))
+            if (pressed("edit.save"))
             {
                 if (key_edit_save()) return;
             }
-#endif
-#ifdef _WIN32
-            if (msg->wParam == VK_RETURN && (GetKeyState(VK_CONTROL) & 0x8000))
-            {
-                if (key_edit_save()) return;
-            }
-#endif
-            // Handle CTRL+LEFT for moving one word left
-#ifdef __linux__
-            if (keysym == XK_Left && (keyEvent->state & ControlMask))
-            {
-                moveCursorWordLeft();
-                drawConsole();
-                return;
-            }
-#endif
-#ifdef _WIN32
-            if (msg->wParam == VK_LEFT && (GetKeyState(VK_CONTROL) & 0x8000))
-            {
-                moveCursorWordLeft();
-                drawConsole();
-                return;
-            }
-#endif
 
-            // Handle CTRL+RIGHT for moving one word right
-#ifdef __linux__
-            if (keysym == XK_Right && (keyEvent->state & ControlMask))
+            if (pressed("edit.word_left"))
+            {
+                moveCursorWordLeft();
+                drawConsole();
+                return;
+            }
+
+            if (pressed("edit.word_right"))
             {
                 moveCursorWordRight();
                 drawConsole();
                 return;
             }
-#endif
-#ifdef _WIN32
-            if (msg->wParam == VK_RIGHT && (GetKeyState(VK_CONTROL) & 0x8000))
-            {
-                moveCursorWordRight();
-                drawConsole();
-                return;
-            }
-#endif
-            
-            if (key_value == "RETURN")
+
+            if (pressed("edit.newline"))
             {
                 if (key_edit_add_newline()) return;
             }
 
-            if (key_value == "BACKSPACE")
+            if (pressed("edit.backspace"))
             {
                 if (key_edit_backspace()) return;
             }
 
-            if (key_value == "DELETE")
+            if (pressed("edit.delete"))
             {
                 if (key_edit_delete()) return;
             }
 
-            if (key_value == "UP")
+            if (pressed("edit.cursor_up"))
             {
                 if (key_edit_cursor_up()) return;
             }
 
-            if (key_value == "DOWN")
+            if (pressed("edit.cursor_down"))
             {
                 if (key_edit_cursor_down()) return;
             }
 
-            if (key_value == "LEFT")
+            if (pressed("edit.cursor_left"))
             {
                 if (key_edit_cursor_left()) return;
             }
 
-            if (key_value == "RIGHT")
+            if (pressed("edit.cursor_right"))
             {
                 if (key_edit_cursor_right()) return;
             }
 
-            if (key_value == "HOME")
+            if (pressed("edit.home"))
             {
                 if (key_edit_home()) return;
             }
 
-            if (key_value == "END")
+            if (pressed("edit.end"))
             {
                 if (key_edit_end()) return;
             }
@@ -292,18 +266,18 @@
         //
         if (viewBookmarksDialogVisible)
         {
-            if (key_value == "`")
+            if (pressed("main.marks"))
             {
                 if (key_marks_show()) return;
             }
 
             if (filterBookmarksMode)
             {
-                if (key_value == "RETURN")
+                if (pressed("nav.activate"))
                 {
                     if (key_marks_activate()) return;
                 }
-                if (key_value == "ESCAPE")
+                if (pressed("app.escape"))
                 {
                     filterBookmarksMode = false;
                     filterBookmarksText.clear();
@@ -311,23 +285,23 @@
                     drawConsole();
                     return;
                 }
-                if (key_value == "j" || key_value == "DOWN")
+                if (pressed("nav.down"))
                 {
                     if (key_marks_down()) return;
                 }
-                if (key_value == "k" || key_value == "UP")
+                if (pressed("nav.up"))
                 {
                     if (key_marks_up()) return;
                 }
-                if (key_value == "g")
+                if (pressed("nav.top"))
                 {
                     if (key_marks_top()) return;
                 }
-                if (key_value == "G")
+                if (pressed("nav.bottom"))
                 {
                     if (key_marks_bottom()) return;
                 }
-                if (key_value == "BACKSPACE")
+                if (pressed("edit.backspace"))
                 {
                     if (!filterBookmarksText.empty())
                     {
@@ -341,7 +315,7 @@
                 char typedChar = getCharFromMsg(msg);
                 if (typedChar != 0 && typedChar != '\r' && typedChar != '\n')
                 {
-                    if (!(filterBookmarksText.empty() && typedChar == '/'))
+                    if (!(filterBookmarksText.empty() && pressed("main.filter")))
                     {
                         filterBookmarksText += typedChar;
                         updateScrollOffset();
@@ -353,7 +327,7 @@
                 int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
                 if (count > 0 && buffer[0] != '\r' && buffer[0] != '\n')
                 {
-                    if (!(filterBookmarksText.empty() && buffer[0] == '/'))
+                    if (!(filterBookmarksText.empty() && pressed("main.filter")))
                     {
                         filterBookmarksText += std::string(buffer, count);
                         updateScrollOffset();
@@ -364,42 +338,42 @@
                 return;
             }
 
-            if (key_value == "/")
+            if (pressed("main.filter"))
             {
                 filterBookmarksMode = true;
                 filterBookmarksText.clear();
                 drawConsole();
                 return;
             }
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_marks_down()) return;
             }
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_marks_up()) return;
             }
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_marks_top()) return;
             }
-            if (key_value == "G")
+            if (pressed("nav.bottom"))
             {
                 if (key_marks_bottom()) return;
             }
-            if (key_value == "D")
+            if (pressed("nav.delete"))
             {
                 if (key_marks_delete()) return;
             }
-            if (key_value == "RETURN")
+            if (pressed("nav.activate"))
             {
                 if (key_marks_activate()) return;
             }
-            if (key_value == "l")
+            if (pressed("nav.enter_group"))
             {
                 if (key_marks_enter_group()) return;
             }
-            if (key_value == "h")
+            if (pressed("nav.parent_group"))
             {
                 if (key_marks_parent_group()) return;
             }
@@ -411,32 +385,32 @@
         //
         if (pinnedDialogVisible)
         {
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_pin_down()) return;
             }
 
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_pin_up()) return;
             }
 
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_pin_top()) return;
             }
 
-            if (key_value == "G")
+            if (pressed("nav.bottom"))
             {
                 if (key_pin_bottom()) return;
             }
 
-            if (key_value == "D")
+            if (pressed("nav.delete"))
             {
                 if (key_pin_delete()) return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("nav.activate"))
             {
                 if (key_pin_copy()) return;
             }
@@ -451,11 +425,11 @@
         {
             if (addBookmarkNameMode)
             {
-                if (key_value == "RETURN")
+                if (pressed("marks.create_group"))
                 {
                     if (key_addmarks_create_group()) return;
                 }
-                if (key_value == "BACKSPACE")
+                if (pressed("edit.backspace"))
                 {
                     if (key_addmarks_name_back()) return;
                 }
@@ -482,18 +456,18 @@
             // Add to bookmark dialog is visible - handle dialog-specific keys
             if (filterAddBookmarksMode)
             {
-                if (key_value == "RETURN")
+                if (pressed("marks.filter_activate"))
                 {
                     if (key_addmarks_filter_activate()) return;
                 }
-                if (key_value == "ESCAPE")
+                if (pressed("app.escape"))
                 {
                     filterAddBookmarksMode = false;
                     filterAddBookmarksText.clear();
                     drawConsole();
                     return;
                 }
-                if (key_value == "BACKSPACE")
+                if (pressed("edit.backspace"))
                 {
                     if (!filterAddBookmarksText.empty())
                     {
@@ -522,54 +496,54 @@
                 return;
             }
 
-            if (key_value == "/")
+            if (pressed("main.filter"))
             {
                 filterAddBookmarksMode = true;
                 drawConsole();
                 return;
             }
 
-            if (key_value == "a")
+            if (pressed("marks.name"))
             {
                 if (key_addmarks_name_start()) return;
             }
 
-            if (key_value == "D")
+            if (pressed("nav.delete"))
             {
                 if (key_addmarks_delete()) return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("nav.activate"))
             {
                 if (key_addmarks_add()) return;
             }
 
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_addmarks_down()) return;
             }
 
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_addmarks_up()) return;
             }
 
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_addmarks_top()) return;
             }
 
-            if (key_value == "G")
+            if (pressed("nav.bottom"))
             {
                 if (key_addmarks_bottom()) return;
             }
 
-            if (key_value == "l")
+            if (pressed("nav.enter_group"))
             {
                 if (key_addmarks_enter_group()) return;
             }
 
-            if (key_value == "h")
+            if (pressed("nav.parent_group"))
             {
                 if (key_addmarks_parent_group()) return;
             }
@@ -582,13 +556,13 @@
         //
         if (filterMode)
         {
-            if (key_value == "BACKSPACE")
+            if (pressed("edit.backspace"))
             {
                 // Remove last character from filter
                 if (!filterText.empty())
                 {
                     filterText.pop_back();
-                    if (filterText.empty() || filterText[0] != '!')
+                    if (filterText.empty() || filterText[0] != keys::regexPrefix()[0])
                     {
                         updateFilteredItems();
                         selectedItem = 0;
@@ -602,14 +576,14 @@
                 return;
             }
 
-            if (key_value == "DELETE")
+            if (pressed("filter.delete"))
             {
                 if (key_filter_delete()) return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("filter.activate"))
             {
-                if (!filterText.empty() && filterText[0] == '!')
+                if (!filterText.empty() && filterText[0] == keys::regexPrefix()[0])
                 {
                     if (!regexSubmitted)
                     {
@@ -625,12 +599,12 @@
                 if (key_filter_copy()) return;
             }
 
-            if (key_value == "DOWN")
+            if (pressed("filter.down"))
             {
                 if (key_filter_down()) return;
             }
 
-            if (key_value == "UP")
+            if (pressed("filter.up"))
             {
                 if (key_filter_up()) return;
             }
@@ -643,14 +617,14 @@
                 if (typedChar != 0)
                 {
                     // Don't add the triggering '/' as the first character
-                    if (filterText.empty() && msg->wParam == '/')
+                    if (filterText.empty() && pressed("main.filter"))
                     {
                         // do nothing
                     }
                     else
                     {
                         filterText += typedChar;
-                        if (filterText[0] != '!')
+                        if (filterText[0] != keys::regexPrefix()[0])
                         {
                             updateFilteredItems();
                             selectedItem = 0;
@@ -667,7 +641,7 @@
                 char buffer[10];
                 int count = XLookupString(keyEvent, buffer, sizeof(buffer), nullptr, nullptr);
                 filterText += std::string(buffer, count);
-                if (filterText[0] != '!')
+                if (filterText[0] != keys::regexPrefix()[0])
                 {
                     updateFilteredItems();
                     selectedItem = 0;
@@ -687,7 +661,7 @@
         //
         if (commandMode)
         {
-            if (key_value == "BACKSPACE")
+            if (pressed("edit.backspace"))
             {
                 if (!commandText.empty()) {
                     commandText.pop_back();
@@ -696,22 +670,22 @@
                 return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("command.activate"))
             {
                 if (key_command_execute()) return;
             }
 
-            if (key_value == "DOWN")
+            if (pressed("command.down"))
             {
                 if (key_command_down()) return;
             }
 
-            if (key_value == "UP")
+            if (pressed("command.up"))
             {
                 if (key_command_up()) return;
             }
 
-            if (key_value == "SPACE")
+            if (pressed("command.detect"))
             {
                 if (key_command_detect()) return;
             }
@@ -723,7 +697,7 @@
                 if (typedChar != 0)
                 {
                     // Don't add the triggering ':' as the first character
-                    if (commandText.empty() && msg->wParam == ':')
+                    if (commandText.empty() && pressed("main.command"))
                     {
                         // do nothing
                     }
@@ -749,32 +723,32 @@
         //
         if (cmd_themeSelectMode)
         {
-            if (key_value == "ESCAPE")
+            if (pressed("app.escape"))
             {
                 if (key_theme_cancel()) return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("theme.apply"))
             {
                 if (key_theme_apply()) return;
             }
 
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_theme_down()) return;
             }
 
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_theme_up()) return;
             }
 
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_theme_top()) return;
             }
 
-            if (key_value == "G")
+            if (pressed("nav.bottom"))
             {
                 if (key_theme_bottom()) return;
             }
@@ -786,32 +760,32 @@
         //
         if (cmd_configSelectMode)
         {
-            if (key_value == "ESCAPE")
+            if (pressed("app.escape"))
             {
                 if (key_config_cancel()) return;
             }
 
-            if (key_value == "RETURN")
+            if (pressed("config.apply"))
             {
                 if (key_config_select()) return;
             }
 
-            if (key_value == "j" || key_value == "DOWN")
+            if (pressed("nav.down"))
             {
                 if (key_config_down()) return;
             }
 
-            if (key_value == "k" || key_value == "UP")
+            if (pressed("nav.up"))
             {
                 if (key_config_up()) return;
             }
 
-            if (key_value == "g")
+            if (pressed("nav.top"))
             {
                 if (key_config_top()) return;
             }
 
-            if (key_value == "G")
+            if (pressed("nav.bottom"))
             {
                 if (key_config_bottom()) return;
             }
@@ -826,7 +800,7 @@
         bool doReturn { false };
 
 
-        if (key_value == "j" || key_value == "DOWN")
+        if (pressed("nav.down"))
         {
             doReturn = false;
             std::cout << "count: " << count << "\n";
@@ -841,7 +815,7 @@
             }
         }
 
-        if (key_value == "k" || key_value == "UP")
+        if (pressed("nav.up"))
         {
             doReturn = false;
             for (int i = 0; i < count; i++)
@@ -855,63 +829,63 @@
             }
         }
 
-        if (key_value == "g")
+        if (pressed("nav.top"))
         {
             if (key_main_top()) return;
         }
 
-        if (key_value == "G")
+        if (pressed("nav.bottom"))
         {
             if (key_main_bottom()) return;
         }
 
-        if (key_value == "D")
+        if (pressed("nav.delete"))
         {
             if (key_main_delete()) return;
         }
 
-        if (key_value == "/")
+        if (pressed("main.filter"))
         {
             if (key_main_filter_start()) return;
         }
 
-        if (key_value == ":")
+        if (pressed("main.command"))
         {
             if (key_main_command_start()) return;
         }
 
-        if (key_value == "RETURN")
+        if (pressed("main.copy"))
         {
             if (key_main_copy()) return;
         }
 
-        if (key_value == "m")
+        if (pressed("main.addclip"))
         {
             if (key_main_addclip_start()) return;
         }
 
-        if (key_value == "?")
+        if (pressed("main.help"))
         {
             if (key_main_help_start()) return;
         }
 
-        if (key_value == "`")
+        if (pressed("main.marks"))
         {
             if (key_main_accessmarks_start()) return;
         }
 
-        if (key_value == "p")
+        if (pressed("main.pin"))
         {
             if (key_main_pin_clip()) return;
         }
 
-        if (key_value == "i")
+        if (pressed("main.edit"))
         {
             if (key_main_edit_start()) return;
         }
 
         // Pinned clips dialog
-        if (key_value == "'")
+        if (pressed("main.pins"))
         {
             if (key_main_pins_start()) return;
         }

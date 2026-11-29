@@ -55,12 +55,21 @@ std::string translateKey(void* eventPtr)
     if (keysym == XK_Q && (keyEvent->state & ShiftMask)) key_value = "Q";
     if (keysym == XK_Up) key_value = "UP";
     if (keysym == XK_Down) key_value = "DOWN";
-    if (keysym == XK_Left) key_value = "LEFT";
-    if (keysym == XK_Right) key_value = "RIGHT";
     if (keysym == XK_Home) key_value = "HOME";
     if (keysym == XK_End) key_value = "END";
     if (keysym == XK_Escape) key_value = "ESCAPE";
-    if (keysym == XK_Return) key_value = "RETURN";
+    if (keysym == XK_Return)
+    {
+        key_value = (keyEvent->state & ControlMask) ? "CONTROL_RETURN" : "RETURN";
+    }
+    if (keysym == XK_Left)
+    {
+        key_value = (keyEvent->state & ControlMask) ? "CONTROL_LEFT" : "LEFT";
+    }
+    if (keysym == XK_Right)
+    {
+        key_value = (keyEvent->state & ControlMask) ? "CONTROL_RIGHT" : "RIGHT";
+    }
     if (keysym == XK_BackSpace) key_value = "BACKSPACE";
     if (keysym == XK_Delete && (keyEvent->state & ControlMask)) key_value = "CONTROL_DELETE";
     if (keysym == XK_Delete) key_value = "DELETE";
@@ -103,12 +112,21 @@ std::string translateKey(void* eventPtr)
     if (msg->wParam == 'Q' && (GetKeyState(VK_SHIFT) & 0x8000)) key_value = "Q";
     if (msg->wParam == VK_UP) key_value = "UP";
     if (msg->wParam == VK_DOWN) key_value = "DOWN";
-    if (msg->wParam == VK_LEFT) key_value = "LEFT";
-    if (msg->wParam == VK_RIGHT) key_value = "RIGHT";
+    if (msg->wParam == VK_LEFT)
+    {
+        key_value = (GetKeyState(VK_CONTROL) & 0x8000) ? "CONTROL_LEFT" : "LEFT";
+    }
+    if (msg->wParam == VK_RIGHT)
+    {
+        key_value = (GetKeyState(VK_CONTROL) & 0x8000) ? "CONTROL_RIGHT" : "RIGHT";
+    }
     if (msg->wParam == VK_HOME) key_value = "HOME";
     if (msg->wParam == VK_END) key_value = "END";
     if (msg->wParam == VK_ESCAPE) key_value = "ESCAPE";
-    if (msg->wParam == VK_RETURN) key_value = "RETURN";
+    if (msg->wParam == VK_RETURN)
+    {
+        key_value = (GetKeyState(VK_CONTROL) & 0x8000) ? "CONTROL_RETURN" : "RETURN";
+    }
     if (msg->wParam == VK_BACK) key_value = "BACKSPACE";
     if (msg->wParam == VK_DELETE && (GetKeyState(VK_CONTROL) & 0x8000)) key_value = "CONTROL_DELETE";
     if (msg->wParam == VK_DELETE) key_value = "DELETE";

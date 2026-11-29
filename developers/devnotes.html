@@ -1139,7 +1139,7 @@
               {
                 "id": "16b4e597",
                 "title": "Update Add Bookmark Scroll Offset",
-                "content": "Update Add Bookmark Scroll Offset\n\nSignature: void ClipboardManager::updateAddBookmarkScrollOffset()\nMethod: updateAddBookmarkScrollOffset\nReturns: void ClipboardManager\nCalls:\n    [visibleItems]_Dialog Visible Items_\n    [getBookmarkEntries]_Get Bookmark Entries_\n    [makeDialogLayout]_Make Dialog Layout_\n    [uiEnsureVisible]_UI Ensure Visible_\nCalled By:\n    [key_addmarks_filter_activate]_Add Bookmarks Filter Activate_\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_global_escape]_Global Escape_\n    [key_addmarks_bottom]_Key Addmarks Bottom_\n    [key_addmarks_delete]_Key Addmarks Delete_\n    [key_addmarks_down]_Key Addmarks Down_\n    [key_addmarks_parent_group]_Key Addmarks Parent Group_\n    [key_addmarks_up]_Key Addmarks Up_\n\n--------------------------------------------------------------------------------\n\nKeeps the selected add-to-bookmark entry visible using the shared dialog\nlayout.",
+                "content": "Update Add Bookmark Scroll Offset\n\nSignature: void ClipboardManager::updateAddBookmarkScrollOffset()\nMethod: updateAddBookmarkScrollOffset\nReturns: void ClipboardManager\nCalls:\n    [visibleItems]_Dialog Visible Items_\n    [getBookmarkEntries]_Get Bookmark Entries_\n    [uiEnsureVisible]_UI Ensure Visible_\nCalled By:\n    [key_addmarks_filter_activate]_Add Bookmarks Filter Activate_\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_global_escape]_Global Escape_\n    [key_addmarks_bottom]_Key Addmarks Bottom_\n    [key_addmarks_delete]_Key Addmarks Delete_\n    [key_addmarks_down]_Key Addmarks Down_\n    [key_addmarks_parent_group]_Key Addmarks Parent Group_\n    [key_addmarks_up]_Key Addmarks Up_\n\n--------------------------------------------------------------------------------\n\nKeeps the selected add-to-bookmark entry visible using the shared dialog\nlayout.",
                 "children": [],
                 "expanded": false
               },
@@ -1753,7 +1753,7 @@
             "content": "",
             "children": [
               {
-                "id": "3350802e",
+                "id": "5a431519",
                 "title": "Get Char From Msg",
                 "content": "Get Char From Msg\n\nSignature: char ClipboardManager::getCharFromMsg(MSG* msg)\nMethod: getCharFromMsg\nReturns: char ClipboardManager\nParameters:\n    msg MSG*\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nHandles get char from msg behavior.",
                 "children": [],
@@ -1761,20 +1761,34 @@
               },
               {
                 "id": "c8b61056",
-                "title": "Run",
-                "content": "Run\n\nSignature: void ClipboardManager::run()\nMethod: run\nReturns: void ClipboardManager\nCalls:\n    [createWindow]_Create Window_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [handleKeyPress]_Handle Key Press_\n    [handleSelectionNotify]_Handle Selection Notify_\n    [loadBookmarkGroups]_Load Bookmark Groups_\n    [loadConfig]_Load Config_\n    [loadFromFile]_Load From File_\n    [loadTheme]_Load Theme_\n    [requestClipboardContent]_Request Clipboard Content_\n    [restoreWindowPosition]_Restore Window Position_\n    [saveConfig]_Save Config_\n    [setupConfigDir]_Setup Config Dir_\n    [setupHotkeys]_Setup Hotkeys_\n    [showWindow]_Show Window_\n    [updateWindowDimensions]_Update Window Dimensions_\n    [updateWindowPosition]_Update Window Position_\n    [writeLog]_Write Log_\nCalled By:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\n\n--------------------------------------------------------------------------------\n\nHandles run behavior.",
+                "title": "Global Hotkey Key Sym",
+                "content": "Global Hotkey Key Sym\n\nSignature: KeySym globalHotkeyKeySym(const keys::GlobalHotkey& hotkey)\nMethod: globalHotkeyKeySym\nReturns: KeySym\nParameters:\n    hotkey const keys::GlobalHotkey&\nCalls: (none found)\nCalled By:\n    [run]_Run_\n\n--------------------------------------------------------------------------------\n\nHandles global hotkey key sym behavior.",
                 "children": [],
                 "expanded": false
               },
               {
                 "id": "6092f3ba",
+                "title": "Global Hotkey Virtual Key",
+                "content": "Global Hotkey Virtual Key\n\nSignature: UINT globalHotkeyVirtualKey(const keys::GlobalHotkey& hotkey)\nMethod: globalHotkeyVirtualKey\nReturns: UINT\nParameters:\n    hotkey const keys::GlobalHotkey&\nCalls: (none found)\nCalled By:\n    [run]_Run_\n\n--------------------------------------------------------------------------------\n\nHandles global hotkey virtual key behavior.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "a98c5e0f",
+                "title": "Run",
+                "content": "Run\n\nSignature: void ClipboardManager::run()\nMethod: run\nReturns: void ClipboardManager\nCalls:\n    [createWindow]_Create Window_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [globalHotkey]_Global Hotkey_\n    [globalHotkeyKeySym]_Global Hotkey Key Sym_\n    [globalHotkeyVirtualKey]_Global Hotkey Virtual Key_\n    [handleKeyPress]_Handle Key Press_\n    [handleSelectionNotify]_Handle Selection Notify_\n    [loadBookmarkGroups]_Load Bookmark Groups_\n    [loadConfig]_Load Config_\n    [loadFromFile]_Load From File_\n    [loadTheme]_Load Theme_\n    [requestClipboardContent]_Request Clipboard Content_\n    [restoreWindowPosition]_Restore Window Position_\n    [saveConfig]_Save Config_\n    [setupConfigDir]_Setup Config Dir_\n    [setupHotkeys]_Setup Hotkeys_\n    [showWindow]_Show Window_\n    [updateWindowDimensions]_Update Window Dimensions_\n    [updateWindowPosition]_Update Window Position_\n    [writeLog]_Write Log_\nCalled By:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\n\n--------------------------------------------------------------------------------\n\nHandles run behavior.",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "3350802e",
                 "title": "Set Running",
                 "content": "Set Running\n\nSignature: void ClipboardManager::setRunning(bool state)\nMethod: setRunning\nReturns: void ClipboardManager\nParameters:\n    state bool\nCalls: (none found)\nCalled By:\n    [Global Pointer for Signal Handling]_Global Pointer for Signal Handling_\n\n--------------------------------------------------------------------------------\n\nHandles set running behavior.",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "a98c5e0f",
+                "id": "863649f8",
                 "title": "Stop",
                 "content": "Stop\n\nSignature: void ClipboardManager::stop()\nMethod: stop\nReturns: void ClipboardManager\nCalls: (none found)\nCalled By: (none found)\n\n--------------------------------------------------------------------------------\n\nHandles stop behavior.",
                 "children": [],
@@ -1816,14 +1830,14 @@
           {
             "id": "27d237b4",
             "title": "Build Help Draw Lines",
-            "content": "Build Help Draw Lines\n\nSignature: std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)\nMethod: buildHelpDrawLines\nReturns: std::vector<HelpDrawLine>\nParameters:\n    lineHeight int\n    gap        int\nCalls:\n    [buildHelpTopicsCache]_Build Help Topics Cache_\n    [stringToLower]_String to Lower_\nCalled By:\n    [drawAllHelpTopics]_Draw All Help Topics_\n    [measureHelpContentHeight]_Measure Help Content Height_\n\n--------------------------------------------------------------------------------\n\nHandles build help draw lines behavior.",
+            "content": "Build Help Draw Lines\n\nSignature: std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)\nMethod: buildHelpDrawLines\nReturns: std::vector<HelpDrawLine>\nParameters:\n    lineHeight int\n    gap        int\nCalls:\n    [buildHelpTopicsCache]_Build Help Topics Cache_\n    [buildRegexHelpTopics]_Build Regex Help Topics_\n    [keysOnlyPrefix]_Keys Only Prefix_\n    [regexPrefix]_Regex Prefix_\n    [stringToLower]_String to Lower_\nCalled By:\n    [drawAllHelpTopics]_Draw All Help Topics_\n    [measureHelpContentHeight]_Measure Help Content Height_\n\n--------------------------------------------------------------------------------\n\nHandles build help draw lines behavior.",
             "children": [],
             "expanded": false
           },
           {
             "id": "6795216e",
             "title": "Build Help Topics Cache",
-            "content": "Build Help Topics Cache\n\nSignature: void buildHelpTopicsCache()\nMethod: buildHelpTopicsCache\nReturns: void\nCalls: (none found)\nCalled By:\n    [buildHelpDrawLines]_Build Help Draw Lines_\n\n--------------------------------------------------------------------------------\n\nHandles build help topics cache behavior.",
+            "content": "Build Help Topics Cache\n\nSignature: void buildHelpTopicsCache()\nMethod: buildHelpTopicsCache\nReturns: void\nCalls:\n    [buildHelpTopics]_Build Help Topics_\nCalled By:\n    [buildHelpDrawLines]_Build Help Draw Lines_\n\n--------------------------------------------------------------------------------\n\nHandles build help topics cache behavior.",
             "children": [],
             "expanded": false
           },
@@ -2154,7 +2168,7 @@
               {
                 "id": "1df981e0",
                 "title": "Handle Key Press Common",
-                "content": "Handle Key Press Common\n\nSignature: void ClipboardManager::handleKeyPressCommon(void* eventPtr)\nMethod: handleKeyPressCommon\nReturns: void ClipboardManager\nParameters:\n    eventPtr void*\nCalls:\n    [key_addmarks_filter_activate]_Add Bookmarks Filter Activate_\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_addmarks_name_add_char]_Add Marks Name Add Char_\n    [key_addmarks_name_back]_Add Marks Name Back_\n    [key_addmarks_name_start]_Add Marks Name Start_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [getCharFromMsg]_Get Char From Msg_\n    [key_global_escape]_Global Escape_\n    [key_addmarks_add]_Key Addmarks Add_\n    [key_addmarks_bottom]_Key Addmarks Bottom_\n    [key_addmarks_delete]_Key Addmarks Delete_\n    [key_addmarks_down]_Key Addmarks Down_\n    [key_addmarks_enter_group]_Key Addmarks Enter Group_\n    [key_addmarks_parent_group]_Key Addmarks Parent Group_\n    [key_addmarks_top]_Key Addmarks Top_\n    [key_addmarks_up]_Key Addmarks Up_\n    [key_command_detect]_Key Command Detect_\n    [key_command_down]_Key Command Down_\n    [key_command_execute]_Key Command Execute_\n    [key_command_up]_Key Command Up_\n    [key_config_bottom]_Key Config Bottom_\n    [key_config_cancel]_Key Config Cancel_\n    [key_config_down]_Key Config Down_\n    [key_config_select]_Key Config Select_\n    [key_config_top]_Key Config Top_\n    [key_config_up]_Key Config Up_\n    [key_edit_add_char]_Key Edit Add Char_\n    [key_edit_add_newline]_Key Edit Add Newline_\n    [key_edit_backspace]_Key Edit Backspace_\n    [key_edit_cursor_down]_Key Edit Cursor Down_\n    [key_edit_cursor_left]_Key Edit Cursor Left_\n    [key_edit_cursor_right]_Key Edit Cursor Right_\n    [key_edit_cursor_up]_Key Edit Cursor Up_\n    [key_edit_delete]_Key Edit Delete_\n    [key_edit_end]_Key Edit End_\n    [key_edit_escape]_Key Edit Escape_\n    [key_edit_home]_Key Edit Home_\n    [key_edit_save]_Key Edit Save_\n    [key_filter_copy]_Key Filter Copy_\n    [key_filter_delete]_Key Filter Delete_\n    [key_filter_down]_Key Filter Down_\n    [key_filter_up]_Key Filter Up_\n    [key_help_hide]_Key Help Hide_\n    [key_help_scroll_down]_Key Help Scroll Down_\n    [key_help_scroll_top]_Key Help Scroll Top_\n    [key_help_scroll_up]_Key Help Scroll Up_\n    [key_main_accessmarks_start]_Key Main Accessmarks Start_\n    [key_main_addclip_start]_Key Main Addclip Start_\n    [key_main_bottom]_Key Main Bottom_\n    [key_main_command_start]_Key Main Command Start_\n    [key_main_copy]_Key Main Copy_\n    [key_main_delete]_Key Main Delete_\n    [key_main_down]_Key Main Down_\n    [key_main_edit_start]_Key Main Edit Start_\n    [key_main_filter_start]_Key Main Filter Start_\n    [key_main_help_start]_Key Main Help Start_\n    [key_main_pin_clip]_Key Main Pin Clip_\n    [key_main_pins_start]_Key Main Pins Start_\n    [key_main_top]_Key Main Top_\n    [key_main_up]_Key Main Up_\n    [key_marks_activate]_Key Marks Activate_\n    [key_marks_bottom]_Key Marks Bottom_\n    [key_marks_delete]_Key Marks Delete_\n    [key_marks_down]_Key Marks Down_\n    [key_marks_enter_group]_Key Marks Enter Group_\n    [key_marks_parent_group]_Key Marks Parent Group_\n    [key_marks_show]_Key Marks Show_\n    [key_marks_top]_Key Marks Top_\n    [key_marks_up]_Key Marks Up_\n    [key_pin_bottom]_Key Pin Bottom_\n    [key_pin_copy]_Key Pin Copy_\n    [key_pin_delete]_Key Pin Delete_\n    [key_pin_down]_Key Pin Down_\n    [key_pin_top]_Key Pin Top_\n    [key_pin_up]_Key Pin Up_\n    [key_theme_apply]_Key Theme Apply_\n    [key_theme_bottom]_Key Theme Bottom_\n    [key_theme_cancel]_Key Theme Cancel_\n    [key_theme_down]_Key Theme Down_\n    [key_theme_top]_Key Theme Top_\n    [key_theme_up]_Key Theme Up_\n    [moveCursorWordLeft]_Move Cursor Word Left_\n    [moveCursorWordRight]_Move Cursor Word Right_\n    [translateKey]_Translate Key_\n    [updateScrollOffset]_Update Bookmark Scroll Offset_\n    [updateFilteredItems]_Update Filtered Items_\n    [updateHelpDialogScrollOffset]_Update Help Dialog Scroll Offset_\nCalled By:\n    [handleKeyPress]_Handle Key Press_\n    [Windows - Window Proc Handler]_Windows - Window Proc Handler_\n\n--------------------------------------------------------------------------------\n\nRoutes a translated key press to the dialog or main-list handler that is\ncurrently active.",
+                "content": "Handle Key Press Common\n\nSignature: void ClipboardManager::handleKeyPressCommon(void* eventPtr)\nMethod: handleKeyPressCommon\nReturns: void ClipboardManager\nParameters:\n    eventPtr void*\nCalls:\n    [key_addmarks_filter_activate]_Add Bookmarks Filter Activate_\n    [key_addmarks_create_group]_Add Marks Create Group_\n    [key_addmarks_name_add_char]_Add Marks Name Add Char_\n    [key_addmarks_name_back]_Add Marks Name Back_\n    [key_addmarks_name_start]_Add Marks Name Start_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [getCharFromMsg]_Get Char From Msg_\n    [key_global_escape]_Global Escape_\n    [isRepeatKey]_Is Repeat Key_\n    [key_addmarks_add]_Key Addmarks Add_\n    [key_addmarks_bottom]_Key Addmarks Bottom_\n    [key_addmarks_delete]_Key Addmarks Delete_\n    [key_addmarks_down]_Key Addmarks Down_\n    [key_addmarks_enter_group]_Key Addmarks Enter Group_\n    [key_addmarks_parent_group]_Key Addmarks Parent Group_\n    [key_addmarks_top]_Key Addmarks Top_\n    [key_addmarks_up]_Key Addmarks Up_\n    [key_command_detect]_Key Command Detect_\n    [key_command_down]_Key Command Down_\n    [key_command_execute]_Key Command Execute_\n    [key_command_up]_Key Command Up_\n    [key_config_bottom]_Key Config Bottom_\n    [key_config_cancel]_Key Config Cancel_\n    [key_config_down]_Key Config Down_\n    [key_config_select]_Key Config Select_\n    [key_config_top]_Key Config Top_\n    [key_config_up]_Key Config Up_\n    [key_edit_add_char]_Key Edit Add Char_\n    [key_edit_add_newline]_Key Edit Add Newline_\n    [key_edit_backspace]_Key Edit Backspace_\n    [key_edit_cursor_down]_Key Edit Cursor Down_\n    [key_edit_cursor_left]_Key Edit Cursor Left_\n    [key_edit_cursor_right]_Key Edit Cursor Right_\n    [key_edit_cursor_up]_Key Edit Cursor Up_\n    [key_edit_delete]_Key Edit Delete_\n    [key_edit_end]_Key Edit End_\n    [key_edit_escape]_Key Edit Escape_\n    [key_edit_home]_Key Edit Home_\n    [key_edit_save]_Key Edit Save_\n    [key_filter_copy]_Key Filter Copy_\n    [key_filter_delete]_Key Filter Delete_\n    [key_filter_down]_Key Filter Down_\n    [key_filter_up]_Key Filter Up_\n    [key_help_hide]_Key Help Hide_\n    [key_help_scroll_down]_Key Help Scroll Down_\n    [key_help_scroll_top]_Key Help Scroll Top_\n    [key_help_scroll_up]_Key Help Scroll Up_\n    [key_main_accessmarks_start]_Key Main Accessmarks Start_\n    [key_main_addclip_start]_Key Main Addclip Start_\n    [key_main_bottom]_Key Main Bottom_\n    [key_main_command_start]_Key Main Command Start_\n    [key_main_copy]_Key Main Copy_\n    [key_main_delete]_Key Main Delete_\n    [key_main_down]_Key Main Down_\n    [key_main_edit_start]_Key Main Edit Start_\n    [key_main_filter_start]_Key Main Filter Start_\n    [key_main_help_start]_Key Main Help Start_\n    [key_main_pin_clip]_Key Main Pin Clip_\n    [key_main_pins_start]_Key Main Pins Start_\n    [key_main_top]_Key Main Top_\n    [key_main_up]_Key Main Up_\n    [key_marks_activate]_Key Marks Activate_\n    [key_marks_bottom]_Key Marks Bottom_\n    [key_marks_delete]_Key Marks Delete_\n    [key_marks_down]_Key Marks Down_\n    [key_marks_enter_group]_Key Marks Enter Group_\n    [key_marks_parent_group]_Key Marks Parent Group_\n    [key_marks_show]_Key Marks Show_\n    [key_marks_top]_Key Marks Top_\n    [key_marks_up]_Key Marks Up_\n    [key_pin_bottom]_Key Pin Bottom_\n    [key_pin_copy]_Key Pin Copy_\n    [key_pin_delete]_Key Pin Delete_\n    [key_pin_down]_Key Pin Down_\n    [key_pin_top]_Key Pin Top_\n    [key_pin_up]_Key Pin Up_\n    [key_theme_apply]_Key Theme Apply_\n    [key_theme_bottom]_Key Theme Bottom_\n    [key_theme_cancel]_Key Theme Cancel_\n    [key_theme_down]_Key Theme Down_\n    [key_theme_top]_Key Theme Top_\n    [key_theme_up]_Key Theme Up_\n    [matches]_Matches_\n    [moveCursorWordLeft]_Move Cursor Word Left_\n    [moveCursorWordRight]_Move Cursor Word Right_\n    [regexPrefix]_Regex Prefix_\n    [translateKey]_Translate Key_\n    [updateScrollOffset]_Update Bookmark Scroll Offset_\n    [updateFilteredItems]_Update Filtered Items_\n    [updateHelpDialogScrollOffset]_Update Help Dialog Scroll Offset_\nCalled By:\n    [handleKeyPress]_Handle Key Press_\n    [Windows - Window Proc Handler]_Windows - Window Proc Handler_\n\n--------------------------------------------------------------------------------\n\nRoutes a translated key press to the dialog or main-list handler that is\ncurrently active.",
                 "children": [],
                 "expanded": false
               }
@@ -2173,6 +2187,175 @@
             "id": "59bea84e",
             "title": "Translate Key",
             "content": "Translate Key\n\nSignature: std::string translateKey(void* eventPtr)\nMethod: translateKey\nReturns: std::string\nParameters:\n    eventPtr void*\nCalls: (none found)\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nMaps a platform key event to a named key, including the bookmark dialog\nbindings used to add groups and navigate between them.",
+            "children": [],
+            "expanded": false
+          }
+        ],
+        "expanded": false
+      },
+      {
+        "id": "0cbf7b56",
+        "title": "keys_config.cpp",
+        "content": "",
+        "children": [
+          {
+            "id": "9c1b567d",
+            "title": "Build Help Topics",
+            "content": "Build Help Topics\n\nSignature: std::vector<HelpTopic> keys::buildHelpTopics()\nMethod: buildHelpTopics\nReturns: std::vector<HelpTopic> keys\nCalls:\n    [configData]_Config Data_\nCalled By:\n    [buildHelpTopicsCache]_Build Help Topics Cache_\n\n--------------------------------------------------------------------------------\n\nBuilds the configured help topics in display order.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "ded7b85b",
+            "title": "Build Regex Help Topics",
+            "content": "Build Regex Help Topics\n\nSignature: std::vector<HelpTopic> keys::buildRegexHelpTopics()\nMethod: buildRegexHelpTopics\nReturns: std::vector<HelpTopic> keys\nCalls:\n    [configData]_Config Data_\nCalled By:\n    [buildHelpDrawLines]_Build Help Draw Lines_\n\n--------------------------------------------------------------------------------\n\nBuilds the configured regular expression examples for help filtering.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "e1f7ffbf",
+            "title": "Canonical Token",
+            "content": "Canonical Token\n\nSignature: std::string canonicalToken(const std::string& token)\nMethod: canonicalToken\nReturns: std::string\nParameters:\n    token const std::string&\nCalls:\n    [splitPlain]_Split Plain_\n    [toLower]_To Lower_\n    [toUpper]_To Upper_\nCalled By:\n    [matches]_Matches_\n    [parseText]_Parse Text_\n\n--------------------------------------------------------------------------------\n\nHandles canonical token behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "bce26452",
+            "title": "Config Data",
+            "content": "Config Data\n\nSignature: ConfigData& configData()\nMethod: configData\nReturns: ConfigData&\nCalls: (none found)\nCalled By:\n    [buildHelpTopics]_Build Help Topics_\n    [buildRegexHelpTopics]_Build Regex Help Topics_\n    [globalHotkey]_Global Hotkey_\n    [installDefaults]_Install Defaults_\n    [loadFile]_Load File_\n    [matches]_Matches_\n    [setting]_Setting_\n\n--------------------------------------------------------------------------------\n\nHandles config data behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "ba7994cd",
+            "title": "Ensure Directory",
+            "content": "Ensure Directory\n\nSignature: void ensureDirectory(const std::string& path)\nMethod: ensureDirectory\nReturns: void\nParameters:\n    path const std::string&\nCalls: (none found)\nCalled By:\n    [loadNextToExecutable]_Load Next To Executable_\n\n--------------------------------------------------------------------------------\n\nHandles ensure directory behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "04b7d2fc",
+            "title": "Executable Dir",
+            "content": "Executable Dir\n\nSignature: std::string executableDir()\nMethod: executableDir\nReturns: std::string\nCalls: (none found)\nCalled By:\n    [loadNextToExecutable]_Load Next To Executable_\n\n--------------------------------------------------------------------------------\n\nHandles executable dir behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "cd47f694",
+            "title": "Global Hotkey",
+            "content": "Global Hotkey\n\nSignature: keys::GlobalHotkey keys::globalHotkey()\nMethod: globalHotkey\nReturns: keys::GlobalHotkey keys\nCalls:\n    [configData]_Config Data_\n    [splitPlain]_Split Plain_\n    [toLower]_To Lower_\n    [toUpper]_To Upper_\nCalled By:\n    [run]_Run_\n\n--------------------------------------------------------------------------------\n\nReturns the configured global window toggle combination.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "885fdd74",
+            "title": "Install Defaults",
+            "content": "Install Defaults\n\nSignature: void installDefaults()\nMethod: installDefaults\nReturns: void\nCalls:\n    [configData]_Config Data_\n    [parseText]_Parse Text_\nCalled By:\n    [loadNextToExecutable]_Load Next To Executable_\n\n--------------------------------------------------------------------------------\n\nHandles install defaults behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "fb59b279",
+            "title": "Is Repeat Key",
+            "content": "Is Repeat Key\n\nSignature: bool keys::isRepeatKey(const std::string& keyValue)\nMethod: isRepeatKey\nReturns: bool keys\nParameters:\n    keyValue const std::string&\nCalls:\n    [matches]_Matches_\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nChecks whether a key press is a configured repeat digit.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "9f50e4a2",
+            "title": "Keys Only Prefix",
+            "content": "Keys Only Prefix\n\nSignature: std::string keys::keysOnlyPrefix()\nMethod: keysOnlyPrefix\nReturns: std::string keys\nCalls:\n    [setting]_Setting_\nCalled By:\n    [buildHelpDrawLines]_Build Help Draw Lines_\n\n--------------------------------------------------------------------------------\n\nReturns the configured help prefix for key-only filtering.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "32099a69",
+            "title": "Load File",
+            "content": "Load File\n\nSignature: bool loadFile(const std::string& path)\nMethod: loadFile\nReturns: bool\nParameters:\n    path const std::string&\nCalls:\n    [configData]_Config Data_\n    [parseText]_Parse Text_\nCalled By:\n    [loadNextToExecutable]_Load Next To Executable_\n\n--------------------------------------------------------------------------------\n\nHandles load file behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "178665ae",
+            "title": "Load Next To Executable",
+            "content": "Load Next To Executable\n\nSignature: bool keys::loadNextToExecutable()\nMethod: loadNextToExecutable\nReturns: bool keys\nCalls:\n    [ensureDirectory]_Ensure Directory_\n    [executableDir]_Executable Dir_\n    [installDefaults]_Install Defaults_\n    [loadFile]_Load File_\n    [writeDefaultFile]_Write Default File_\nCalled By:\n    [main]_Main_\n\n--------------------------------------------------------------------------------\n\nLoads keys.conf from the executable data directory, then local development\nlocations, and falls back to built-in defaults.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "b4ad9da7",
+            "title": "Matches",
+            "content": "Matches\n\nSignature: bool keys::matches(const std::string& action, const std::string& keyValue)\nMethod: matches\nReturns: bool keys\nParameters:\n    action   const std::string&\n    keyValue const std::string&\nCalls:\n    [canonicalToken]_Canonical Token_\n    [configData]_Config Data_\n    [toLower]_To Lower_\nCalled By:\n    [handleKeyPressCommon]_Handle Key Press Common_\n    [isRepeatKey]_Is Repeat Key_\n\n--------------------------------------------------------------------------------\n\nChecks whether a translated key press satisfies the configured action.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "e64eb00f",
+            "title": "Parse Text",
+            "content": "Parse Text\n\nSignature: void parseText(const std::string& text, ConfigData& target)\nMethod: parseText\nReturns: void\nParameters:\n    text   const std::string&\n    target ConfigData&\nCalls:\n    [canonicalToken]_Canonical Token_\n    [splitEscaped]_Split Escaped_\n    [splitPlain]_Split Plain_\n    [toInteger]_To Integer_\n    [toLower]_To Lower_\n    [trim]_Trim_\nCalled By:\n    [installDefaults]_Install Defaults_\n    [loadFile]_Load File_\n\n--------------------------------------------------------------------------------\n\nHandles parse text behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "fc66f306",
+            "title": "Regex Prefix",
+            "content": "Regex Prefix\n\nSignature: std::string keys::regexPrefix()\nMethod: regexPrefix\nReturns: std::string keys\nCalls:\n    [setting]_Setting_\nCalled By:\n    [buildHelpDrawLines]_Build Help Draw Lines_\n    [handleKeyPressCommon]_Handle Key Press Common_\n\n--------------------------------------------------------------------------------\n\nReturns the configured help prefix for regular expression examples.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "8f96fce0",
+            "title": "Setting",
+            "content": "Setting\n\nSignature: std::string setting(const std::string& name, const std::string& fallback)\nMethod: setting\nReturns: std::string\nParameters:\n    name     const std::string&\n    fallback const std::string&\nCalls:\n    [configData]_Config Data_\n    [toLower]_To Lower_\nCalled By:\n    [keysOnlyPrefix]_Keys Only Prefix_\n    [regexPrefix]_Regex Prefix_\n\n--------------------------------------------------------------------------------\n\nHandles setting behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "634708d8",
+            "title": "Split Escaped",
+            "content": "Split Escaped\n\nSignature: std::vector<std::string> splitEscaped(const std::string& value, char delimiter)\nMethod: splitEscaped\nReturns: std::vector<std::string>\nParameters:\n    value     const std::string&\n    delimiter char\nCalls:\n    [trim]_Trim_\nCalled By:\n    [parseText]_Parse Text_\n\n--------------------------------------------------------------------------------\n\nHandles split escaped behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "193e24ed",
+            "title": "Split Plain",
+            "content": "Split Plain\n\nSignature: std::vector<std::string> splitPlain(const std::string& value, char delimiter)\nMethod: splitPlain\nReturns: std::vector<std::string>\nParameters:\n    value     const std::string&\n    delimiter char\nCalls:\n    [trim]_Trim_\nCalled By:\n    [canonicalToken]_Canonical Token_\n    [globalHotkey]_Global Hotkey_\n    [parseText]_Parse Text_\n\n--------------------------------------------------------------------------------\n\nHandles split plain behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "48ed0002",
+            "title": "To Integer",
+            "content": "To Integer\n\nSignature: int toInteger(const std::string& value, int fallback)\nMethod: toInteger\nReturns: int\nParameters:\n    value    const std::string&\n    fallback int\nCalls: (none found)\nCalled By:\n    [parseText]_Parse Text_\n\n--------------------------------------------------------------------------------\n\nHandles to integer behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "5d016978",
+            "title": "To Lower",
+            "content": "To Lower\n\nSignature: std::string toLower(const std::string& value)\nMethod: toLower\nReturns: std::string\nParameters:\n    value const std::string&\nCalls: (none found)\nCalled By:\n    [canonicalToken]_Canonical Token_\n    [globalHotkey]_Global Hotkey_\n    [matches]_Matches_\n    [parseText]_Parse Text_\n    [setting]_Setting_\n\n--------------------------------------------------------------------------------\n\nHandles to lower behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "36587f4f",
+            "title": "To Upper",
+            "content": "To Upper\n\nSignature: std::string toUpper(const std::string& value)\nMethod: toUpper\nReturns: std::string\nParameters:\n    value const std::string&\nCalls: (none found)\nCalled By:\n    [canonicalToken]_Canonical Token_\n    [globalHotkey]_Global Hotkey_\n\n--------------------------------------------------------------------------------\n\nHandles to upper behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "c5767228",
+            "title": "Trim",
+            "content": "Trim\n\nSignature: std::string trim(const std::string& value)\nMethod: trim\nReturns: std::string\nParameters:\n    value const std::string&\nCalls: (none found)\nCalled By:\n    [parseText]_Parse Text_\n    [splitEscaped]_Split Escaped_\n    [splitPlain]_Split Plain_\n\n--------------------------------------------------------------------------------\n\nHandles trim behavior.",
+            "children": [],
+            "expanded": false
+          },
+          {
+            "id": "e4ee6c5a",
+            "title": "Write Default File",
+            "content": "Write Default File\n\nSignature: void writeDefaultFile(const std::string& path)\nMethod: writeDefaultFile\nReturns: void\nParameters:\n    path const std::string&\nCalls: (none found)\nCalled By:\n    [loadNextToExecutable]_Load Next To Executable_\n\n--------------------------------------------------------------------------------\n\nHandles write default file behavior.",
             "children": [],
             "expanded": false
           }
@@ -2201,7 +2384,7 @@
           {
             "id": "e594c73b",
             "title": "Main",
-            "content": "Main\n\nSignature: int main()\nMethod: main\nReturns: int\nCalls:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\nCalled By: (none found)",
+            "content": "Main\n\nSignature: int main()\nMethod: main\nReturns: int\nCalls:\n    [main_linux]_Linux Main_\n    [loadNextToExecutable]_Load Next To Executable_\n    [main_windows]_Windows Main_\nCalled By: (none found)",
             "children": [],
             "expanded": false
           },
@@ -2712,7 +2895,7 @@
               {
                 "id": "6fccfaef",
                 "title": "Make Dialog Layout",
-                "content": "Make Dialog Layout\n\nSignature: DialogLayout makeDialogLayout(int windowWidth, int windowHeight, int preferredWidth, int preferredHeight, int lineHeight, int listTop, int footerHeight, int visibleItemLimit)\nMethod: makeDialogLayout\nReturns: DialogLayout\nParameters:\n    windowWidth      int\n    windowHeight     int\n    preferredWidth   int\n    preferredHeight  int\n    lineHeight       int\n    listTop          int\n    footerHeight     int\n    visibleItemLimit int\nCalls:\n    [calculateDialogDimensions]_Calculate Dialog Dimensions_\nCalled By:\n    [drawConsole]_Draw Console_\n    [updateAddBookmarkScrollOffset]_Update Add Bookmark Scroll Offset_\n    [updateScrollOffset]_Update Bookmark Scroll Offset_\n\n--------------------------------------------------------------------------------\n\nBuilds a DialogLayout from window dimensions, preferred dialog size, and\noptional line/scroll settings.",
+                "content": "Make Dialog Layout\n\nSignature: DialogLayout makeDialogLayout(int windowWidth, int windowHeight, int preferredWidth, int preferredHeight, int lineHeight, int listTop, int footerHeight, int visibleItemLimit)\nMethod: makeDialogLayout\nReturns: DialogLayout\nParameters:\n    windowWidth      int\n    windowHeight     int\n    preferredWidth   int\n    preferredHeight  int\n    lineHeight       int\n    listTop          int\n    footerHeight     int\n    visibleItemLimit int\nCalls:\n    [calculateDialogDimensions]_Calculate Dialog Dimensions_\nCalled By:\n    [drawConsole]_Draw Console_\n    ui_framework.cpp (ui_framework.cpp:82)\n    [updateScrollOffset]_Update Bookmark Scroll Offset_\n\n--------------------------------------------------------------------------------\n\nBuilds a DialogLayout from window dimensions, preferred dialog size, and\noptional line/scroll settings.",
                 "children": [],
                 "expanded": false
               },
@@ -3047,7 +3230,7 @@
   {
     "id": "dea8cf44",
     "title": "Project Structure",
-    "content": "Project Structure\n\nsrc/\n|-- bookmarks/\n|   |-- add_dialog.cpp\n|   |-- add_dialog_navigation.cpp\n|   |-- scrolling.cpp\n|   |-- storage.cpp\n|   `-- view_dialog.cpp\n|-- clipboard/\n|   `-- clipboard.cpp\n|-- clipboard_manager.h\n|-- command/\n|   |-- command_general.cpp\n|   |-- config.cpp\n|   `-- theme.cpp\n|-- config.cpp\n|-- config.h\n|-- core/\n|   |-- run.cpp\n|   `-- window.cpp\n|-- help.cpp\n|-- help.h\n|-- helpers/\n|   `-- ui/\n|       `-- general.cpp\n|-- io/\n|   `-- io.cpp\n|-- key_handling/\n|   |-- key_edit.cpp\n|   |-- key_escape.cpp\n|   |-- key_filter.cpp\n|   |-- key_help.cpp\n|   |-- key_pinned.cpp\n|   `-- key_press_common.cpp\n|-- key_translation.cpp\n|-- key_translation.h\n|-- main.cpp\n|-- main.h\n|-- main_list/\n|   |-- edit.cpp\n|   |-- manage.cpp\n|   `-- navigation.cpp\n|-- scrolling/\n|   `-- scrolling.cpp\n|-- ui/\n|   |-- ui.cpp\n|   |-- ui_framework.cpp\n|   `-- ui_framework.h\n|-- ui.h\n|-- ui_linux.cpp\n|-- ui_win32.cpp\n|-- utils.cpp\n`-- utils.h",
+    "content": "Project Structure\n\nsrc/\n|-- bookmarks/\n|   |-- add_dialog.cpp\n|   |-- add_dialog_navigation.cpp\n|   |-- scrolling.cpp\n|   |-- storage.cpp\n|   `-- view_dialog.cpp\n|-- clipboard/\n|   `-- clipboard.cpp\n|-- clipboard_manager.h\n|-- command/\n|   |-- command_general.cpp\n|   |-- config.cpp\n|   `-- theme.cpp\n|-- config.cpp\n|-- config.h\n|-- core/\n|   |-- run.cpp\n|   `-- window.cpp\n|-- help.cpp\n|-- help.h\n|-- helpers/\n|   `-- ui/\n|       `-- general.cpp\n|-- io/\n|   `-- io.cpp\n|-- key_handling/\n|   |-- key_edit.cpp\n|   |-- key_escape.cpp\n|   |-- key_filter.cpp\n|   |-- key_help.cpp\n|   |-- key_pinned.cpp\n|   `-- key_press_common.cpp\n|-- key_translation.cpp\n|-- key_translation.h\n|-- keys_config.cpp\n|-- keys_config.h\n|-- main.cpp\n|-- main.h\n|-- main_list/\n|   |-- edit.cpp\n|   |-- manage.cpp\n|   `-- navigation.cpp\n|-- scrolling/\n|   `-- scrolling.cpp\n|-- ui/\n|   |-- ui.cpp\n|   |-- ui_framework.cpp\n|   `-- ui_framework.h\n|-- ui.h\n|-- ui_linux.cpp\n|-- ui_win32.cpp\n|-- utils.cpp\n`-- utils.h",
     "children": [],
     "expanded": false
   },

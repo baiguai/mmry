@@ -32,7 +32,7 @@ void ClipboardManager::updateScrollOffset()
 */
 void ClipboardManager::updateAddBookmarkScrollOffset()
 {
-    DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 400, 300, 18, 60, 20, 9) };
+    DialogLayout layout { makeAddBookmarkLayout(windowWidth, windowHeight, addBookmarkNameMode) };
     auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
 
     uiEnsureVisible(selectedAddBookmarkGroup, addBookmarkScrollOffset,

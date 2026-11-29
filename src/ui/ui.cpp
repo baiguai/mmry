@@ -201,7 +201,7 @@ namespace
         // Draw dialogs if visible
         if (addToBookmarkDialogVisible)
         {
-            DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 400, 300, 18, 60, 20, 9) };
+            DialogLayout layout { makeAddBookmarkLayout(windowWidth, windowHeight, addBookmarkNameMode) };
             int maxChars { layout.maxContentChars() };
             auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
             std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };
@@ -225,6 +225,9 @@ namespace
             view.selectedItem = selectedAddBookmarkGroup;
             view.scrollOffset = addBookmarkScrollOffset;
             view.emptyMessage = "No groups or clips in this folder";
+            std::cout << "DBG draw m: entries=" << displayedEntries.size()
+                      << " nameMode=" << addBookmarkNameMode
+                      << " filter='" << filterAddBookmarksText << "'\n";
             if (filterAddBookmarksMode || !filterAddBookmarksText.empty())
             {
                 view.footer = "Filter: /" + uiFitText(filterAddBookmarksText, maxChars - 9)
@@ -507,7 +510,7 @@ namespace
         // Draw dialogs if visible
         if (addToBookmarkDialogVisible)
         {
-            DialogLayout layout { makeDialogLayout(windowWidth, windowHeight, 400, 300, 18, 60, 20, 9) };
+            DialogLayout layout { makeAddBookmarkLayout(windowWidth, windowHeight, addBookmarkNameMode) };
             int maxChars { layout.maxContentChars() };
             auto entries { getBookmarkEntries(addBookmarkCurrentPath, filterAddBookmarksText) };
             std::vector<std::string> displayedEntries { buildBookmarkDisplayLines(entries, maxChars) };

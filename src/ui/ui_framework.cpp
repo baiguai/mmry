@@ -76,6 +76,12 @@ DialogLayout makeDialogLayout(int windowWidth, int windowHeight, int preferredWi
 }
 //!
 
+DialogLayout makeAddBookmarkLayout(int windowWidth, int windowHeight, bool nameMode)
+{
+    const int listTop { nameMode ? 116 : 60 };
+    return makeDialogLayout(windowWidth, windowHeight, 400, 300, 18, listTop, 20, 9);
+}
+
 /*!
     UI Visible Items
 

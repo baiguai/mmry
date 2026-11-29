@@ -131,6 +131,9 @@ bool ClipboardManager::key_addmarks_create_group()
     updateAddBookmarkScrollOffset();
     addBookmarkNameMode = false;
     addBookmarkNameInput.clear();
+    std::cout << "DBG created=" << fullPath << " entries=" << getBookmarkEntries(addBookmarkCurrentPath).size()
+              << " selected=" << selectedAddBookmarkGroup << " scroll=" << addBookmarkScrollOffset
+              << " filter='" << filterAddBookmarksText << "'\n";
     drawConsole();
     return true;
 }

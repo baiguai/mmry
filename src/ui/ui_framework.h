@@ -24,6 +24,8 @@ DialogLayout makeDialogLayout(int windowWidth, int windowHeight, int preferredWi
                               int lineHeight = 18, int listTop = 60, int footerHeight = 20,
                               int visibleItemLimit = 0);
 
+DialogLayout makeAddBookmarkLayout(int windowWidth, int windowHeight, bool nameMode);
+
 struct DialogViewData
 {
     std::string title;

@@ -1,5 +1,6 @@
 #include "main.h"
 #include "key_translation.h"
+#include "keys_config.h"
 #include "help.h"
 #include "ui.h"
 #include "config.h"
@@ -312,6 +313,8 @@ int main_windows()
 */
 int main()
 {
+    keys::loadNextToExecutable();
+
     if (main_linux())
     {
         return 1;

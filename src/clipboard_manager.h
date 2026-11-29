@@ -3,6 +3,7 @@
 
 #include "main.h"
 #include "key_translation.h"
+#include "keys_config.h"
 #include "help.h"
 #include "ui.h"
 #include "config.h"
