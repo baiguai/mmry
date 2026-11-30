@@ -1,5 +1,5 @@
 #include "help.h"
-#include "keys_config.h"
+#include "../config/keys_config.h"
 
 #ifdef __linux__
 #include <X11/Xlib.h>

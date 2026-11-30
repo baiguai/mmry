@@ -5,14 +5,14 @@
 APP_NAME="mmry"
 
 SOURCES=(
-    "src/config.cpp"
-    "src/help.cpp"
-    "src/key_translation.cpp"
-    "src/keys_config.cpp"
+    "src/config/config.cpp"
+    "src/help/help.cpp"
+    "src/key_translation/key_translation.cpp"
+    "src/config/keys_config.cpp"
     "src/main.cpp"
-    "src/ui_linux.cpp"
-    "src/ui_win32.cpp"
-    "src/utils.cpp"
+    "src/ui/ui_linux.cpp"
+    "src/ui/ui_win32.cpp"
+    "src/utils/utils.cpp"
     "src/key_handling/key_press_common.cpp"
     "src/key_handling/key_escape.cpp"
     "src/key_handling/key_edit.cpp"
@@ -41,12 +41,12 @@ SOURCES=(
 )
 
 HEADERS=(
-    "src/config.h"
-    "src/help.h"
-    "src/key_translation.h"
-    "src/keys_config.h"
+    "src/config/config.h"
+    "src/help/help.h"
+    "src/key_translation/key_translation.h"
+    "src/config/keys_config.h"
     "src/main.h"
-    "src/ui.h"
+    "src/ui/ui.h"
     "src/ui/ui_framework.h"
-    "src/utils.h"
+    "src/utils/utils.h"
 )

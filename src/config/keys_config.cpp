@@ -1,5 +1,5 @@
 #include "keys_config.h"
-#include "help.h"
+#include "../help/help.h"
 
 #include <algorithm>
 #include <cctype>

@@ -1,13 +1,13 @@
 #ifndef CLIPBOARD_MANAGER_H
 #define CLIPBOARD_MANAGER_H
 
-#include "main.h"
-#include "key_translation.h"
-#include "keys_config.h"
-#include "help.h"
-#include "ui.h"
-#include "config.h"
-#include "utils.h"
+#include "../main.h"
+#include "../key_translation/key_translation.h"
+#include "../config/keys_config.h"
+#include "../help/help.h"
+#include "../ui/ui.h"
+#include "../config/config.h"
+#include "../utils/utils.h"
 
 // Global X11 state shared by main.cpp and key_handling.cpp
 #ifdef __linux__

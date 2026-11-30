@@ -1,4 +1,4 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
 /*[./Introduction to Clipboard.cpp]
     The clipboard.cpp handles the system clipboard work.
