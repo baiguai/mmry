@@ -1,5 +1,14 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
+/*!
+    Key Pin Down
+
+    !_method
+
+    ----
+
+    Handles key pin down behavior.
+*/
 bool ClipboardManager::key_pin_down()
 {
     auto sortedItems = getSortedPinnedItems(config.pinnedFile);
@@ -11,7 +20,17 @@ bool ClipboardManager::key_pin_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Pin Up
+
+    !_method
+
+    ----
+
+    Handles key pin up behavior.
+*/
 bool ClipboardManager::key_pin_up()
 {
     if (selectedViewPinnedItem > 0)
@@ -22,7 +41,17 @@ bool ClipboardManager::key_pin_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Pin Top
+
+    !_method
+
+    ----
+
+    Handles key pin top behavior.
+*/
 bool ClipboardManager::key_pin_top()
 {
     selectedViewPinnedItem = 0;
@@ -30,7 +59,17 @@ bool ClipboardManager::key_pin_top()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Pin Bottom
+
+    !_method
+
+    ----
+
+    Handles key pin bottom behavior.
+*/
 bool ClipboardManager::key_pin_bottom()
 {
     auto sortedItems = getSortedPinnedItems(config.pinnedFile);
@@ -42,7 +81,17 @@ bool ClipboardManager::key_pin_bottom()
     }
     return true;
 }
+//!
 
+/*!
+    Key Pin Delete
+
+    !_method
+
+    ----
+
+    Handles key pin delete behavior.
+*/
 bool ClipboardManager::key_pin_delete()
 {
     auto sortedItems = getSortedPinnedItems(config.pinnedFile);
@@ -81,7 +130,17 @@ bool ClipboardManager::key_pin_delete()
     }
     return true;
 }
+//!
 
+/*!
+    Key Pin Copy
+
+    !_method
+
+    ----
+
+    Handles key pin copy behavior.
+*/
 bool ClipboardManager::key_pin_copy()
 {
     auto sortedItems = getSortedPinnedItems(config.pinnedFile);
@@ -137,3 +196,4 @@ bool ClipboardManager::key_pin_copy()
     }
     return true;
 }
+//!

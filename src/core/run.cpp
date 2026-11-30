@@ -1,5 +1,83 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
+namespace
+{
+#ifdef __linux__
+/*!
+    Global Hotkey Key Sym
+
+    !_method
+
+    ----
+
+    Handles global hotkey key sym behavior.
+*/
+    KeySym globalHotkeyKeySym(const keys::GlobalHotkey& hotkey)
+    {
+        if (hotkey.key == "RETURN")
+        {
+            return XK_Return;
+        }
+        if (hotkey.key == "ESCAPE")
+        {
+            return XK_Escape;
+        }
+        if (hotkey.key == "SPACE")
+        {
+            return XK_space;
+        }
+        if (hotkey.key.size() == 1)
+        {
+            return XStringToKeysym(hotkey.key.c_str());
+        }
+        return XK_C;
+    }
+    //!
+#endif
+
+#ifdef _WIN32
+/*!
+    Global Hotkey Virtual Key
+
+    !_method
+
+    ----
+
+    Handles global hotkey virtual key behavior.
+*/
+    UINT globalHotkeyVirtualKey(const keys::GlobalHotkey& hotkey)
+    {
+        if (hotkey.key == "RETURN")
+        {
+            return VK_RETURN;
+        }
+        if (hotkey.key == "ESCAPE")
+        {
+            return VK_ESCAPE;
+        }
+        if (hotkey.key == "SPACE")
+        {
+            return VK_SPACE;
+        }
+        if (hotkey.key.size() == 1)
+        {
+            return static_cast<UINT>(hotkey.key[0]);
+        }
+        return 'C';
+    }
+    //!
+#endif
+}
+
+/*!
+    Run
+
+    !_method
+
+    ----
+
+    Handles run behavior.
+*/
 void ClipboardManager::run()
 {
     running = true;
@@ -40,8 +118,8 @@ void ClipboardManager::run()
     config.loadConfig();
     config.loadTheme();
 #ifdef __linux__
-    // Window was created before config was loaded, so apply the saved position now
-    restoreWindowPosition();
+    // Window was created before config was loaded, so apply the saved geometry now
+    restoreWindowGeometry();
 #endif
 #ifdef __linux__
     if (gc)
@@ -117,61 +195,74 @@ Comment=Autostart for )" << appLabel << R"(
     
     std::cout << "MMRY Clipboard Manager started\n";
     std::cout << "Config directory: " << config.configDir << "\n";
-    std::cout << "Press Ctrl+Alt+C to show window, Escape to hide\n";
+    std::cout << "Press configured global hotkey to show window, hide key to hide\n";
     std::cout << "Press Shift+Q in window to quit application\n";
     std::cout << "Press Ctrl+C in terminal to exit\n";
     
 #ifdef __linux__
-    // --- Reliable X11 global hotkey setup for Ctrl+Alt+C ----------
-    auto grab_global_hotkey = [&](Display* dpy, Window rootWin, KeySym keysym)
+    keys::GlobalHotkey hotkey = keys::globalHotkey();
+    KeySym hotkeySym = globalHotkeyKeySym(hotkey);
+    unsigned int requiredMods = 0;
+    if (hotkey.control)
+    {
+        requiredMods |= ControlMask;
+    }
+    if (hotkey.alt)
+    {
+        requiredMods |= Mod1Mask;
+    }
+    if (hotkey.shift)
+    {
+        requiredMods |= ShiftMask;
+    }
+
+    auto grab_global_hotkey = [&](Display* dpy, Window rootWin, KeySym keysym, unsigned int mods)
     {
         if (!dpy)
         {
-            std::cout << "!dpy - returning\n";
             return;
         }
-        // Ensure root receives KeyPress events
         XSelectInput(dpy, rootWin, KeyPressMask);
         XFlush(dpy);
 
         KeyCode kc = XKeysymToKeycode(dpy, keysym);
-
         const unsigned int baseMods[] =
         {
-            ControlMask | Mod1Mask,                 // Ctrl + Alt
-            ControlMask | Mod1Mask | Mod2Mask,     // + NumLock
-            ControlMask | Mod1Mask | LockMask,     // + CapsLock
-            ControlMask | Mod1Mask | Mod5Mask,     // + Mod5 (often ISO Level3)
-            ControlMask | Mod1Mask | Mod2Mask | LockMask,
-            ControlMask | Mod1Mask | Mod2Mask | Mod5Mask,
-            ControlMask | Mod1Mask | LockMask | Mod5Mask,
-            ControlMask | Mod1Mask | Mod2Mask | LockMask | Mod5Mask
+            mods,
+            mods | Mod2Mask,
+            mods | LockMask,
+            mods | Mod5Mask,
+            mods | Mod2Mask | LockMask,
+            mods | Mod2Mask | Mod5Mask,
+            mods | LockMask | Mod5Mask,
+            mods | Mod2Mask | LockMask | Mod5Mask
         };
 
         for (unsigned int m : baseMods)
         {
-            // Passive grabs on the root window
             XGrabKey(dpy, kc, m, rootWin, True, GrabModeAsync, GrabModeAsync);
-            // Also grab with NumLock explicitly OR'd (sometimes necessary)
             XGrabKey(dpy, kc, m | Mod2Mask, rootWin, True, GrabModeAsync, GrabModeAsync);
         }
         XFlush(dpy);
     };
 
-    auto ungrab_global_hotkey = [&](Display* dpy, Window rootWin, KeySym keysym)
+    auto ungrab_global_hotkey = [&](Display* dpy, Window rootWin, KeySym keysym, unsigned int mods)
     {
-        if (!dpy) return;
+        if (!dpy)
+        {
+            return;
+        }
         KeyCode kc = XKeysymToKeycode(dpy, keysym);
         const unsigned int baseMods[] =
         {
-            ControlMask | Mod1Mask,
-            ControlMask | Mod1Mask | Mod2Mask,
-            ControlMask | Mod1Mask | LockMask,
-            ControlMask | Mod1Mask | Mod5Mask,
-            ControlMask | Mod1Mask | Mod2Mask | LockMask,
-            ControlMask | Mod1Mask | Mod2Mask | Mod5Mask,
-            ControlMask | Mod1Mask | LockMask | Mod5Mask,
-            ControlMask | Mod1Mask | Mod2Mask | LockMask | Mod5Mask
+            mods,
+            mods | Mod2Mask,
+            mods | LockMask,
+            mods | Mod5Mask,
+            mods | Mod2Mask | LockMask,
+            mods | Mod2Mask | Mod5Mask,
+            mods | LockMask | Mod5Mask,
+            mods | Mod2Mask | LockMask | Mod5Mask
         };
         for (unsigned int m : baseMods)
         {
@@ -181,11 +272,8 @@ Comment=Autostart for )" << appLabel << R"(
         XFlush(dpy);
     };
 
-    // Must call this once after creating display & root
-    grab_global_hotkey(display, root, XK_C);
-
-    // Helpful: determine the grabbed keycode for runtime checks
-    KeyCode grabbed_keycode = XKeysymToKeycode(display, XK_C);
+    grab_global_hotkey(display, root, hotkeySym, requiredMods);
+    KeyCode grabbed_keycode = XKeysymToKeycode(display, hotkeySym);
 
     // Listen for clipboard changes
     XFixesSelectSelectionInput(display, root, clipboardAtom, XFixesSetSelectionOwnerNotifyMask);
@@ -217,10 +305,9 @@ Comment=Autostart for )" << appLabel << R"(
         // Handle global hotkey
         if (event.type == KeyPress && event.xkey.keycode == grabbed_keycode)
         {
-            if ((event.xkey.state & ControlMask) && (event.xkey.state & Mod1Mask))
+            if ((event.xkey.state & requiredMods) == requiredMods)
             {
-                // Hotkey triggered
-                std::cout << "Hotkey triggered: Ctrl+Alt+C\n";
+                std::cout << "Hotkey triggered\n";
                 showWindow();
                 continue;
             }
@@ -248,19 +335,34 @@ Comment=Autostart for )" << appLabel << R"(
         }
     }
 
-    // Save window position on exit
+    // Save window geometry on exit
     updateWindowPosition();
     config.saveConfig();
 
     // Unregister our grabs on exit
-    ungrab_global_hotkey(display, root, XK_C);
+    ungrab_global_hotkey(display, root, hotkeySym, requiredMods);
 #endif
 
 #ifdef _WIN32
-    std::cout << "Windows: registering global hotkey Ctrl+Alt+C...\n" << std::endl;
+    keys::GlobalHotkey hotkey = keys::globalHotkey();
+    UINT hotkeyModifiers = 0;
+    if (hotkey.control)
+    {
+        hotkeyModifiers |= MOD_CONTROL;
+    }
+    if (hotkey.alt)
+    {
+        hotkeyModifiers |= MOD_ALT;
+    }
+    if (hotkey.shift)
+    {
+        hotkeyModifiers |= MOD_SHIFT;
+    }
+    UINT hotkeyVirtualKey = globalHotkeyVirtualKey(hotkey);
 
-    // Register Ctrl+Alt+C (ID: 1)
-    if (!RegisterHotKey(NULL, 1, MOD_CONTROL | MOD_ALT, 'C'))
+    std::cout << "Windows: registering configured global hotkey...\n" << std::endl;
+
+    if (!RegisterHotKey(NULL, 1, hotkeyModifiers, hotkeyVirtualKey))
     {
         std::cerr << "Failed to register global hotkey." << std::endl;
     }
@@ -304,8 +406,8 @@ Comment=Autostart for )" << appLabel << R"(
                 {
                     AddClipboardFormatListener(hwnd);
 
-                    // Apply saved window position
-                    restoreWindowPosition();
+                    // Apply saved window geometry
+                    restoreWindowGeometry();
 
                     // Create and select a font
                     font = CreateFontA(16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, 
@@ -332,7 +434,7 @@ Comment=Autostart for )" << appLabel << R"(
         DispatchMessage(&msg);
     }
 
-    // Save window position on exit
+    // Save window geometry on exit
     updateWindowPosition();
     config.saveConfig();
 
@@ -344,12 +446,32 @@ Comment=Autostart for )" << appLabel << R"(
     // This would require NSApplication setup
 #endif
 }
+//!
 
+/*!
+    Set Running
+
+    !_method
+
+    ----
+
+    Handles set running behavior.
+*/
 void ClipboardManager::setRunning(bool state)
 {
     running = state;
 }
+//!
 
+/*!
+    Stop
+
+    !_method
+
+    ----
+
+    Handles stop behavior.
+*/
 void ClipboardManager::stop()
 {
     running = false;
@@ -377,8 +499,18 @@ void ClipboardManager::stop()
     }
 #endif
 }
+//!
 
 #ifdef _WIN32
+/*!
+    Get Char From Msg
+
+    !_method
+
+    ----
+
+    Handles get char from msg behavior.
+*/
     char ClipboardManager::getCharFromMsg(MSG* msg)
     {
         // Get the scan code from lParam
@@ -398,4 +530,5 @@ void ClipboardManager::stop()
         }
         return 0; // Return null character if conversion fails
     }
+//!
 #endif

@@ -1,10 +1,11 @@
 #include "main.h"
-#include "key_translation.h"
-#include "help.h"
-#include "ui.h"
-#include "config.h"
-#include "utils.h"
-#include "clipboard_manager.h"
+#include "key_translation/key_translation.h"
+#include "config/keys_config.h"
+#include "help/help.h"
+#include "ui/ui.h"
+#include "config/config.h"
+#include "utils/utils.h"
+#include "clipboard/clipboard_manager.h"
 
 
 
@@ -75,126 +76,6 @@ void ClipboardManager::moveCursorWordRight()
         }
         editDialogCursorPos = pos;
     }
-}
-//!
-
-/*!
-    Update Filtered Bookmark Clips
-
-    !_method
-
-    ----
-
-    This method gets a filtered list of the stored clips, if a Bookmark Group is selected
-    the filtered list is drawn from within that group.
-*/
-void ClipboardManager::updateFilteredBookmarkClips()
-{
-    filteredBookmarkClips.clear();
-    std::string selectedGroup = bookmarkGroups[selectedViewBookmarkGroup];
-    std::string bookmarkFile = config.bookmarksDir + "/bookmarks_" + selectedGroup + ".txt";
-    std::ifstream file(bookmarkFile);
-
-    if (file.is_open())
-    {
-        std::string line;
-
-        while (std::getline(file, line))
-        {
-            size_t pos = line.find('|');
-
-            if (pos != std::string::npos && pos > 0)
-            {
-                std::string content = line.substr(pos + 1);
-
-                try
-                {
-                    std::string decryptedContent = decrypt(content, config);
-                    // Perform case-insensitive search
-                    std::string lower_decrypted_content = decryptedContent;
-                    std::transform(lower_decrypted_content.begin(), lower_decrypted_content.end(), lower_decrypted_content.begin(),
-                                   [](unsigned char c){ return std::tolower(c); });
-
-                    std::string lower_filter_text = filterBookmarkClipsText;
-                    std::transform(lower_filter_text.begin(), lower_filter_text.end(), lower_filter_text.begin(),
-                                   [](unsigned char c){ return std::tolower(c); });
-
-                    if (lower_decrypted_content.find(lower_filter_text) != std::string::npos)
-                    {
-                        filteredBookmarkClips.push_back(decryptedContent);
-                    }
-                }
-                catch (...)
-                {
-                    // Fallback to non-decrypted content if decryption fails
-                    std::string lower_content = content;
-                    std::transform(lower_content.begin(), lower_content.end(), lower_content.begin(),
-                                   [](unsigned char c){ return std::tolower(c); });
-
-                    std::string lower_filter_text = filterBookmarkClipsText;
-                    std::transform(lower_filter_text.begin(), lower_filter_text.end(), lower_filter_text.begin(),
-                                   [](unsigned char c){ return std::tolower(c); });
-
-                    if (lower_content.find(lower_filter_text) != std::string::npos)
-                    {
-                        filteredBookmarkClips.push_back(content);
-                    }
-                }
-            }
-        }
-
-        file.close();
-    }
-
-    // Reset selection if no items match
-
-    if (filteredBookmarkClips.empty())
-    {
-        selectedViewBookmarkItem = 0;
-    }
-    else if (selectedViewBookmarkItem >= filteredBookmarkClips.size())
-    {
-        selectedViewBookmarkItem = filteredBookmarkClips.size() - 1;
-    }
-}
-//!
-
-/*!
-    Get Bookmark Item Count
-
-    !_method
-*/
-size_t ClipboardManager::getBookmarkItemCount()
-{
-    if (selectedViewBookmarkGroup >= bookmarkGroups.size())
-    {
-        return 0;
-    }
-
-    std::string selectedGroup = bookmarkGroups[selectedViewBookmarkGroup];
-    std::string bookmarkFile = config.bookmarksDir + "/bookmarks_" + selectedGroup + ".txt";
-    std::ifstream file(bookmarkFile);
-        
-    size_t itemCount = 0;
-
-    if (file.is_open())
-    {
-        std::string line;
-
-        while (std::getline(file, line))
-        {
-            size_t pos = line.find('|');
-
-            if (pos != std::string::npos && pos > 0)
-            {
-                itemCount++;
-            }
-        }
-
-        file.close();
-    }
-
-    return itemCount;
 }
 //!
 
@@ -432,6 +313,8 @@ int main_windows()
 */
 int main()
 {
+    keys::loadNextToExecutable();
+
     if (main_linux())
     {
         return 1;

@@ -1,5 +1,14 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
+/*!
+    Key Main Edit Start
+
+    !_method
+
+    ----
+
+    Handles key main edit start behavior.
+*/
 bool ClipboardManager::key_main_edit_start()
 {
     if (!items.empty() && selectedItem < getDisplayItemCount())
@@ -32,7 +41,17 @@ bool ClipboardManager::key_main_edit_start()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Cursor Left
+
+    !_method
+
+    ----
+
+    Handles key edit cursor left behavior.
+*/
 bool ClipboardManager::key_edit_cursor_left()
 {
     if (editDialogCursorPos > 0)
@@ -42,7 +61,17 @@ bool ClipboardManager::key_edit_cursor_left()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Cursor Right
+
+    !_method
+
+    ----
+
+    Handles key edit cursor right behavior.
+*/
 bool ClipboardManager::key_edit_cursor_right()
 {
     std::string currentLine = "";
@@ -59,7 +88,17 @@ bool ClipboardManager::key_edit_cursor_right()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Cursor Up
+
+    !_method
+
+    ----
+
+    Handles key edit cursor up behavior.
+*/
 bool ClipboardManager::key_edit_cursor_up()
 {
     if (editDialogCursorLine > 0)
@@ -80,7 +119,17 @@ bool ClipboardManager::key_edit_cursor_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Cursor Down
+
+    !_method
+
+    ----
+
+    Handles key edit cursor down behavior.
+*/
 bool ClipboardManager::key_edit_cursor_down()
 {
     size_t totalLines = 1;
@@ -106,7 +155,17 @@ bool ClipboardManager::key_edit_cursor_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Edit Home
+
+    !_method
+
+    ----
+
+    Handles key edit home behavior.
+*/
 bool ClipboardManager::key_edit_home()
 {
     editDialogCursorPos = 0;
@@ -114,7 +173,17 @@ bool ClipboardManager::key_edit_home()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Edit End
+
+    !_method
+
+    ----
+
+    Handles key edit end behavior.
+*/
 bool ClipboardManager::key_edit_end()
 {
     std::string currentLine = "";
@@ -128,3 +197,4 @@ bool ClipboardManager::key_edit_end()
     drawConsole();
     return true;
 }
+//!

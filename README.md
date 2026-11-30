@@ -80,15 +80,22 @@ mmry_cpp
 ```
 
 ### Hotkeys
+Defaults shown below; all bindings are configurable in `config/keys.conf`.
+
 - `Ctrl+Alt+C` - Show/hide clipboard window
 - `?` - Show help dialog
-- `Shift+M` - Bookmark management
+- `m` - Bookmark dialogs (`a` adds a child group, `l`/`h` enter/leave groups)
+- `` ` `` - View bookmarks (`l`/`h` enter/leave groups)
 - `/` - Filter clipboard items
 - `Escape` - Hide window
 - `Shift+Q` - Quit application
 
 ### Configuration
-Configuration files are stored in 'data' inside the MMRY directory.
+Configuration files are stored in `data` beside the executable.
+
+Key bindings and help topics come from `config/keys.conf`. The build scripts copy it to `build/bin/data/keys.conf` and `build-windows/data/keys.conf`. At runtime MMRY loads `<executable directory>/data/keys.conf`, with `data/keys.conf` and `config/keys.conf` as development fallbacks. If no file is found, defaults are written to `<executable directory>/data/keys.conf`.
+
+The file has three sections: `[settings]` for help filter prefixes, `[keys]` for action-to-key bindings, and `[help]` for help sections/topics. Multiple bindings for one action are comma separated.
 
 ## Testing
 

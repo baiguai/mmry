@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-#include "ui.h"
+#include "../ui/ui.h"
 
 class ConfigManager;
 

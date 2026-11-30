@@ -25,7 +25,7 @@
 // For now - search for: !@!
 // to get all the places keys are hard coded
 static const std::vector<std::string> booleanKeys = {"verbose", "debugging", "encrypted", "autostart"};
-static const std::vector<std::string> numberKeys  = {"max_clips", "window_x", "window_y"};
+static const std::vector<std::string> numberKeys  = {"max_clips", "window_x", "window_y", "window_width", "window_height"};
 static const std::vector<std::string> stringKeys = {"encryption_key", "theme"};
 
 unsigned long ConfigManager::hexToRgb(const std::string& hex)
@@ -53,6 +53,15 @@ unsigned long ConfigManager::hexToRgb(const std::string& hex)
     }
 }
 
+/*!
+    Load Theme
+
+    !_method
+
+    ----
+
+    Handles load theme behavior.
+*/
 void ConfigManager::loadTheme()
 {
 #ifdef _WIN32
@@ -156,7 +165,17 @@ void ConfigManager::loadTheme()
     }
     file.close();
 }
+//!
 
+/*!
+    Create Default Theme File
+
+    !_method
+
+    ----
+
+    Handles create default theme file behavior.
+*/
 void ConfigManager::createDefaultThemeFile()
 {
     std::string themesDir { configDir + "/themes" };
@@ -189,14 +208,34 @@ void ConfigManager::createDefaultThemeFile()
         std::cout << "Created default theme file: " << themeFile << "\n";
     }
 }
+//!
 
+/*!
+    Switch Theme
+
+    !_method
+
+    ----
+
+    Handles switch theme behavior.
+*/
 void ConfigManager::switchTheme(const std::string& themeName)
 {
     theme = themeName;
     loadTheme();
     std::cout << "Switched to theme: " << themeName << "\n";
 }
+//!
 
+/*!
+    Discover Themes
+
+    !_method
+
+    ----
+
+    Handles discover themes behavior.
+*/
 std::vector<std::string> ConfigManager::discoverThemes()
 {
     std::vector<std::string> result;
@@ -231,7 +270,17 @@ std::vector<std::string> ConfigManager::discoverThemes()
     
     return result;
 }
+//!
 
+/*!
+    Discover Configs
+
+    !_method
+
+    ----
+
+    Handles discover configs behavior.
+*/
 std::vector<std::string> ConfigManager::discoverConfigs()
 {
     std::vector<std::string> result;
@@ -262,7 +311,17 @@ std::vector<std::string> ConfigManager::discoverConfigs()
     
     return result;
 }
+//!
 
+/*!
+    Setup Config Dir
+
+    !_method
+
+    ----
+
+    Handles setup config dir behavior.
+*/
 void ConfigManager::setupConfigDir()
 {
     std::string exePath;
@@ -372,7 +431,17 @@ void ConfigManager::setupConfigDir()
     
     ensureRequiredFiles();
 }
+//!
 
+/*!
+    Ensure Required Files
+
+    !_method
+
+    ----
+
+    Handles ensure required files behavior.
+*/
 void ConfigManager::ensureRequiredFiles()
 {
     std::string configFile { configDir + "/config.json" };
@@ -419,9 +488,19 @@ void ConfigManager::ensureRequiredFiles()
         }
     }
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Load Config
+
+    !_method
+
+    ----
+
+    Handles load config behavior.
+*/
 void ConfigManager::loadConfig()
 {
 #ifdef _WIN32
@@ -475,6 +554,40 @@ void ConfigManager::loadConfig()
                     windowY = std::stoi(value);
                 }
             }
+            else if (line.find("\"window_width\"") != std::string::npos)
+            {
+                size_t colon { line.find(':') };
+                if (colon != std::string::npos)
+                {
+                    std::string value { line.substr(colon + 1) };
+                    value.erase(0, value.find_first_not_of(" \t"));
+                    value.erase(value.find_last_not_of(" \t,\"") + 1);
+                    try
+                    {
+                        windowWidth = std::stoi(value);
+                    }
+                    catch (...)
+                    {
+                    }
+                }
+            }
+            else if (line.find("\"window_height\"") != std::string::npos)
+            {
+                size_t colon { line.find(':') };
+                if (colon != std::string::npos)
+                {
+                    std::string value { line.substr(colon + 1) };
+                    value.erase(0, value.find_first_not_of(" \t"));
+                    value.erase(value.find_last_not_of(" \t,\"") + 1);
+                    try
+                    {
+                        windowHeight = std::stoi(value);
+                    }
+                    catch (...)
+                    {
+                    }
+                }
+            }
             else if (line.find("\"encrypted\"") != std::string::npos)
             {
                 encrypted = line.find("true") != std::string::npos;
@@ -513,9 +626,19 @@ void ConfigManager::loadConfig()
         createDefaultConfig();
     }
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Save Config
+
+    !_method
+
+    ----
+
+    Handles save config behavior.
+*/
 void ConfigManager::saveConfig()
 {
     if (maxClips > 1000)
@@ -547,6 +670,8 @@ void ConfigManager::saveConfig()
     configValues["theme"] = theme;
     configValues["window_x"] = std::to_string(windowX);
     configValues["window_y"] = std::to_string(windowY);
+    configValues["window_width"] = std::to_string(windowWidth);
+    configValues["window_height"] = std::to_string(windowHeight);
     
     std::cout << "DEBUG: About to write max_clips = " << configValues["max_clips"] << "\n";
     
@@ -582,9 +707,19 @@ void ConfigManager::saveConfig()
     
     std::cout << "DEBUG: Save completed, wrote " << writeCount << " entries\n";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Create Default Config
+
+    !_method
+
+    ----
+
+    Handles create default config behavior.
+*/
 void ConfigManager::createDefaultConfig()
 {
     std::string configFile { configDir + "/config.json" };
@@ -598,15 +733,27 @@ void ConfigManager::createDefaultConfig()
     outFile << "    \"autostart\": false,\n";
     outFile << "    \"theme\": \"console\",\n";
     outFile << "    \"window_x\": 100,\n";
-    outFile << "    \"window_y\": 100\n";
+    outFile << "    \"window_y\": 100,\n";
+    outFile << "    \"window_width\": 800,\n";
+    outFile << "    \"window_height\": 600\n";
     outFile << "}\n";
     outFile.close();
     
     std::cout << "Created default config at: " << configFile << "\n";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Get Config Value
+
+    !_method
+
+    ----
+
+    Handles get config value behavior.
+*/
 std::string ConfigManager::getConfigValue(const std::string& configKey)
 {
     if (configKey == "verbose") return verboseMode ? "true" : "false";
@@ -618,9 +765,21 @@ std::string ConfigManager::getConfigValue(const std::string& configKey)
     if (configKey == "theme") return theme;
     if (configKey == "window_x") return std::to_string(windowX);
     if (configKey == "window_y") return std::to_string(windowY);
+    if (configKey == "window_width") return std::to_string(windowWidth);
+    if (configKey == "window_height") return std::to_string(windowHeight);
     return "";
 }
+//!
 
+/*!
+    Get Config Type
+
+    !_method
+
+    ----
+
+    Handles get config type behavior.
+*/
 std::string ConfigManager::getConfigType(const std::string& configKey)
 {
     if (std::find(booleanKeys.begin(), booleanKeys.end(), configKey) != booleanKeys.end())
@@ -632,9 +791,19 @@ std::string ConfigManager::getConfigType(const std::string& configKey)
 
     return "unknown";
 }
+//!
 
 // !@!
 // When new configuration items are created, they'll need to be added to this method
+/*!
+    Update Config Value
+
+    !_method
+
+    ----
+
+    Handles update config value behavior.
+*/
 bool ConfigManager::updateConfigValue(const std::string& configKey, const std::string& newValue)
 {
     try
@@ -649,6 +818,20 @@ bool ConfigManager::updateConfigValue(const std::string& configKey, const std::s
         if (configKey == "window_y")
         {
             windowY = std::stoi(newValue);
+            return true;
+        }
+        if (configKey == "window_width")
+        {
+            int value { std::stoi(newValue) };
+            if (value <= 0) return false;
+            windowWidth = value;
+            return true;
+        }
+        if (configKey == "window_height")
+        {
+            int value { std::stoi(newValue) };
+            if (value <= 0) return false;
+            windowHeight = value;
             return true;
         }
         
@@ -702,3 +885,4 @@ bool ConfigManager::updateConfigValue(const std::string& configKey, const std::s
         return false;
     }
 }
+//!

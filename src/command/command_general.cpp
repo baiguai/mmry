@@ -1,5 +1,14 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
+/*!
+    Key Command Execute
+
+    !_method
+
+    ----
+
+    Handles key command execute behavior.
+*/
 bool ClipboardManager::key_command_execute()
 {
     if (!commandText.empty())
@@ -11,7 +20,17 @@ bool ClipboardManager::key_command_execute()
     drawConsole();
     return true;
 }
+//!
 
+/*!
+    Key Command Down
+
+    !_method
+
+    ----
+
+    Handles key command down behavior.
+*/
 bool ClipboardManager::key_command_down()
 {
     size_t displayCount = getDisplayItemCount();
@@ -23,7 +42,17 @@ bool ClipboardManager::key_command_down()
     }
     return true;
 }
+//!
 
+/*!
+    Key Command Up
+
+    !_method
+
+    ----
+
+    Handles key command up behavior.
+*/
 bool ClipboardManager::key_command_up()
 {
     if (selectedItem > 0)
@@ -34,7 +63,17 @@ bool ClipboardManager::key_command_up()
     }
     return true;
 }
+//!
 
+/*!
+    Key Command Detect
+
+    !_method
+
+    ----
+
+    Handles key command detect behavior.
+*/
 bool ClipboardManager::key_command_detect()
 {
     if (commandText == "theme")
@@ -69,3 +108,4 @@ bool ClipboardManager::key_command_detect()
 
     return true;
 }
+//!

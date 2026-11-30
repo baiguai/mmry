@@ -1,58 +1,15 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
+#include "../ui/ui_framework.h"
 
-void ClipboardManager::updateScrollOffset()
-{
-    DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 500);
-    const int ITEM_LINE_HEIGHT = 25; // Now uses LINE_HEIGHT
-    
-    // This 'y' is the starting point of the list within the dialog
-    // This needs to match the y = dims.y + 60 in drawViewBookmarksDialog
-    const int LIST_START_OFFSET_Y = 60; 
+/*!
+    Update Edit Dialog Scroll Offset
 
-    // Calculate how many items can actually fit in the scrollable area
-    // dims.contentHeight is the total content area. Subtract the space taken by the header.
-    int availableHeightForScrollableItems = dims.contentHeight - LIST_START_OFFSET_Y;
-    
-    int dynamicVisibleItems = std::max(1, availableHeightForScrollableItems / ITEM_LINE_HEIGHT);
+    !_method
 
-    if (viewBookmarksShowingGroups)
-    {
-        // Scrolling for groups
-        if (selectedViewBookmarkGroup < viewBookmarksScrollOffset)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkGroup;
-        }
-        else if (selectedViewBookmarkGroup >= viewBookmarksScrollOffset + dynamicVisibleItems)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkGroup - dynamicVisibleItems + 1;
-        }
-    }
-    else
-    {
-        // Scrolling for clips
-        size_t currentItemCount = filterBookmarkClipsMode ? filteredBookmarkClips.size() : getBookmarkItemCount();
-        
-        if (selectedViewBookmarkItem < viewBookmarksScrollOffset)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkItem;
-        }
-        else if (selectedViewBookmarkItem >= viewBookmarksScrollOffset + dynamicVisibleItems)
-        {
-            viewBookmarksScrollOffset = selectedViewBookmarkItem - dynamicVisibleItems + 1;
-        }
+    ----
 
-        // Ensure scroll offset does not exceed available items
-        if (currentItemCount == 0)
-        {
-            viewBookmarksScrollOffset = 0;
-        }
-        else if (viewBookmarksScrollOffset + dynamicVisibleItems > currentItemCount)
-        {
-            viewBookmarksScrollOffset = std::max(0, (int)currentItemCount - dynamicVisibleItems);
-        }
-    }
-}
-
+    Handles update edit dialog scroll offset behavior.
+*/
 void ClipboardManager::updateEditDialogScrollOffset()
 {
     DialogDimensions dims = calculateDialogDimensions(windowWidth, windowHeight, 600, 400);
@@ -100,74 +57,47 @@ void ClipboardManager::updateEditDialogScrollOffset()
         editDialogScrollOffset = 0;
     }
 }
+//!
 
+/*!
+    Update Console Scroll Offset
+
+    !_method
+
+    ----
+
+    Keeps the selected clipboard item visible using shared scroll helpers.
+*/
 void ClipboardManager::updateConsoleScrollOffset()
 {
-    const int SCROLL_INDICATOR_HEIGHT = 15; // Height reserved for scroll indicator
-    
-    // Calculate starting Y position (accounting for filter, command, or theme selection mode)
-    int startY = (filterMode || commandMode || cmd_themeSelectMode || cmd_configSelectMode) ? 45 : 20;
-    
-    // Calculate available height for items
-    int availableHeight = windowHeight - startY - 10; // 10px bottom margin
-    
-    size_t displayCount = getDisplayItemCount();
-    
-    // Calculate how many items can fit
-    int maxVisibleItems = availableHeight / LINE_HEIGHT;
-    // logfile << "updateConsoleScrollOffset: windowHeight=" << windowHeight << ", availableHeight=" << availableHeight << ", LINE_HEIGHT=" << LINE_HEIGHT << ", maxVisibleItems (initial)=" << maxVisibleItems << std::endl;
-    
-    // If we have more items than fit, reserve space for scroll indicator
-    if (static_cast<int>(displayCount) > maxVisibleItems)
+    const int SCROLL_INDICATOR_HEIGHT { 15 };
+    int startY { (filterMode || commandMode || cmd_themeSelectMode || cmd_configSelectMode) ? 45 : 20 };
+    int availableHeight { windowHeight - startY - 10 };
+    size_t displayCount { getDisplayItemCount() };
+
+    size_t visibleItems { uiVisibleItems(availableHeight, LINE_HEIGHT) };
+    if (displayCount > visibleItems)
     {
-        availableHeight -= SCROLL_INDICATOR_HEIGHT;
-        maxVisibleItems = availableHeight / LINE_HEIGHT;
+        visibleItems = uiVisibleItems(availableHeight - SCROLL_INDICATOR_HEIGHT, LINE_HEIGHT);
+    }
+    if (visibleItems > 1)
+    {
+        visibleItems++;
     }
 
-    if (maxVisibleItems > 0) maxVisibleItems += 1;
-    
-    // Ensure we show at least 1 item
-    if (maxVisibleItems < 1)
-    {
-        maxVisibleItems = 1;
-    }
-    // logfile << "updateConsoleScrollOffset: displayCount=" << displayCount << ", maxVisibleItems (final)=" << maxVisibleItems << ", selectedItem=" << selectedItem << ", consoleScrollOffset=" << consoleScrollOffset << std::endl;
-    
-    // Update scroll offset to keep selected item visible
-    if (selectedItem < consoleScrollOffset)
-    {
-        consoleScrollOffset = selectedItem;
-    }
-    else if (selectedItem >= consoleScrollOffset + maxVisibleItems)
-    {
-        consoleScrollOffset = selectedItem - maxVisibleItems + 1;
-    }
+    uiEnsureVisible(selectedItem, consoleScrollOffset, displayCount, visibleItems);
 }
+//!
 
-void ClipboardManager::updateBookmarkMgmtScrollOffset()
-{
-    const int VISIBLE_ITEMS = 10; // Number of groups visible in bookmark management dialog
-    
-    // Filter groups for scroll calculation
-    std::vector<std::string> filteredGroups;
-    for (const auto& group : bookmarkGroups)
-    {
-        if (bookmarkDialogInput.empty() || group.find(bookmarkDialogInput) != std::string::npos)
-        {
-            filteredGroups.push_back(group);
-        }
-    }
-    
-    if (selectedBookmarkGroup < bookmarkMgmtScrollOffset)
-    {
-        bookmarkMgmtScrollOffset = selectedBookmarkGroup;
-    }
-    else if (selectedBookmarkGroup >= bookmarkMgmtScrollOffset + VISIBLE_ITEMS)
-    {
-        bookmarkMgmtScrollOffset = selectedBookmarkGroup - VISIBLE_ITEMS + 1;
-    }
-}
+/*!
+    Update Pinned Scroll Offset
 
+    !_method
+
+    ----
+
+    Handles update pinned scroll offset behavior.
+*/
 void ClipboardManager::updatePinnedScrollOffset()
 {
     if (selectedViewPinnedItem < viewPinnedScrollOffset)
@@ -179,49 +109,47 @@ void ClipboardManager::updatePinnedScrollOffset()
         viewPinnedScrollOffset = selectedViewPinnedItem - m_maxVisiblePinnedItems + 1;
     }
 }
+//!
 
-void ClipboardManager::updateAddBookmarkScrollOffset()
-{
-    const int VISIBLE_ITEMS = 10; // Number of groups visible in add bookmark dialog
-    
-    if (selectedAddBookmarkGroup < addBookmarkScrollOffset)
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup;
-    }
-    else if (selectedAddBookmarkGroup >= addBookmarkScrollOffset + VISIBLE_ITEMS)
-    {
-        addBookmarkScrollOffset = selectedAddBookmarkGroup - VISIBLE_ITEMS + 1;
-    }
-}
+/*!
+    Update Theme Select Scroll Offset
 
+    !_method
+
+    ----
+
+    Keeps the selected theme visible using shared scroll helpers.
+*/
 void ClipboardManager::updateThemeSelectScrollOffset()
 {
-    const int VISIBLE_ITEMS = 10; // Number of themes visible in theme selection
-    
-    if (selectedTheme < themeSelectScrollOffset)
-    {
-        themeSelectScrollOffset = selectedTheme;
-    }
-    else if (selectedTheme >= themeSelectScrollOffset + VISIBLE_ITEMS)
-    {
-        themeSelectScrollOffset = selectedTheme - VISIBLE_ITEMS + 1;
-    }
+    uiEnsureVisible(selectedTheme, themeSelectScrollOffset, availableThemes.size(), 10);
 }
+//!
 
+/*!
+    Update Config Select Scroll Offset
+
+    !_method
+
+    ----
+
+    Keeps the selected config option visible using shared scroll helpers.
+*/
 void ClipboardManager::updateConfigSelectScrollOffset()
 {
-    const int VISIBLE_ITEMS = 10; // Number of configs visible in config selection
-    
-    if (selectedConfig < configSelectScrollOffset)
-    {
-        configSelectScrollOffset = selectedConfig;
-    }
-    else if (selectedConfig >= configSelectScrollOffset + VISIBLE_ITEMS)
-    {
-        configSelectScrollOffset = selectedConfig - VISIBLE_ITEMS + 1;
-    }
+    uiEnsureVisible(selectedConfig, configSelectScrollOffset, availableConfigs.size(), 10);
 }
+//!
 
+/*!
+    Update Help Dialog Scroll Offset
+
+    !_method
+
+    ----
+
+    Handles update help dialog scroll offset behavior.
+*/
 void ClipboardManager::updateHelpDialogScrollOffset(int direction)
 {
     const int STEP = 15;
@@ -243,3 +171,4 @@ void ClipboardManager::updateHelpDialogScrollOffset(int direction)
         helpDialogScrollOffset = maxScroll;
     }
 }
+//!

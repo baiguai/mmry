@@ -1,5 +1,14 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
+/*!
+    Update Window Dimensions
+
+    !_method
+
+    ----
+
+    Handles update window dimensions behavior.
+*/
 void ClipboardManager::updateWindowDimensions(int newWidth, int newHeight)
 {
 
@@ -19,10 +28,22 @@ void ClipboardManager::updateWindowDimensions(int newWidth, int newHeight)
     // if (debugging) logfile << "updateWindowDimensions (internal): newWidth=" << newWidth << ", newHeight=" << newHeight << " -> windowWidth=" << windowWidth << ", windowHeight=" << windowHeight << std::endl;
     windowWidth = newWidth;
     windowHeight = newHeight;
+    config.windowWidth = windowWidth;
+    config.windowHeight = windowHeight;
     updateClipListWidth();
     updateConsoleScrollOffset();
 }
+//!
 
+/*!
+    Update Clip List Width
+
+    !_method
+
+    ----
+
+    Handles update clip list width behavior.
+*/
 void ClipboardManager::updateClipListWidth()
 {
     // Calculate clip list width with margins (10px on each side)
@@ -34,3 +55,4 @@ void ClipboardManager::updateClipListWidth()
         clipListWidth = 200;
     }
 }
+//!
