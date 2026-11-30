@@ -1447,14 +1447,14 @@
               {
                 "id": "dd871ae6",
                 "title": "Hide Window",
-                "content": "Hide Window\n\nSignature: void hideWindow()\nMethod: hideWindow\nReturns: void\nCalls:\n    [updateWindowPosition]_Update Window Position_\nCalled By:\n    [key_global_escape]_Global Escape_\n    [key_filter_copy]_Key Filter Copy_\n    [key_main_copy]_Key Main Copy_\n    [key_marks_copy]_Key Marks Copy_\n    [key_pin_copy]_Key Pin Copy_\n\n--------------------------------------------------------------------------------\n\nHandles hide window behavior.",
+                "content": "Hide Window\n\nSignature: void hideWindow()\nMethod: hideWindow\nReturns: void\nCalls:\n    [saveConfig]_Save Config_\n    [updateWindowPosition]_Update Window Position_\nCalled By:\n    [key_global_escape]_Global Escape_\n    [key_filter_copy]_Key Filter Copy_\n    [key_main_copy]_Key Main Copy_\n    [key_marks_copy]_Key Marks Copy_\n    [key_pin_copy]_Key Pin Copy_\n\n--------------------------------------------------------------------------------\n\nHandles hide window behavior.",
                 "children": [],
                 "expanded": false
               },
               {
                 "id": "5552c36e",
-                "title": "Restore Window Position",
-                "content": "Restore Window Position\n\nSignature: void restoreWindowPosition()\nMethod: restoreWindowPosition\nReturns: void\nCalls: (none found)\nCalled By:\n    [run]_Run_\n\n--------------------------------------------------------------------------------\n\nHandles restore window position behavior.",
+                "title": "Restore Window Geometry",
+                "content": "Restore Window Geometry\n\nSignature: void restoreWindowGeometry()\nMethod: restoreWindowGeometry\nReturns: void\nCalls:\n    [updateWindowDimensions]_Update Window Dimensions_\nCalled By:\n    [run]_Run_\n\n--------------------------------------------------------------------------------\n\nHandles restore window geometry behavior.",
                 "children": [],
                 "expanded": false
               },
@@ -1953,7 +1953,7 @@
               {
                 "id": "a98c5e0f",
                 "title": "Run",
-                "content": "Run\n\nSignature: void ClipboardManager::run()\nMethod: run\nReturns: void ClipboardManager\nCalls:\n    [createWindow]_Create Window_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [globalHotkey]_Global Hotkey_\n    [globalHotkeyKeySym]_Global Hotkey Key Sym_\n    [globalHotkeyVirtualKey]_Global Hotkey Virtual Key_\n    [handleKeyPress]_Handle Key Press_\n    [handleSelectionNotify]_Handle Selection Notify_\n    [loadBookmarkGroups]_Load Bookmark Groups_\n    [loadConfig]_Load Config_\n    [loadFromFile]_Load From File_\n    [loadTheme]_Load Theme_\n    [requestClipboardContent]_Request Clipboard Content_\n    [restoreWindowPosition]_Restore Window Position_\n    [saveConfig]_Save Config_\n    [setupConfigDir]_Setup Config Dir_\n    [setupHotkeys]_Setup Hotkeys_\n    [showWindow]_Show Window_\n    [updateWindowDimensions]_Update Window Dimensions_\n    [updateWindowPosition]_Update Window Position_\n    [writeLog]_Write Log_\nCalled By:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\n\n--------------------------------------------------------------------------------\n\nHandles run behavior.",
+                "content": "Run\n\nSignature: void ClipboardManager::run()\nMethod: run\nReturns: void ClipboardManager\nCalls:\n    [createWindow]_Create Window_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [drawConsole]_Draw Console_\n    [globalHotkey]_Global Hotkey_\n    [globalHotkeyKeySym]_Global Hotkey Key Sym_\n    [globalHotkeyVirtualKey]_Global Hotkey Virtual Key_\n    [handleKeyPress]_Handle Key Press_\n    [handleSelectionNotify]_Handle Selection Notify_\n    [loadBookmarkGroups]_Load Bookmark Groups_\n    [loadConfig]_Load Config_\n    [loadFromFile]_Load From File_\n    [loadTheme]_Load Theme_\n    [requestClipboardContent]_Request Clipboard Content_\n    [restoreWindowGeometry]_Restore Window Geometry_\n    [saveConfig]_Save Config_\n    [setupConfigDir]_Setup Config Dir_\n    [setupHotkeys]_Setup Hotkeys_\n    [showWindow]_Show Window_\n    [updateWindowDimensions]_Update Window Dimensions_\n    [updateWindowPosition]_Update Window Position_\n    [writeLog]_Write Log_\nCalled By:\n    [main_linux]_Linux Main_\n    [main_windows]_Windows Main_\n\n--------------------------------------------------------------------------------\n\nHandles run behavior.",
                 "children": [],
                 "expanded": false
               },

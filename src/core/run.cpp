@@ -118,8 +118,8 @@ void ClipboardManager::run()
     config.loadConfig();
     config.loadTheme();
 #ifdef __linux__
-    // Window was created before config was loaded, so apply the saved position now
-    restoreWindowPosition();
+    // Window was created before config was loaded, so apply the saved geometry now
+    restoreWindowGeometry();
 #endif
 #ifdef __linux__
     if (gc)
@@ -335,7 +335,7 @@ Comment=Autostart for )" << appLabel << R"(
         }
     }
 
-    // Save window position on exit
+    // Save window geometry on exit
     updateWindowPosition();
     config.saveConfig();
 
@@ -406,8 +406,8 @@ Comment=Autostart for )" << appLabel << R"(
                 {
                     AddClipboardFormatListener(hwnd);
 
-                    // Apply saved window position
-                    restoreWindowPosition();
+                    // Apply saved window geometry
+                    restoreWindowGeometry();
 
                     // Create and select a font
                     font = CreateFontA(16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, 
@@ -434,7 +434,7 @@ Comment=Autostart for )" << appLabel << R"(
         DispatchMessage(&msg);
     }
 
-    // Save window position on exit
+    // Save window geometry on exit
     updateWindowPosition();
     config.saveConfig();
 

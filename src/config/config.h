@@ -24,6 +24,8 @@ public:
 
     int windowX { 100 };
     int windowY { 100 };
+    int windowWidth { 800 };
+    int windowHeight { 600 };
 
     unsigned long backgroundColor { 0 };
     unsigned long textColor { 0 };
