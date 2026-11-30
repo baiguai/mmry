@@ -1,13 +1,13 @@
 #ifndef CLIPBOARD_MANAGER_H
 #define CLIPBOARD_MANAGER_H
 
-#include "main.h"
-#include "key_translation.h"
-#include "keys_config.h"
-#include "help.h"
-#include "ui.h"
-#include "config.h"
-#include "utils.h"
+#include "../main.h"
+#include "../key_translation/key_translation.h"
+#include "../config/keys_config.h"
+#include "../help/help.h"
+#include "../ui/ui.h"
+#include "../config/config.h"
+#include "../utils/utils.h"
 
 // Global X11 state shared by main.cpp and key_handling.cpp
 #ifdef __linux__
@@ -641,6 +641,7 @@ public:
         {
 #ifdef __linux__
             updateWindowPosition();
+            config.saveConfig();
             XUnmapWindow(display, window);
 #endif
 #ifdef _WIN32
@@ -648,6 +649,7 @@ public:
             {
                 std::cout << "Calling ShowWindow(SW_HIDE)\n";
                 updateWindowPosition();
+                config.saveConfig();
                 ShowWindow(hwnd, SW_HIDE);
             }
             else
@@ -701,30 +703,43 @@ public:
 //!
 
 /*!
-    Restore Window Position
+    Restore Window Geometry
 
     !_method
 
     ----
 
-    Handles restore window position behavior.
+    Handles restore window geometry behavior.
 */
-    void restoreWindowPosition()
+    void restoreWindowGeometry()
     {
+        if (config.windowWidth < MIN_WINDOW_WIDTH)
+        {
+            config.windowWidth = MIN_WINDOW_WIDTH;
+        }
+        if (config.windowHeight < MIN_WINDOW_HEIGHT)
+        {
+            config.windowHeight = MIN_WINDOW_HEIGHT;
+        }
 #ifdef __linux__
         if (!display)
         {
             return;
         }
+        XResizeWindow(display, window, config.windowWidth, config.windowHeight);
         XMoveWindow(display, window, config.windowX, config.windowY);
         XSync(display, False);
 #endif
 #ifdef _WIN32
         if (hwnd)
         {
-            SetWindowPos(hwnd, NULL, config.windowX, config.windowY, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+            RECT rect { 0, 0, config.windowWidth, config.windowHeight };
+            AdjustWindowRectEx(&rect, WS_OVERLAPPEDWINDOW, FALSE, WS_EX_CLIENTEDGE);
+            SetWindowPos(hwnd, NULL, config.windowX, config.windowY,
+                         rect.right - rect.left, rect.bottom - rect.top, SWP_NOZORDER);
         }
 #endif
+        updateWindowDimensions(config.windowWidth, config.windowHeight);
     }
 //!
 

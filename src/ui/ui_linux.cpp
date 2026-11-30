@@ -1,6 +1,6 @@
 #include "ui.h"
-#include "ui/ui_framework.h"
-#include "help.h"
+#include "ui_framework.h"
+#include "../help/help.h"
 #include <sstream>
 
 #ifdef __linux__

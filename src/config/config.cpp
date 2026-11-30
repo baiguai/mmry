@@ -25,7 +25,7 @@
 // For now - search for: !@!
 // to get all the places keys are hard coded
 static const std::vector<std::string> booleanKeys = {"verbose", "debugging", "encrypted", "autostart"};
-static const std::vector<std::string> numberKeys  = {"max_clips", "window_x", "window_y"};
+static const std::vector<std::string> numberKeys  = {"max_clips", "window_x", "window_y", "window_width", "window_height"};
 static const std::vector<std::string> stringKeys = {"encryption_key", "theme"};
 
 unsigned long ConfigManager::hexToRgb(const std::string& hex)
@@ -554,6 +554,40 @@ void ConfigManager::loadConfig()
                     windowY = std::stoi(value);
                 }
             }
+            else if (line.find("\"window_width\"") != std::string::npos)
+            {
+                size_t colon { line.find(':') };
+                if (colon != std::string::npos)
+                {
+                    std::string value { line.substr(colon + 1) };
+                    value.erase(0, value.find_first_not_of(" \t"));
+                    value.erase(value.find_last_not_of(" \t,\"") + 1);
+                    try
+                    {
+                        windowWidth = std::stoi(value);
+                    }
+                    catch (...)
+                    {
+                    }
+                }
+            }
+            else if (line.find("\"window_height\"") != std::string::npos)
+            {
+                size_t colon { line.find(':') };
+                if (colon != std::string::npos)
+                {
+                    std::string value { line.substr(colon + 1) };
+                    value.erase(0, value.find_first_not_of(" \t"));
+                    value.erase(value.find_last_not_of(" \t,\"") + 1);
+                    try
+                    {
+                        windowHeight = std::stoi(value);
+                    }
+                    catch (...)
+                    {
+                    }
+                }
+            }
             else if (line.find("\"encrypted\"") != std::string::npos)
             {
                 encrypted = line.find("true") != std::string::npos;
@@ -636,6 +670,8 @@ void ConfigManager::saveConfig()
     configValues["theme"] = theme;
     configValues["window_x"] = std::to_string(windowX);
     configValues["window_y"] = std::to_string(windowY);
+    configValues["window_width"] = std::to_string(windowWidth);
+    configValues["window_height"] = std::to_string(windowHeight);
     
     std::cout << "DEBUG: About to write max_clips = " << configValues["max_clips"] << "\n";
     
@@ -697,7 +733,9 @@ void ConfigManager::createDefaultConfig()
     outFile << "    \"autostart\": false,\n";
     outFile << "    \"theme\": \"console\",\n";
     outFile << "    \"window_x\": 100,\n";
-    outFile << "    \"window_y\": 100\n";
+    outFile << "    \"window_y\": 100,\n";
+    outFile << "    \"window_width\": 800,\n";
+    outFile << "    \"window_height\": 600\n";
     outFile << "}\n";
     outFile.close();
     
@@ -727,6 +765,8 @@ std::string ConfigManager::getConfigValue(const std::string& configKey)
     if (configKey == "theme") return theme;
     if (configKey == "window_x") return std::to_string(windowX);
     if (configKey == "window_y") return std::to_string(windowY);
+    if (configKey == "window_width") return std::to_string(windowWidth);
+    if (configKey == "window_height") return std::to_string(windowHeight);
     return "";
 }
 //!
@@ -778,6 +818,20 @@ bool ConfigManager::updateConfigValue(const std::string& configKey, const std::s
         if (configKey == "window_y")
         {
             windowY = std::stoi(newValue);
+            return true;
+        }
+        if (configKey == "window_width")
+        {
+            int value { std::stoi(newValue) };
+            if (value <= 0) return false;
+            windowWidth = value;
+            return true;
+        }
+        if (configKey == "window_height")
+        {
+            int value { std::stoi(newValue) };
+            if (value <= 0) return false;
+            windowHeight = value;
             return true;
         }
         

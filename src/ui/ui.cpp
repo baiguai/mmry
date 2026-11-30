@@ -1,4 +1,4 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 #include "ui_framework.h"
 
 namespace

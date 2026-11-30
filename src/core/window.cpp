@@ -1,4 +1,4 @@
-#include "../clipboard_manager.h"
+#include "../clipboard/clipboard_manager.h"
 
 /*!
     Update Window Dimensions
@@ -28,6 +28,8 @@ void ClipboardManager::updateWindowDimensions(int newWidth, int newHeight)
     // if (debugging) logfile << "updateWindowDimensions (internal): newWidth=" << newWidth << ", newHeight=" << newHeight << " -> windowWidth=" << windowWidth << ", windowHeight=" << windowHeight << std::endl;
     windowWidth = newWidth;
     windowHeight = newHeight;
+    config.windowWidth = windowWidth;
+    config.windowHeight = windowHeight;
     updateClipListWidth();
     updateConsoleScrollOffset();
 }

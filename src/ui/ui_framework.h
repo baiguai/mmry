@@ -1,7 +1,7 @@
 #ifndef UI_FRAMEWORK_H
 #define UI_FRAMEWORK_H
 
-#include "../ui.h"
+#include "ui.h"
 
 #include <cstddef>
 #include <string>
