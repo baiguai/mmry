@@ -934,7 +934,7 @@ std::vector<HelpTopic> keys::buildHelpTopics()
     std::vector<HelpTopic> topics;
     for (const HelpEntry& entry : entries)
     {
-        topics.push_back({entry.key, entry.description, entry.isHeader});
+        topics.push_back({entry.key, entry.description, entry.isHeader, entry.sectionId});
     }
     return topics;
 }
@@ -969,7 +969,7 @@ std::vector<HelpTopic> keys::buildRegexHelpTopics()
     std::vector<HelpTopic> topics;
     for (const HelpEntry& entry : entries)
     {
-        topics.push_back({entry.key, entry.description, entry.isHeader});
+        topics.push_back({entry.key, entry.description, entry.isHeader, entry.sectionId});
     }
     return topics;
 }
