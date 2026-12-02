@@ -7,7 +7,7 @@
 
     ----
 
-    Handles key help hide behavior.
+    Closes the help dialog and redraws the console.
 */
 bool ClipboardManager::key_help_hide()
 {
@@ -24,7 +24,8 @@ bool ClipboardManager::key_help_hide()
 
     ----
 
-    Handles key help scroll down behavior.
+    Scrolls help content downward by one step via
+    `updateHelpDialogScrollOffset(1)` and redraws.
 */
 bool ClipboardManager::key_help_scroll_down()
 {
@@ -41,7 +42,8 @@ bool ClipboardManager::key_help_scroll_down()
 
     ----
 
-    Handles key help scroll up behavior.
+    Scrolls help content upward by one step via
+    `updateHelpDialogScrollOffset(-1)` and redraws.
 */
 bool ClipboardManager::key_help_scroll_up()
 {
@@ -58,7 +60,7 @@ bool ClipboardManager::key_help_scroll_up()
 
     ----
 
-    Handles key help scroll top behavior.
+    Resets help dialog scroll offset to the top and redraws.
 */
 bool ClipboardManager::key_help_scroll_top()
 {

@@ -8,7 +8,11 @@
 
     ----
 
-    Handles update edit dialog scroll offset behavior.
+    Recomputes `editDialogScrollOffset` so the text cursor remains visible in
+    the edit dialog. It converts the logical cursor line/column into a visual
+    line index by accounting for word-wrap width, then scrolls up or down when
+    the cursor moves outside the visible window. The final offset is clamped to
+    zero.
 */
 void ClipboardManager::updateEditDialogScrollOffset()
 {
@@ -66,7 +70,10 @@ void ClipboardManager::updateEditDialogScrollOffset()
 
     ----
 
-    Keeps the selected clipboard item visible using shared scroll helpers.
+    Keeps the selected main-list item visible. It calculates available console
+    height based on whether filter/command/theme/config mode is active, derives
+    visible item count from line height, reserves space for a scroll indicator
+    when the list overflows, then delegates to `uiEnsureVisible`.
 */
 void ClipboardManager::updateConsoleScrollOffset()
 {
@@ -96,7 +103,9 @@ void ClipboardManager::updateConsoleScrollOffset()
 
     ----
 
-    Handles update pinned scroll offset behavior.
+    Adjusts the pinned-clips dialog scroll window so `selectedViewPinnedItem`
+    stays within `[viewPinnedScrollOffset, viewPinnedScrollOffset +
+    m_maxVisiblePinnedItems)`.
 */
 void ClipboardManager::updatePinnedScrollOffset()
 {
@@ -118,7 +127,8 @@ void ClipboardManager::updatePinnedScrollOffset()
 
     ----
 
-    Keeps the selected theme visible using shared scroll helpers.
+    Keeps the selected theme entry visible in the theme picker by delegating to
+    `uiEnsureVisible` with a fixed visible row budget of 10.
 */
 void ClipboardManager::updateThemeSelectScrollOffset()
 {
@@ -133,7 +143,8 @@ void ClipboardManager::updateThemeSelectScrollOffset()
 
     ----
 
-    Keeps the selected config option visible using shared scroll helpers.
+    Keeps the selected config key visible in the config picker by delegating to
+    `uiEnsureVisible` with a fixed visible row budget of 10.
 */
 void ClipboardManager::updateConfigSelectScrollOffset()
 {
@@ -148,7 +159,9 @@ void ClipboardManager::updateConfigSelectScrollOffset()
 
     ----
 
-    Handles update help dialog scroll offset behavior.
+    Scrolls the help dialog content by `direction * STEP` pixels. It recomputes
+    dialog/content dimensions, derives the maximum scroll from measured help
+    content height minus visible height, and clamps the offset to `[0, max]`.
 */
 void ClipboardManager::updateHelpDialogScrollOffset(int direction)
 {

@@ -1,6 +1,8 @@
 #include "help.h"
 #include "../config/keys_config.h"
 
+#include <set>
+
 #ifdef __linux__
 #include <X11/Xlib.h>
 extern Display* display;
@@ -21,7 +23,8 @@ std::string helpFilterText;
 
     ----
 
-    Handles draw help topic behavior.
+    Linux/X11 overload that draws a single help topic row if it falls within
+    the visible content bounds.
 */
 void drawHelpTopic(HDC /*hdc*/, int x, int y, int contentTop, int contentBottom, const std::string& topic)
 {
@@ -41,7 +44,8 @@ void drawHelpTopic(HDC /*hdc*/, int x, int y, int contentTop, int contentBottom,
 
     ----
 
-    Handles draw help topic behavior.
+    Win32 overload that draws a single help topic row within visible bounds
+    using GDI `DrawTextA`.
 */
 void drawHelpTopic(HDC hdc, int x, int y, int contentTop, int contentBottom, const std::string& topic)
 {
@@ -70,13 +74,14 @@ void drawHelpTopic(HDC hdc, int x, int y, int contentTop, int contentBottom, con
 #endif
 
 /*!
-    Build Help Draw Lines
+    Draw Help Topic
 
     !_method
 
     ----
 
-    Handles build help draw lines behavior.
+    Linux/X11 overload that draws a single help topic row or section header at
+    the given position, applying theme colors and font metrics.
 */
 std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
 {
@@ -115,6 +120,18 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
     }
     std::string lowerQuery = stringToLower(filterQuery);
 
+    std::set<std::string> matchedSections;
+    if (!keysOnly && !lowerQuery.empty())
+    {
+        for (const auto& topic : helpTopicsCache)
+        {
+            if (topic.isHeader && stringToLower(topic.key).find(lowerQuery) != std::string::npos)
+            {
+                matchedSections.insert(topic.sectionId);
+            }
+        }
+    }
+
     std::vector<HelpTopic> filtered;
     for (const auto& topic : helpTopicsCache)
     {
@@ -124,6 +141,12 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
         }
         else
         {
+            if (!keysOnly && matchedSections.count(topic.sectionId) > 0)
+            {
+                filtered.push_back(topic);
+                continue;
+            }
+
             std::string keyLower = stringToLower(topic.key);
             std::string descLower = stringToLower(topic.description);
             if (keysOnly)
@@ -163,7 +186,8 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
 
     ----
 
-    Handles draw all help topics behavior.
+    Draws all visible help lines for the current scroll offset and dialog size
+    on Win32, dispatching per-line rendering to the platform draw helper.
 */
 void drawAllHelpTopics(HDC hdc, int titleLeft, int topicLeft, int lineHeight, int gap, int y, int contentTop, int contentBottom)
 {
@@ -185,7 +209,8 @@ void drawAllHelpTopics(HDC hdc, int titleLeft, int topicLeft, int lineHeight, in
 
     ----
 
-    Handles measure help content height behavior.
+    Computes total pixel height of help content for current filter/topics,
+    including line heights and section gaps, used for scroll clamping.
 */
 int measureHelpContentHeight(int lineHeight, int gap)
 {
@@ -207,7 +232,8 @@ int measureHelpContentHeight(int lineHeight, int gap)
 
     ----
 
-    Handles build help topics cache behavior.
+    Builds or refreshes cached help topic lists from `keys::buildHelpTopics()`
+    and regex topics, avoiding repeated parsing during rendering/scrolling.
 */
 void buildHelpTopicsCache()
 {

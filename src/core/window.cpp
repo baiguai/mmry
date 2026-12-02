@@ -7,7 +7,9 @@
 
     ----
 
-    Handles update window dimensions behavior.
+    Applies a new window size, enforcing Linux minimums, updating cached width/
+    height in both runtime and config, then recalculating clip-list width and
+    console scroll position.
 */
 void ClipboardManager::updateWindowDimensions(int newWidth, int newHeight)
 {
@@ -42,7 +44,8 @@ void ClipboardManager::updateWindowDimensions(int newWidth, int newHeight)
 
     ----
 
-    Handles update clip list width behavior.
+    Computes the usable clip-list width from window width minus horizontal
+    margins, clamping to a 200px minimum for readability on small windows.
 */
 void ClipboardManager::updateClipListWidth()
 {

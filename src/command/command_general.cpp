@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key command execute behavior.
+    Executes the current command buffer when non-empty, exits command mode,
+    clears the command text, and redraws the console.
 */
 bool ClipboardManager::key_command_execute()
 {
@@ -29,7 +30,8 @@ bool ClipboardManager::key_command_execute()
 
     ----
 
-    Handles key command down behavior.
+    Moves selection down in the background clip list while command mode is
+    active, keeping scroll offset in sync and redrawing.
 */
 bool ClipboardManager::key_command_down()
 {
@@ -51,7 +53,8 @@ bool ClipboardManager::key_command_down()
 
     ----
 
-    Handles key command up behavior.
+    Moves selection up in the background clip list while command mode is active,
+    updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_command_up()
 {
@@ -72,7 +75,9 @@ bool ClipboardManager::key_command_up()
 
     ----
 
-    Handles key command detect behavior.
+    Handles Space in command mode as a command dispatcher shortcut. `theme`
+    enters theme picker with live preview, `config` enters config picker; other
+    commands get a trailing space appended for argument entry.
 */
 bool ClipboardManager::key_command_detect()
 {

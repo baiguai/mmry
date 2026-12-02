@@ -112,7 +112,8 @@ void uiDrawDialog(HDC hdc, const DialogLayout& layout, const DialogViewData& vie
 
     ----
 
-    Handles draw pinned dialog behavior.
+    Renders the pinned-clips dialog using Win32 GDI, including border, visible
+    rows, selection rectangle, and clipped text.
 */
 void drawPinnedDialog(
     HDC hdc,
@@ -187,7 +188,8 @@ void drawPinnedDialog(
 
     ----
 
-    Handles draw edit dialog behavior.
+    Renders the edit dialog with Win32 GDI, handling wrapped lines, scroll,
+    cursor rendering, and dialog styling.
 */
 void drawEditDialog(
     HDC hdc,
@@ -313,7 +315,8 @@ void drawEditDialog(
 
     ----
 
-    Handles draw help dialog behavior.
+    Renders the help dialog on Win32, drawing help topic lines in the dialog
+    viewport with current filter/scroll state.
 */
 void drawHelpDialog(
     HDC hdc,
@@ -402,7 +405,8 @@ void drawHelpDialog(
 
     ----
 
-    Handles draw console behavior.
+    Renders the main Win32 console view from `ConsoleDrawData`, including mode
+    prompt, items, selection rectangle, and scroll indicators.
 */
 void drawConsole(
     HDC hdc,

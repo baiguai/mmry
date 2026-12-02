@@ -23,7 +23,9 @@ namespace
 
     ----
 
-    Handles is file path behavior.
+    Heuristic file-path detector. Rejects empty/very long strings, trims input,
+    then checks absolute paths, separators, known extensions, and regex path
+    patterns to decide if text looks like a filesystem path.
 */
         static bool isFilePath(const std::string& text)
         {
@@ -49,7 +51,8 @@ namespace
 
     ----
 
-    Handles trim behavior.
+    Trims leading/trailing whitespace for path-detection heuristics; returns
+    empty string when input is all whitespace.
 */
         static std::string trim(const std::string& str)
         {
@@ -67,7 +70,8 @@ namespace
 
     ----
 
-    Handles is absolute path behavior.
+    Detects Unix absolute paths (`/`), Windows drive paths (`C:\`/`C:/`), and
+    UNC paths (`\\server\...`).
 */
         static bool isAbsolutePath(const std::string& text)
         {
@@ -97,7 +101,8 @@ namespace
 
     ----
 
-    Handles has path separators behavior.
+    Identifies path-like separator usage, including backslashes, relative `./`
+    or `../` prefixes, and slash-separated tokens without spaces.
 */
         static bool hasPathSeparators(const std::string& text)
         {
@@ -123,7 +128,9 @@ namespace
 
     ----
 
-    Handles has valid file extension behavior.
+    Checks for a plausible filename extension after the last separator, validates
+    extension characters/length, and matches against a curated common-extension
+    allowlist to reduce false positives.
 */
         static bool hasValidFileExtension(const std::string& text)
         {
@@ -194,7 +201,8 @@ namespace
 
     ----
 
-    Handles matches path pattern behavior.
+    Applies regex patterns for common Unix/Windows/UNC/relative/home path forms
+    as a final path-detection heuristic.
 */
         static bool matchesPathPattern(const std::string& text)
         {
@@ -235,7 +243,9 @@ namespace
 
     ----
 
-    Handles trim middle behavior.
+    Smart middle-truncation entry point. Preserves short strings, applies tiny
+    max-length fallback, then dispatches to URL/path/balanced trimming to keep
+    the most informative prefix/suffix.
 */
         static std::string trimMiddle(const std::string& text, size_t maxLength)
         {
@@ -278,7 +288,9 @@ namespace
 
     ----
 
-    Handles trim url middle behavior.
+    URL-aware middle truncation that tries to preserve protocol+domain and a
+    meaningful tail segment/query/fragment, falling back to balanced trimming
+    when structure does not fit.
 */
         static std::string trimUrlMiddle(const std::string& url, size_t maxLength, size_t ellipsisLen)
         {
@@ -366,7 +378,9 @@ namespace
 
     ----
 
-    Handles trim path middle behavior.
+    Path-aware middle truncation that preserves a meaningful prefix (root/drive/
+    relative marker) and tail path components when possible, progressively
+    degrading to simpler suffix preservation or balanced trimming.
 */
         static std::string trimPathMiddle(const std::string& path, size_t maxLength, size_t ellipsisLen)
         {
@@ -511,7 +525,8 @@ namespace
 
     ----
 
-    Handles trim balanced behavior.
+    Generic middle truncation that keeps roughly equal prefix/suffix character
+    counts around `...` for non-path/non-URL strings.
 */
         static std::string trimBalanced(const std::string& text, size_t maxLength, size_t ellipsisLen)
         {
@@ -536,7 +551,8 @@ namespace
 
     ----
 
-    Handles is url behavior.
+    Checks for common URL prefixes (`http(s)://`, `ftp://`, `sftp://`, `www.`)
+    to enable URL-aware display trimming.
 */
 bool isUrl(const std::string& text)
 {
@@ -555,7 +571,8 @@ bool isUrl(const std::string& text)
 
     ----
 
-    Handles is file path behavior.
+    Public wrapper around `PathDetector::isFilePath` for path-aware display and
+    trimming decisions.
 */
 bool isFilePath(const std::string& text)
 {
@@ -570,7 +587,8 @@ bool isFilePath(const std::string& text)
 
     ----
 
-    Handles is path behavior.
+    Returns true when text is a URL or filesystem path, used to select smart
+    trimming behavior.
 */
 bool isPath(const std::string& text)
 {
@@ -585,7 +603,8 @@ bool isPath(const std::string& text)
 
     ----
 
-    Handles smart trim behavior.
+    Trims display text to `maxLength`; uses middle-trimming for paths/URLs to
+    preserve context, otherwise simple tail truncation with ellipsis.
 */
 std::string smartTrim(const std::string& text, size_t maxLength)
 {
@@ -604,7 +623,8 @@ std::string smartTrim(const std::string& text, size_t maxLength)
 
     ----
 
-    Handles trim middle behavior.
+    Public wrapper around `StringTrimmer::trimMiddle` for callers that need
+    middle truncation directly.
 */
 std::string trimMiddle(const std::string& text, size_t maxLength)
 {
@@ -619,7 +639,8 @@ std::string trimMiddle(const std::string& text, size_t maxLength)
 
     ----
 
-    Handles wildcard to regex behavior.
+    Converts simple wildcard patterns to regex by escaping regex metacharacters
+    and translating `*` to `.*`.
 */
 std::string wildcardToRegex(const std::string& pattern)
 {
@@ -652,7 +673,8 @@ std::string wildcardToRegex(const std::string& pattern)
 
     ----
 
-    Handles is regex pattern safe behavior.
+    Guards against libstdc++ std::regex crash-prone constructs by rejecting
+    most `(?...)` extensions, allowing only non-capturing groups `(?:...)`.
 */
 bool isRegexPatternSafe(const std::string& pattern)
 {
@@ -689,7 +711,9 @@ bool isRegexPatternSafe(const std::string& pattern)
 
     ----
 
-    Handles extract lookahead terms behavior.
+    Parses simple lookahead-style regex filters like `(?=.*foo)(?!.*bar)` into
+    required/forbidden plain terms for a safe fallback matching path when full
+    regex handling is restricted.
 */
 bool extractLookaheadTerms(const std::string& pattern,
                            std::vector<std::string>& required,
@@ -759,7 +783,8 @@ bool extractLookaheadTerms(const std::string& pattern,
 
     ----
 
-    Handles count lines behavior.
+    Counts lines in clipboard content by newline characters, returning 0 for
+    empty strings and 1+ for non-empty content.
 */
 int countLines(const std::string& content)
 {
@@ -780,7 +805,8 @@ int countLines(const std::string& content)
 
     ----
 
-    Handles calculate dialog content length behavior.
+    Computes max character count for dialog content based on dialog content
+    width and an 8px char estimate, clamped to a readable [20, 100] range.
 */
 int calculateDialogContentLength(const DialogDimensions& dims)
 {
@@ -799,7 +825,8 @@ int calculateDialogContentLength(const DialogDimensions& dims)
 
     ----
 
-    Handles calculate max content length behavior.
+    Computes max display chars for main clip rows from clip list width, with
+    extra padding in verbose mode and clamping to [20, 200].
 */
 int calculateMaxContentLength(int clipListWidth, bool verboseMode)
 {
@@ -825,7 +852,8 @@ int calculateMaxContentLength(int clipListWidth, bool verboseMode)
 
     ----
 
-    Handles calculate dialog dimensions behavior.
+    Calculates centered dialog width/height/content bounds from window size and
+    preferred dimensions, enforcing minimums and margins for safe layout.
 */
 DialogDimensions calculateDialogDimensions(int windowWidth, int windowHeight, int preferredWidth, int preferredHeight)
 {
@@ -859,7 +887,9 @@ DialogDimensions calculateDialogDimensions(int windowWidth, int windowHeight, in
 
     ----
 
-    Handles encrypt behavior.
+    Encrypts content when enabled using XOR with the configured key, then
+    base64-encodes the result for safe text storage. Returns input unchanged
+    when encryption is disabled or key is empty.
 */
 std::string encrypt(const std::string& data, const ConfigManager& config)
 {
@@ -912,7 +942,8 @@ std::string encrypt(const std::string& data, const ConfigManager& config)
 
     ----
 
-    Handles decrypt behavior.
+    Decodes base64 and XOR-decrypts stored content using the configured key.
+    Returns input unchanged when encryption is disabled or key is empty.
 */
 std::string decrypt(const std::string& data, const ConfigManager& config)
 {
@@ -961,7 +992,8 @@ std::string decrypt(const std::string& data, const ConfigManager& config)
 
     ----
 
-    Handles get sorted pinned items behavior.
+    Reads pinned clip lines, parses timestamps, sorts newest-first, and returns
+    the sorted raw lines for display and rewrite operations.
 */
 std::vector<std::string> getSortedPinnedItems(const std::string& pinnedFile)
 {

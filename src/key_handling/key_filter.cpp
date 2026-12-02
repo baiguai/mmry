@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key filter delete behavior.
+    Deletes the selected item while in filter mode, rebuilds filtered indices,
+    clamps selection, saves history, and redraws.
 */
 bool ClipboardManager::key_filter_delete()
 {
@@ -40,7 +41,8 @@ bool ClipboardManager::key_filter_delete()
 
     ----
 
-    Handles key filter copy behavior.
+    Copies the selected filtered clip to clipboard, logs line count/content
+    summary, exits filter mode, clears filter state, and hides the window.
 */
 bool ClipboardManager::key_filter_copy()
 {
@@ -73,7 +75,8 @@ bool ClipboardManager::key_filter_copy()
 
     ----
 
-    Handles key filter down behavior.
+    Moves selection down within filtered results, updates scroll offset, and
+    redraws.
 */
 bool ClipboardManager::key_filter_down()
 {
@@ -95,7 +98,8 @@ bool ClipboardManager::key_filter_down()
 
     ----
 
-    Handles key filter up behavior.
+    Moves selection up within filtered results, updates scroll offset, and
+    redraws.
 */
 bool ClipboardManager::key_filter_up()
 {

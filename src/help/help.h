@@ -15,6 +15,7 @@ struct HelpTopic
     std::string key;
     std::string description;
     bool isHeader;
+    std::string sectionId;
 };
 
 struct HelpDrawLine

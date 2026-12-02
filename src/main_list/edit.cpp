@@ -7,7 +7,9 @@
 
     ----
 
-    Handles key main edit start behavior.
+    Opens the edit dialog for the selected clip, copies its content into the
+    edit buffer, resets scroll, places the cursor at the end of the last line,
+    and redraws.
 */
 bool ClipboardManager::key_main_edit_start()
 {
@@ -50,7 +52,8 @@ bool ClipboardManager::key_main_edit_start()
 
     ----
 
-    Handles key edit cursor left behavior.
+    Moves the edit cursor one character left within the current line when not
+    already at column 0, then redraws.
 */
 bool ClipboardManager::key_edit_cursor_left()
 {
@@ -70,7 +73,8 @@ bool ClipboardManager::key_edit_cursor_left()
 
     ----
 
-    Handles key edit cursor right behavior.
+    Moves the edit cursor one character right, bounded by the current logical
+    line length, then redraws.
 */
 bool ClipboardManager::key_edit_cursor_right()
 {
@@ -97,7 +101,8 @@ bool ClipboardManager::key_edit_cursor_right()
 
     ----
 
-    Handles key edit cursor up behavior.
+    Moves the edit cursor to the previous logical line, clamps column to that
+    line's length, updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_edit_cursor_up()
 {
@@ -128,7 +133,8 @@ bool ClipboardManager::key_edit_cursor_up()
 
     ----
 
-    Handles key edit cursor down behavior.
+    Moves the edit cursor to the next logical line, clamps column to that
+    line's length, updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_edit_cursor_down()
 {
@@ -164,7 +170,8 @@ bool ClipboardManager::key_edit_cursor_down()
 
     ----
 
-    Handles key edit home behavior.
+    Moves the edit cursor to column 0 on the current line, updates scroll, and
+    redraws.
 */
 bool ClipboardManager::key_edit_home()
 {
@@ -182,7 +189,8 @@ bool ClipboardManager::key_edit_home()
 
     ----
 
-    Handles key edit end behavior.
+    Moves the edit cursor to the end of the current logical line, updates
+    scroll offset, and redraws.
 */
 bool ClipboardManager::key_edit_end()
 {

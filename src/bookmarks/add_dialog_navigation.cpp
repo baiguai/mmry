@@ -7,7 +7,9 @@
 
     ----
 
-    Handles key addmarks add behavior.
+    Adds the currently selected main clip to the selected bookmark group in the
+    add-bookmark dialog, avoiding duplicates by decrypted-content comparison,
+    then closes/hides as appropriate.
 */
 bool ClipboardManager::key_addmarks_add()
 {
@@ -76,7 +78,8 @@ bool ClipboardManager::key_addmarks_add()
 
     ----
 
-    Handles key addmarks down behavior.
+    Moves selection down in the add-bookmark dialog entry list and updates
+    scroll.
 */
 bool ClipboardManager::key_addmarks_down()
 {
@@ -98,7 +101,7 @@ bool ClipboardManager::key_addmarks_down()
 
     ----
 
-    Handles key addmarks up behavior.
+    Moves selection up in the add-bookmark dialog entry list and updates scroll.
 */
 bool ClipboardManager::key_addmarks_up()
 {
@@ -119,7 +122,7 @@ bool ClipboardManager::key_addmarks_up()
 
     ----
 
-    Handles key addmarks top behavior.
+    Jumps add-bookmark dialog selection to the first entry and resets scroll.
 */
 bool ClipboardManager::key_addmarks_top()
 {
@@ -137,7 +140,7 @@ bool ClipboardManager::key_addmarks_top()
 
     ----
 
-    Handles key addmarks bottom behavior.
+    Jumps add-bookmark dialog selection to the last entry and updates scroll.
 */
 bool ClipboardManager::key_addmarks_bottom()
 {
@@ -159,7 +162,8 @@ bool ClipboardManager::key_addmarks_bottom()
 
     ----
 
-    Handles key addmarks delete behavior.
+    Deletes the selected bookmark group/clip from the add-bookmark dialog
+    context, adjusts selection, and redraws.
 */
 bool ClipboardManager::key_addmarks_delete()
 {
@@ -270,7 +274,8 @@ bool ClipboardManager::key_addmarks_filter_activate()
 
     ----
 
-    Handles key addmarks enter group behavior.
+    Descends into the selected group in the add-bookmark dialog, resetting
+    selection and scroll for the new path.
 */
 bool ClipboardManager::key_addmarks_enter_group()
 {
@@ -297,7 +302,8 @@ bool ClipboardManager::key_addmarks_enter_group()
 
     ----
 
-    Handles key addmarks parent group behavior.
+    Navigates to the parent group in the add-bookmark dialog, resetting
+    selection and scroll.
 */
 bool ClipboardManager::key_addmarks_parent_group()
 {
