@@ -1,6 +1,8 @@
 #include "help.h"
 #include "../config/keys_config.h"
 
+#include <set>
+
 #ifdef __linux__
 #include <X11/Xlib.h>
 extern Display* display;
@@ -118,6 +120,18 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
     }
     std::string lowerQuery = stringToLower(filterQuery);
 
+    std::set<std::string> matchedSections;
+    if (!keysOnly && !lowerQuery.empty())
+    {
+        for (const auto& topic : helpTopicsCache)
+        {
+            if (topic.isHeader && stringToLower(topic.key).find(lowerQuery) != std::string::npos)
+            {
+                matchedSections.insert(topic.sectionId);
+            }
+        }
+    }
+
     std::vector<HelpTopic> filtered;
     for (const auto& topic : helpTopicsCache)
     {
@@ -127,6 +141,12 @@ std::vector<HelpDrawLine> buildHelpDrawLines(int lineHeight, int gap)
         }
         else
         {
+            if (!keysOnly && matchedSections.count(topic.sectionId) > 0)
+            {
+                filtered.push_back(topic);
+                continue;
+            }
+
             std::string keyLower = stringToLower(topic.key);
             std::string descLower = stringToLower(topic.description);
             if (keysOnly)
