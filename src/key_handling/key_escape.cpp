@@ -125,7 +125,7 @@ bool ClipboardManager::key_global_escape()
 
     ----
 
-    Handles key edit escape behavior.
+    Closes the edit dialog without saving changes and redraws the console.
 */
 bool ClipboardManager::key_edit_escape()
 {

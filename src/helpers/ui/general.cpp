@@ -7,7 +7,8 @@
 
     ----
 
-    Handles get display item count behavior.
+    Returns the number of items currently shown in the main list: filtered item
+    count in filter mode, otherwise total clipboard item count.
 */
 size_t ClipboardManager::getDisplayItemCount()
 {
@@ -26,7 +27,8 @@ size_t ClipboardManager::getDisplayItemCount()
 
     ----
 
-    Handles get actual item index behavior.
+    Maps a display/list index to the actual `items` index, translating through
+    `filteredItems` when filter mode is active.
 */
 size_t ClipboardManager::getActualItemIndex(size_t displayIndex)
 {
@@ -45,7 +47,9 @@ size_t ClipboardManager::getActualItemIndex(size_t displayIndex)
 
     ----
 
-    Handles update filtered items behavior.
+    Rebuilds `filteredItems` based on `filterText`. Supports plain substring
+    matching and regex mode (prefix-based), including safe lookahead-term
+    extraction fallback; invalid/unsafe regex patterns produce no matches.
 */
 void ClipboardManager::updateFilteredItems()
 {

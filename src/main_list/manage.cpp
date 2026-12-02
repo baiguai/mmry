@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key main delete behavior.
+    Deletes the currently selected main-list clip, adjusts selection and
+    filtered indices if needed, persists the updated history, and redraws.
 */
 bool ClipboardManager::key_main_delete()
 {
@@ -43,7 +44,8 @@ bool ClipboardManager::key_main_delete()
 
     ----
 
-    Handles key main filter start behavior.
+    Enters filter mode with an empty filter, resets regex-submitted state,
+    rebuilds filtered items, resets selection to top, and redraws the console.
 */
 bool ClipboardManager::key_main_filter_start()
 {
@@ -65,7 +67,8 @@ bool ClipboardManager::key_main_filter_start()
 
     ----
 
-    Handles key main command start behavior.
+    Enters command mode with an empty command buffer, resets selection, and
+    redraws so typed characters are routed to command handling.
 */
 bool ClipboardManager::key_main_command_start()
 {
@@ -85,7 +88,9 @@ bool ClipboardManager::key_main_command_start()
 
     ----
 
-    Handles key main copy behavior.
+    Copies the selected clip to the system clipboard. If it was not already at
+    the top, it re-inserts it as a new top item with current timestamp, updates
+    filter/selection state, saves history, logs line count, and hides the window.
 */
 bool ClipboardManager::key_main_copy()
 {
@@ -171,7 +176,8 @@ bool ClipboardManager::key_main_addclip_start()
 
     ----
 
-    Handles key main help start behavior.
+    Opens the help dialog, resets scroll position, enables help filter mode,
+    clears any prior help filter text, and redraws.
 */
 bool ClipboardManager::key_main_help_start()
 {
@@ -192,7 +198,8 @@ bool ClipboardManager::key_main_help_start()
 
     ----
 
-    Handles key main accessmarks start behavior.
+    Opens the view-bookmarks dialog at the bookmark root when groups exist.
+    Resets path, selection, scroll, and filter state before redrawing.
 */
 bool ClipboardManager::key_main_accessmarks_start()
 {
@@ -217,7 +224,9 @@ bool ClipboardManager::key_main_accessmarks_start()
 
     ----
 
-    Handles key main pin clip behavior.
+    Pins the selected clip if it is not already present in the pinned file.
+    It scans pinned entries by decrypting stored lines for comparison, then
+    appends via `addClipToPinned` and logs the result.
 */
 bool ClipboardManager::key_main_pin_clip()
 {
@@ -263,7 +272,8 @@ bool ClipboardManager::key_main_pin_clip()
 
     ----
 
-    Handles key main pins start behavior.
+    Opens the pinned-clips dialog, resets pinned selection and scroll offsets,
+    and redraws the console.
 */
 bool ClipboardManager::key_main_pins_start()
 {

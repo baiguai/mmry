@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key main down behavior.
+    Moves the main-list selection down by one item when possible, updates the
+    console scroll offset to keep it visible, and redraws.
 */
 bool ClipboardManager::key_main_down()
 {
@@ -29,7 +30,8 @@ bool ClipboardManager::key_main_down()
 
     ----
 
-    Handles key main up behavior.
+    Moves the main-list selection up by one item when possible, updates the
+    console scroll offset, and redraws.
 */
 bool ClipboardManager::key_main_up()
 {
@@ -50,7 +52,8 @@ bool ClipboardManager::key_main_up()
 
     ----
 
-    Handles key main top behavior.
+    Jumps main-list selection to the first item, resets scroll positioning via
+    `updateConsoleScrollOffset`, and redraws.
 */
 bool ClipboardManager::key_main_top()
 {
@@ -69,7 +72,8 @@ bool ClipboardManager::key_main_top()
 
     ----
 
-    Handles key main bottom behavior.
+    Jumps main-list selection to the last visible/display item when present,
+    updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_main_bottom()
 {

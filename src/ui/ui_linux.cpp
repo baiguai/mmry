@@ -87,7 +87,8 @@ void uiDrawDialog(Display* display, Window window, GC gc, XFontStruct* font,
 
     ----
 
-    Handles draw pinned dialog behavior.
+    Renders the pinned-clips dialog on Linux/X11: background/border, visible
+    item window, selection highlight, and clipped text content.
 */
 void drawPinnedDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
@@ -149,7 +150,8 @@ void drawPinnedDialog(
 
     ----
 
-    Handles draw edit dialog behavior.
+    Renders the edit dialog on Linux/X11, including wrapped text lines, scroll
+    offset, cursor position, and dialog chrome.
 */
 void drawEditDialog(
     Display* display, Window window, GC gc, XFontStruct* font,
@@ -245,7 +247,8 @@ void drawEditDialog(
 
     ----
 
-    Handles draw help dialog behavior.
+    Renders the help dialog on Linux/X11, drawing filtered or full help topics
+    within the dialog viewport using the shared help layout helpers.
 */
 void drawHelpDialog(
     Display* display, Window window, GC gc,
@@ -292,7 +295,9 @@ void drawHelpDialog(
 
     ----
 
-    Handles draw console behavior.
+    Renders the main Linux/X11 console view: mode header (filter/command/theme/
+    config), list rows, selection highlight, and scroll indicators from
+    `ConsoleDrawData`.
 */
 void drawConsole(
     Display* display, Window window, GC gc,

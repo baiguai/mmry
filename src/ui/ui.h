@@ -14,7 +14,8 @@
 
     ----
 
-    Handles rgb to hex behavior.
+    Converts a platform-packed RGB integer into `#rrggbb` hex. Handles Win32
+    COLORREF byte order vs Linux/X11 packed order.
 */
 inline std::string rgbToHex(unsigned long color)
 {

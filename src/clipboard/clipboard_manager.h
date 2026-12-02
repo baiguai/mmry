@@ -60,7 +60,9 @@ private:
 
     ----
 
-    Handles write log behavior.
+    Appends a timestamped debug message to `mmry_debug.log` when
+    `config.m_debugging` is enabled. Used throughout the manager for diagnostics
+    without affecting normal runtime behavior.
 */
     void writeLog(const std::string& message) const
     {
@@ -252,7 +254,8 @@ public:
 
     ----
 
-    Handles get clip list width behavior.
+    Returns the current computed width available for rendering clipboard list
+    content, accounting for window margins and minimum width constraints.
 */
     int getClipListWidth() const
     {
@@ -267,7 +270,8 @@ public:
 
     ----
 
-    Handles get window width behavior.
+    Returns the current tracked window width used for layout, dialog sizing,
+    and scroll calculations.
 */
     int getWindowWidth() const
     {
@@ -282,7 +286,8 @@ public:
 
     ----
 
-    Handles get window height behavior.
+    Returns the current tracked window height used for layout, dialog sizing,
+    and scroll calculations.
 */
     int getWindowHeight() const
     {
@@ -302,7 +307,10 @@ public:
 
     ----
 
-    Handles execute command behavior.
+    Parses and executes command-mode input. Supports `theme <name>` (direct
+    switch), `theme` (enter live-preview theme picker), `config <key> <value>`
+    (validate/update/save), and `config` (enter config picker). Unknown
+    commands are currently logged to stdout as placeholders for future actions.
 */
     void executeCommand(const std::string& command)
     {
@@ -416,7 +424,9 @@ public:
 
     ----
 
-    Handles add clip to pinned behavior.
+    Appends a clipboard item to the pinned clips file with a current timestamp
+    and encrypted content (when enabled). Pinned entries are stored separately
+    from the main clip history.
 */
     void addClipToPinned(const std::string& content)
     {
@@ -439,7 +449,9 @@ public:
 
     ----
 
-    Handles create window behavior.
+    Creates the platform window and graphics resources. On Linux it sets up the
+    X11 window, minimum size hints, GC/font, WM hints, and dialog window type.
+    Windows/macOS creation is handled in platform-specific paths elsewhere.
 */
     void createWindow()
     {
@@ -507,7 +519,9 @@ public:
 
     ----
 
-    Handles setup hotkeys behavior.
+    Registers the Linux global Ctrl+Alt+C hotkey with retries and lock-mask
+    variants (NumLock/CapsLock). Installs a temporary X11 error handler to
+    detect BadAccess grab failures and logs a warning if grabbing fails.
 */
     void setupHotkeys()
     {
@@ -606,7 +620,8 @@ public:
 
     ----
 
-    Handles show window behavior.
+    Makes the application window visible on the active platform and marks the
+    internal `visible` state. Used by hotkey activation and startup flows.
 */
     void showWindow()
     {
@@ -633,7 +648,8 @@ public:
 
     ----
 
-    Handles hide window behavior.
+    Hides the application window, persisting window position/config before
+    unmapping on Linux or hiding on Windows. Updates internal `visible` state.
 */
     void hideWindow()
     {
@@ -670,7 +686,8 @@ public:
 
     ----
 
-    Handles update window position behavior.
+    Reads the current top-left window coordinates from the platform windowing
+    system and stores them in config so the window reopens at the same position.
 */
     void updateWindowPosition()
     {
@@ -709,7 +726,9 @@ public:
 
     ----
 
-    Handles restore window geometry behavior.
+    Applies saved window position/size from config, clamping to minimum
+    dimensions. Uses X11 resize/move or Win32 SetWindowPos, then updates cached
+    dimensions and layout-dependent values.
 */
     void restoreWindowGeometry()
     {

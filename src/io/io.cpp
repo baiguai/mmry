@@ -7,7 +7,9 @@
 
     ----
 
-    Handles save to file behavior.
+    Persists the in-memory clipboard history to `config.dataFile`. Each line
+    is stored as `timestamp_seconds|content`, where content is encrypted when
+    encryption is enabled.
 */
 void ClipboardManager::saveToFile()
 {
@@ -34,7 +36,10 @@ void ClipboardManager::saveToFile()
 
     ----
 
-    Handles load from file behavior.
+    Loads clipboard history from `config.dataFile` into memory. It parses
+    `timestamp|content` lines, attempts decryption with a fallback for legacy
+    plaintext/control-char-garbled cases, reconstructs `ClipboardItem`
+    timestamps, and creates an empty clips file if none exists.
 */
 void ClipboardManager::loadFromFile()
 {
