@@ -7,7 +7,8 @@
 
     ----
 
-    Handles load bookmark groups behavior.
+    Loads bookmark group paths from `bookmarks.txt` into `bookmarkGroups`.
+    Falls back to a single `default` group when no valid groups are found.
 */
 void ClipboardManager::loadBookmarkGroups()
 {
@@ -47,7 +48,8 @@ void ClipboardManager::loadBookmarkGroups()
 
     ----
 
-    Handles save bookmark groups behavior.
+    Writes the in-memory bookmark group list to `bookmarks.txt`, preserving
+    group paths in `group|0` format.
 */
 void ClipboardManager::saveBookmarkGroups()
 {
@@ -72,7 +74,8 @@ void ClipboardManager::saveBookmarkGroups()
 
     ----
 
-    Handles bookmark file for group behavior.
+    Resolves the on-disk file path for a bookmark group. Nested group paths are
+    percent-encoded (`/` and `%`) to produce a safe flat filename.
 */
 std::string ClipboardManager::bookmarkFileForGroup(const std::string& groupPath) const
 {
@@ -111,7 +114,8 @@ std::string ClipboardManager::bookmarkFileForGroup(const std::string& groupPath)
 
     ----
 
-    Handles parent group path behavior.
+    Returns the parent path of a bookmark group, or empty string when the group
+    is at the root level.
 */
 std::string ClipboardManager::parentGroupPath(const std::string& groupPath) const
 {
@@ -131,7 +135,8 @@ std::string ClipboardManager::parentGroupPath(const std::string& groupPath) cons
 
     ----
 
-    Handles group name behavior.
+    Extracts the leaf name from a bookmark group path for display in bookmark
+    dialogs.
 */
 std::string ClipboardManager::groupName(const std::string& groupPath) const
 {
@@ -151,7 +156,7 @@ std::string ClipboardManager::groupName(const std::string& groupPath) const
 
     ----
 
-    Handles join group path behavior.
+    Builds a child group path from parent and name, handling the root case.
 */
 std::string ClipboardManager::joinGroupPath(const std::string& parentPath, const std::string& name) const
 {
@@ -170,7 +175,8 @@ std::string ClipboardManager::joinGroupPath(const std::string& parentPath, const
 
     ----
 
-    Handles get bookmark clip lines behavior.
+    Reads raw `timestamp|content` lines for a bookmark group file. Returns an
+    empty vector when the file is missing or unreadable.
 */
 std::vector<std::string> ClipboardManager::getBookmarkClipLines(const std::string& groupPath) const
 {
@@ -198,7 +204,8 @@ std::vector<std::string> ClipboardManager::getBookmarkClipLines(const std::strin
 
     ----
 
-    Handles set bookmark clip lines behavior.
+    Rewrites a bookmark group's file with the provided raw lines, used after
+    deleting or reordering bookmarked clips.
 */
 void ClipboardManager::setBookmarkClipLines(const std::string& groupPath, const std::vector<std::string>& lines) const
 {
@@ -222,7 +229,9 @@ void ClipboardManager::setBookmarkClipLines(const std::string& groupPath, const 
 
     ----
 
-    Handles get bookmark entries behavior.
+    Builds the display list for a bookmark path: child groups first, then clips
+    from that group's file. Applies optional case-insensitive filter to group
+    names and decrypted clip content.
 */
 std::vector<BookmarkEntry> ClipboardManager::getBookmarkEntries(const std::string& parentPath, const std::string& filter) const
 {
@@ -289,7 +298,8 @@ std::vector<BookmarkEntry> ClipboardManager::getBookmarkEntries(const std::strin
 
     ----
 
-    Handles add clip to bookmark group behavior.
+    Appends an encrypted clipboard entry to the specified bookmark group file
+    with a current timestamp prefix.
 */
 void ClipboardManager::addClipToBookmarkGroup(const std::string& groupPath, const std::string& content)
 {
@@ -312,7 +322,8 @@ void ClipboardManager::addClipToBookmarkGroup(const std::string& groupPath, cons
 
     ----
 
-    Handles delete bookmark group behavior.
+    Recursively deletes a bookmark group subtree: removes child groups, unlinks
+    the group's data file, and removes the path from `bookmarkGroups`.
 */
 void ClipboardManager::deleteBookmarkGroup(const std::string& groupPath)
 {

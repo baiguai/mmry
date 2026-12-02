@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key config cancel behavior.
+    Exits config selection mode and returns to command mode with an empty
+    command buffer, clearing config picker state and redrawing.
 */
 bool ClipboardManager::key_config_cancel()
 {
@@ -28,7 +29,9 @@ bool ClipboardManager::key_config_cancel()
 
     ----
 
-    Handles key config select behavior.
+    Confirms the selected config key by pre-filling command mode with
+    `config <key> <currentValue>`, allowing the user to edit and submit the new
+    value.
 */
 bool ClipboardManager::key_config_select()
 {
@@ -53,7 +56,7 @@ bool ClipboardManager::key_config_select()
 
     ----
 
-    Handles key config down behavior.
+    Moves config picker selection down, updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_config_down()
 {
@@ -74,7 +77,7 @@ bool ClipboardManager::key_config_down()
 
     ----
 
-    Handles key config up behavior.
+    Moves config picker selection up, updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_config_up()
 {
@@ -95,7 +98,7 @@ bool ClipboardManager::key_config_up()
 
     ----
 
-    Handles key config top behavior.
+    Jumps config picker selection to the first entry and resets scroll offset.
 */
 bool ClipboardManager::key_config_top()
 {
@@ -113,7 +116,8 @@ bool ClipboardManager::key_config_top()
 
     ----
 
-    Handles key config bottom behavior.
+    Jumps config picker selection to the last entry, updates scroll offset, and
+    redraws.
 */
 bool ClipboardManager::key_config_bottom()
 {

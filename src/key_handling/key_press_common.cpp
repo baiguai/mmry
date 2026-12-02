@@ -1,15 +1,17 @@
 #include "../clipboard/clipboard_manager.h"
 
 #ifdef __linux__
-    /*!
-        Handle Key Press
+/*!
+    Handle Key Press
 
-        !_method
+    !_method
 
-        ----
+    ----
 
-        Forwards an X11 key event to the platform-independent key handler.
-    */
+    Linux X11 entry point for keyboard input. Receives the raw XEvent and
+    delegates to `handleKeyPressCommon` so key routing logic is shared with
+    Windows.
+*/
     void ClipboardManager::handleKeyPress(XEvent* event)
     {
         handleKeyPressCommon(event);
@@ -24,8 +26,11 @@
 
     ----
 
-    Routes a translated key press to the dialog or main-list handler that is
-    currently active.
+    Central key dispatcher. Translates platform key events via `translateKey`,
+    checks for quit/escape/repeat, then routes input by active mode/dialog
+    priority (help, edit, bookmarks, pinned, add-bookmark, filter, command,
+    theme/config pickers, main list). It also handles text input and mode-
+    specific navigation semantics.
 */
     void ClipboardManager::handleKeyPressCommon(void* eventPtr)
     {

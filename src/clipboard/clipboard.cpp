@@ -14,6 +14,11 @@
         Request Clipboard Content
 
         !_method
+
+        ----
+
+        Asks X11 to convert the current CLIPBOARD selection to UTF8_STRING and
+        deliver it as a SelectionNotify event on the app window.
     */
     void ClipboardManager::requestClipboardContent()
     {
@@ -26,6 +31,13 @@
         Handle Selection Notify
 
         !_method
+
+        ----
+
+        Receives clipboard data from X11 after a selection request. If UTF8 is
+        unavailable it retries with XA_STRING; otherwise it reads the property,
+        converts it to a std::string, and forwards it to
+        `processClipboardContent`.
     */
     void ClipboardManager::handleSelectionNotify(XEvent* event)
     {
@@ -66,6 +78,13 @@
     Process Clipboard Content
 
     !_method
+
+    ----
+
+    Normalizes incoming clipboard text by trimming trailing CR/LF, ignores
+    empty or unchanged content, deduplicates by moving an existing clip to the
+    top, or inserts a new clip at the front. It enforces `maxClips`, resets
+    selection/filter state as needed, persists to disk, and redraws if visible.
 */
 void ClipboardManager::processClipboardContent(const std::string& content)
 {
@@ -158,6 +177,12 @@ void ClipboardManager::processClipboardContent(const std::string& content)
     Copy To Clipboard
 
     !_method
+
+    ----
+
+    Writes `content` to the system clipboard using platform-specific APIs:
+    `xclip -selection clipboard` on Linux, Win32 clipboard APIs on Windows,
+    and `pbcopy` on macOS.
 */
 void ClipboardManager::copyToClipboard(const std::string& content)
 {

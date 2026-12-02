@@ -23,6 +23,12 @@
     Move Cursor Word Left
 
     !_method
+
+    ----
+
+    Moves the edit dialog cursor to the start of the previous word on the
+    current logical line. Skips trailing whitespace left of the cursor, then
+    skips non-whitespace characters to land on the word boundary.
 */
 void ClipboardManager::moveCursorWordLeft()
 {
@@ -53,6 +59,12 @@ void ClipboardManager::moveCursorWordLeft()
     Move Cursor Word Right
 
     !_method
+
+    ----
+
+    Moves the edit dialog cursor to the start of the next word on the current
+    logical line. Advances past the current non-whitespace run, then past any
+    following whitespace to reach the next word.
 */
 void ClipboardManager::moveCursorWordRight()
 {
@@ -83,6 +95,11 @@ void ClipboardManager::moveCursorWordRight()
     String to Lower
 
     !_method
+
+    ----
+
+    Returns a lowercase copy of `str` using `std::tolower` on unsigned chars.
+    Used for case-insensitive matching in filters and bookmark lookups.
 */
 std::string stringToLower(const std::string& str)
 {

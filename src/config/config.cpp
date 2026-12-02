@@ -60,7 +60,9 @@ unsigned long ConfigManager::hexToRgb(const std::string& hex)
 
     ----
 
-    Handles load theme behavior.
+    Loads theme colors from `<configDir>/themes/<theme>.json` or local
+    `themes/<theme>.json`, falling back to built-in defaults. Parses the
+    `colors` object for background/text/selection/border hex values.
 */
 void ConfigManager::loadTheme()
 {
@@ -174,7 +176,8 @@ void ConfigManager::loadTheme()
 
     ----
 
-    Handles create default theme file behavior.
+    Ensures the themes directory exists and writes the default `console.json`
+    theme with baseline color values used on first run.
 */
 void ConfigManager::createDefaultThemeFile()
 {
@@ -217,7 +220,8 @@ void ConfigManager::createDefaultThemeFile()
 
     ----
 
-    Handles switch theme behavior.
+    Sets the active theme name, reloads theme colors from disk, and logs the
+    switch. Used by direct command execution and live theme preview.
 */
 void ConfigManager::switchTheme(const std::string& themeName)
 {
@@ -234,7 +238,8 @@ void ConfigManager::switchTheme(const std::string& themeName)
 
     ----
 
-    Handles discover themes behavior.
+    Scans user and local theme directories for `*.json` files, collects unique
+    theme names, sorts them, and returns the list for the theme picker.
 */
 std::vector<std::string> ConfigManager::discoverThemes()
 {
@@ -279,7 +284,8 @@ std::vector<std::string> ConfigManager::discoverThemes()
 
     ----
 
-    Handles discover configs behavior.
+    Reads config.json keys from the config directory and returns them as
+    selectable config option names for the config picker UI.
 */
 std::vector<std::string> ConfigManager::discoverConfigs()
 {
@@ -320,7 +326,9 @@ std::vector<std::string> ConfigManager::discoverConfigs()
 
     ----
 
-    Handles setup config dir behavior.
+    Resolves the executable-adjacent `data` directory, creates config/themes/
+    bookmarks subdirectories as needed, sets data/pinned file paths, and ensures
+    required files exist.
 */
 void ConfigManager::setupConfigDir()
 {
@@ -440,7 +448,8 @@ void ConfigManager::setupConfigDir()
 
     ----
 
-    Handles ensure required files behavior.
+    Creates missing default config, theme, bookmarks, clips, and pinned files so
+    first-run and recovery scenarios have a complete data directory.
 */
 void ConfigManager::ensureRequiredFiles()
 {
@@ -499,7 +508,9 @@ void ConfigManager::ensureRequiredFiles()
 
     ----
 
-    Handles load config behavior.
+    Parses config.json values into runtime config fields (verbosity, limits,
+    window geometry, encryption, autostart, theme, debugging). Falls back to
+    creating a default config when the file is missing.
 */
 void ConfigManager::loadConfig()
 {
@@ -637,7 +648,9 @@ void ConfigManager::loadConfig()
 
     ----
 
-    Handles save config behavior.
+    Writes current runtime config fields back to config.json, clamping
+    `maxClips` to 1000. Emits debug logs during save to aid config persistence
+    troubleshooting.
 */
 void ConfigManager::saveConfig()
 {
@@ -718,7 +731,8 @@ void ConfigManager::saveConfig()
 
     ----
 
-    Handles create default config behavior.
+    Writes a fresh default config.json with baseline values for debugging,
+    verbosity, clip limits, encryption, autostart, theme, and window geometry.
 */
 void ConfigManager::createDefaultConfig()
 {
@@ -752,7 +766,8 @@ void ConfigManager::createDefaultConfig()
 
     ----
 
-    Handles get config value behavior.
+    Returns the current string representation of a known config key for display
+    in the config picker and command prefill. Unknown keys return empty string.
 */
 std::string ConfigManager::getConfigValue(const std::string& configKey)
 {
@@ -778,7 +793,8 @@ std::string ConfigManager::getConfigValue(const std::string& configKey)
 
     ----
 
-    Handles get config type behavior.
+    Maps a config key to a human-readable expected type (boolean/number/string)
+    used for validation feedback when `config <key> <value>` fails.
 */
 std::string ConfigManager::getConfigType(const std::string& configKey)
 {
@@ -802,7 +818,9 @@ std::string ConfigManager::getConfigType(const std::string& configKey)
 
     ----
 
-    Handles update config value behavior.
+    Validates and applies a config value by key. Handles typed numeric/window
+    fields, booleans, and strings (including theme reload on theme changes).
+    Returns false on invalid type/value; callers persist on success.
 */
 bool ConfigManager::updateConfigValue(const std::string& configKey, const std::string& newValue)
 {

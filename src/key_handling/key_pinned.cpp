@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key pin down behavior.
+    Moves selection down in the pinned-clips dialog, updates pinned scroll
+    offset, and redraws. Bounds-checked against sorted pinned item count.
 */
 bool ClipboardManager::key_pin_down()
 {
@@ -29,7 +30,8 @@ bool ClipboardManager::key_pin_down()
 
     ----
 
-    Handles key pin up behavior.
+    Moves selection up in the pinned-clips dialog, updates pinned scroll offset,
+    and redraws.
 */
 bool ClipboardManager::key_pin_up()
 {
@@ -50,7 +52,7 @@ bool ClipboardManager::key_pin_up()
 
     ----
 
-    Handles key pin top behavior.
+    Jumps pinned-clips selection to the first item and resets scroll offset.
 */
 bool ClipboardManager::key_pin_top()
 {
@@ -68,7 +70,8 @@ bool ClipboardManager::key_pin_top()
 
     ----
 
-    Handles key pin bottom behavior.
+    Jumps pinned-clips selection to the last item, updates scroll offset, and
+    redraws.
 */
 bool ClipboardManager::key_pin_bottom()
 {
@@ -90,7 +93,8 @@ bool ClipboardManager::key_pin_bottom()
 
     ----
 
-    Handles key pin delete behavior.
+    Deletes the selected pinned clip from the pinned file, rewrites remaining
+    entries, adjusts selection, closes the dialog if empty, and redraws.
 */
 bool ClipboardManager::key_pin_delete()
 {
@@ -139,7 +143,9 @@ bool ClipboardManager::key_pin_delete()
 
     ----
 
-    Handles key pin copy behavior.
+    Copies the selected pinned clip to the system clipboard, decrypting as
+    needed, bumps it to the top of pinned storage with a new timestamp, closes
+    the dialog, hides the window, and logs the action.
 */
 bool ClipboardManager::key_pin_copy()
 {

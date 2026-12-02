@@ -7,7 +7,8 @@
 
     ----
 
-    Handles preview selected theme behavior.
+    Applies the currently highlighted theme immediately for live preview without
+    persisting it to config.
 */
 void ClipboardManager::previewSelectedTheme()
 {
@@ -25,7 +26,8 @@ void ClipboardManager::previewSelectedTheme()
 
     ----
 
-    Handles key theme cancel behavior.
+    Cancels theme selection by restoring the original theme, clearing theme
+    picker state, and redrawing.
 */
 bool ClipboardManager::key_theme_cancel()
 {
@@ -49,7 +51,8 @@ bool ClipboardManager::key_theme_cancel()
 
     ----
 
-    Handles key theme apply behavior.
+    Applies the selected theme, saves config to persist it, exits theme picker
+    mode, and redraws.
 */
 bool ClipboardManager::key_theme_apply()
 {
@@ -75,7 +78,8 @@ bool ClipboardManager::key_theme_apply()
 
     ----
 
-    Handles key theme down behavior.
+    Moves theme selection down, updates scroll, applies live preview, and
+    redraws.
 */
 bool ClipboardManager::key_theme_down()
 {
@@ -98,7 +102,7 @@ bool ClipboardManager::key_theme_down()
 
     ----
 
-    Handles key theme up behavior.
+    Moves theme selection up, updates scroll, applies live preview, and redraws.
 */
 bool ClipboardManager::key_theme_up()
 {
@@ -121,7 +125,8 @@ bool ClipboardManager::key_theme_up()
 
     ----
 
-    Handles key theme top behavior.
+    Jumps theme selection to the first theme, resets scroll, previews it, and
+    redraws.
 */
 bool ClipboardManager::key_theme_top()
 {
@@ -141,7 +146,8 @@ bool ClipboardManager::key_theme_top()
 
     ----
 
-    Handles key theme bottom behavior.
+    Jumps theme selection to the last theme, updates scroll, previews it, and
+    redraws.
 */
 bool ClipboardManager::key_theme_bottom()
 {

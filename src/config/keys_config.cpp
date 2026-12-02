@@ -224,7 +224,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles config data behavior.
+    Returns the process-wide parsed keys configuration singleton. Lazily
+    initialized on first use and shared by all key lookup/loading helpers.
 */
     ConfigData& configData()
     {
@@ -240,7 +241,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles trim behavior.
+    Removes leading and trailing whitespace/control-space characters from a
+    config line fragment before parsing.
 */
     std::string trim(const std::string& value)
     {
@@ -261,7 +263,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles to lower behavior.
+    Returns a lowercase copy of a string for case-insensitive config keys,
+    section names, and token comparison.
 */
     std::string toLower(const std::string& value)
     {
@@ -281,7 +284,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles to upper behavior.
+    Returns an uppercase copy of a string, used when normalizing key token
+    names to canonical form.
 */
     std::string toUpper(const std::string& value)
     {
@@ -301,7 +305,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles split plain behavior.
+    Splits a string by a delimiter without escape handling, trimming each part.
+    Used for token lists and modifier+key decomposition.
 */
     std::vector<std::string> splitPlain(const std::string& value, char delimiter)
     {
@@ -323,7 +328,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles split escaped behavior.
+    Splits a string by delimiter while honoring backslash escapes (e.g. `\|`).
+    Used for help entries where descriptions may contain separators.
 */
     std::vector<std::string> splitEscaped(const std::string& value, char delimiter)
     {
@@ -361,7 +367,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles to integer behavior.
+    Parses an integer with fallback on conversion failure. Used for help entry
+    ordering and other numeric config fields.
 */
     int toInteger(const std::string& value, int fallback)
     {
@@ -383,7 +390,9 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles canonical token behavior.
+    Normalizes a key binding token into canonical form (modifiers ordered,
+    aliases like Enter/Esc normalized, case conventions applied). This allows
+    config bindings and runtime key values to match reliably.
 */
     std::string canonicalToken(const std::string& token)
     {
@@ -477,7 +486,9 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles parse text behavior.
+    Parses keys.conf text into the target ConfigData structure. Handles
+    `[settings]`, `[keys]`, and `[help]` sections, including canonical binding
+    tokens, raw bindings, settings, and help metadata rows.
 */
     void parseText(const std::string& text, ConfigData& target)
     {
@@ -556,7 +567,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles install defaults behavior.
+    Resets in-memory key config to built-in defaults by clearing all maps/help
+    entries and reparsing `DEFAULT_KEYS_CONF`.
 */
     void installDefaults()
     {
@@ -576,7 +588,9 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles executable dir behavior.
+    Resolves the directory containing the running executable (Win32
+    GetModuleFileName, Linux /proc/self/exe, macOS _NSGetExecutablePath).
+    Falls back to "." when the path cannot be determined.
 */
     std::string executableDir()
     {
@@ -624,7 +638,9 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles ensure directory behavior.
+    Creates a directory if it does not already exist, using platform-specific
+    mkdir permissions/semantics. Errors are ignored because callers handle
+    missing-file fallback.
 */
     void ensureDirectory(const std::string& path)
     {
@@ -649,7 +665,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles write default file behavior.
+    Writes the embedded `DEFAULT_KEYS_CONF` text to the given keys.conf path
+    when no user config file is present.
 */
     void writeDefaultFile(const std::string& path)
     {
@@ -668,7 +685,9 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles load file behavior.
+    Reads a keys.conf file from disk, clears current config data, and parses it
+    into bindings/settings/help structures. Returns false if the file cannot be
+    opened.
 */
     bool loadFile(const std::string& path)
     {
@@ -698,7 +717,8 @@ topic=regex|!^- |Clips starting with - list items|120
 
     ----
 
-    Handles setting behavior.
+    Looks up a setting from the parsed `[settings]` map by lowercase key,
+    returning the provided fallback when missing or empty.
 */
     std::string setting(const std::string& name, const std::string& fallback)
     {

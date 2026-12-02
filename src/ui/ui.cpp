@@ -29,15 +29,17 @@ namespace
     }
     //!
 
-    /*!
-        Make Dialog Style
+/*!
+    Draw Console
 
-        !_method
+    !_method
 
-        ----
+    ----
 
-        Builds a DialogViewStyle from the active configuration colors.
-    */
+    Platform-neutral console draw entry that prepares `ConsoleDrawData` from
+    manager state (mode, items, selection, colors, dimensions) and dispatches to
+    the platform renderer.
+*/
     DialogViewStyle makeDialogStyle(const ConfigManager& config)
     {
         return { config.backgroundColor, config.textColor, config.selectionColor, config.borderColor };
@@ -55,7 +57,9 @@ namespace
 
     ----
 
-    Handles draw console behavior.
+    Linux/X11 console draw entry. Clears the window with theme background,
+    assembles `ConsoleDrawData` from current manager state, and dispatches to
+    platform draw helpers for console and any active dialogs.
 */
     void ClipboardManager::drawConsole()
     {
@@ -348,7 +352,9 @@ namespace
 
     ----
 
-    Handles draw console behavior.
+    Win32 console draw entry. Acquires an HDC, sets font/colors, clears the
+    client area, builds `ConsoleDrawData` from manager state, and dispatches to
+    the Win32 renderer before drawing active dialogs.
 */
     void ClipboardManager::drawConsole()
     {

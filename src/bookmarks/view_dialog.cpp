@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key marks show behavior.
+    Shows/toggles the view-bookmarks dialog by setting `viewBookmarksDialogVisible`
+    and redrawing.
 */
 bool ClipboardManager::key_marks_show()
 {
@@ -27,7 +28,8 @@ bool ClipboardManager::key_marks_show()
 
     ----
 
-    Handles key marks down behavior.
+    Moves selection down in the view-bookmarks list using display entries and
+    scroll offset, then redraws.
 */
 bool ClipboardManager::key_marks_down()
 {
@@ -49,7 +51,7 @@ bool ClipboardManager::key_marks_down()
 
     ----
 
-    Handles key marks up behavior.
+    Moves selection up in the view-bookmarks list, updates scroll, and redraws.
 */
 bool ClipboardManager::key_marks_up()
 {
@@ -70,7 +72,7 @@ bool ClipboardManager::key_marks_up()
 
     ----
 
-    Handles key marks top behavior.
+    Jumps view-bookmarks selection to the top and resets scroll offset.
 */
 bool ClipboardManager::key_marks_top()
 {
@@ -88,7 +90,7 @@ bool ClipboardManager::key_marks_top()
 
     ----
 
-    Handles key marks bottom behavior.
+    Jumps view-bookmarks selection to the last visible entry and updates scroll.
 */
 bool ClipboardManager::key_marks_bottom()
 {
@@ -110,7 +112,9 @@ bool ClipboardManager::key_marks_bottom()
 
     ----
 
-    Handles key marks delete behavior.
+    Deletes the selected bookmark entry: removes a group recursively or removes
+    a clip line from the current group file. Adjusts selection/scroll and
+    redraws.
 */
 bool ClipboardManager::key_marks_delete()
 {
@@ -194,7 +198,8 @@ bool ClipboardManager::key_marks_delete()
 
     ----
 
-    Handles key marks copy behavior.
+    Copies the selected bookmarked clip content to the system clipboard, closes
+    the dialog, hides the window, and logs the action.
 */
 bool ClipboardManager::key_marks_copy()
 {
@@ -233,7 +238,8 @@ bool ClipboardManager::key_marks_copy()
 
     ----
 
-    Handles key marks activate behavior.
+    Activates the selected bookmark entry: enters groups, or copies clips and
+    closes the dialog.
 */
 bool ClipboardManager::key_marks_activate()
 {
@@ -258,7 +264,8 @@ bool ClipboardManager::key_marks_activate()
 
     ----
 
-    Handles key marks enter group behavior.
+    Descends into the selected bookmark group, resetting selection/scroll for
+    the new group context.
 */
 bool ClipboardManager::key_marks_enter_group()
 {
@@ -285,7 +292,8 @@ bool ClipboardManager::key_marks_enter_group()
 
     ----
 
-    Handles key marks parent group behavior.
+    Navigates up to the parent bookmark group path, resetting selection/scroll
+    and redrawing.
 */
 bool ClipboardManager::key_marks_parent_group()
 {

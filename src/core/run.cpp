@@ -10,7 +10,8 @@ namespace
 
     ----
 
-    Handles global hotkey key sym behavior.
+    Maps the configured global-hotkey key name to an X11 KeySym. Handles named
+    keys (RETURN/ESCAPE/SPACE), single-character keys, and falls back to XK_C.
 */
     KeySym globalHotkeyKeySym(const keys::GlobalHotkey& hotkey)
     {
@@ -43,7 +44,8 @@ namespace
 
     ----
 
-    Handles global hotkey virtual key behavior.
+    Maps the configured global-hotkey key name to a Win32 virtual-key code.
+    Handles named keys, single-character keys, and falls back to 'C'.
 */
     UINT globalHotkeyVirtualKey(const keys::GlobalHotkey& hotkey)
     {
@@ -76,7 +78,10 @@ namespace
 
     ----
 
-    Handles run behavior.
+    Main application loop and platform bootstrap. Initializes X11/Win32 state,
+    loads config/theme/data/bookmarks, installs autostart metadata on Linux,
+    registers the global hotkey, processes clipboard and key events, persists
+    window geometry on exit, and unregisters platform resources.
 */
 void ClipboardManager::run()
 {
@@ -455,7 +460,8 @@ Comment=Autostart for )" << appLabel << R"(
 
     ----
 
-    Handles set running behavior.
+    Sets the atomic `running` flag used by signal handlers and event loops to
+    request graceful shutdown without joining threads in signal context.
 */
 void ClipboardManager::setRunning(bool state)
 {
@@ -470,7 +476,9 @@ void ClipboardManager::setRunning(bool state)
 
     ----
 
-    Handles stop behavior.
+    Requests shutdown by clearing `running` and releases X11 resources (font,
+    GC, display) when compiled for Linux. Intended as cleanup after the main
+    loop exits.
 */
 void ClipboardManager::stop()
 {
@@ -509,7 +517,9 @@ void ClipboardManager::stop()
 
     ----
 
-    Handles get char from msg behavior.
+    Translates a Win32 WM_KEYDOWN message into a character using scan code and
+    current keyboard state via `ToAscii`. Returns 0 when the key does not map to
+    a printable character.
 */
     char ClipboardManager::getCharFromMsg(MSG* msg)
     {

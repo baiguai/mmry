@@ -7,7 +7,8 @@
 
     ----
 
-    Handles key edit add char behavior.
+    Inserts a character at the current edit cursor position in the edit buffer,
+    advances cursor column, updates scroll offset, and redraws.
 */
 void ClipboardManager::key_edit_add_char(char c)
 {
@@ -44,7 +45,8 @@ void ClipboardManager::key_edit_add_char(char c)
 
     ----
 
-    Handles key edit add newline behavior.
+    Inserts a newline at the edit cursor, moves cursor to the start of the new
+    line, updates scroll offset, and redraws.
 */
 bool ClipboardManager::key_edit_add_newline()
 {
@@ -63,7 +65,8 @@ bool ClipboardManager::key_edit_add_newline()
 
     ----
 
-    Handles key edit backspace behavior.
+    Deletes the character before the cursor, or joins with the previous line
+    when at column 0. Updates cursor position/scroll and redraws.
 */
 bool ClipboardManager::key_edit_backspace()
 {
@@ -124,7 +127,8 @@ bool ClipboardManager::key_edit_backspace()
 
     ----
 
-    Handles key edit delete behavior.
+    Deletes the character at the current cursor position (forward delete) when
+    inside buffer bounds, then updates scroll and redraws.
 */
 bool ClipboardManager::key_edit_delete()
 {
@@ -164,7 +168,8 @@ bool ClipboardManager::key_edit_delete()
 
     ----
 
-    Handles key edit save behavior.
+    Saves the edited buffer as a new top clipboard item, persists history,
+    closes the edit dialog, and redraws. Empty buffers are not inserted.
 */
 bool ClipboardManager::key_edit_save()
 {
@@ -194,7 +199,7 @@ bool ClipboardManager::key_edit_save()
 
     ----
 
-    Handles key edit scroll up behavior.
+    Scrolls the edit dialog content up by one line when possible and redraws.
 */
 bool ClipboardManager::key_edit_scroll_up()
 {
@@ -214,7 +219,8 @@ bool ClipboardManager::key_edit_scroll_up()
 
     ----
 
-    Handles key edit scroll down behavior.
+    Scrolls the edit dialog down by one visual line, computing wrap-aware total
+    visual lines and max visible lines from dialog dimensions before clamping.
 */
 bool ClipboardManager::key_edit_scroll_down()
 {
